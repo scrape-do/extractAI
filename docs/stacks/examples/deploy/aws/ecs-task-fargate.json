@@ -1,0 +1,42 @@
+{
+  "family": "scrape-ai-news-article",
+  "requiresCompatibilities": ["FARGATE"],
+  "networkMode": "awsvpc",
+  "cpu": "4096",
+  "memory": "8192",
+  "runtimePlatform": {"operatingSystemFamily": "LINUX", "cpuArchitecture": "X86_64"},
+  "executionRoleArn": "arn:aws:iam::111122223333:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "model",
+      "image": "111122223333.dkr.ecr.us-east-1.amazonaws.com/scrape-ai-news-article:cpu",
+      "essential": true,
+      "portMappings": [{"containerPort": 8080, "protocol": "tcp"}],
+      "environment": [
+        {"name": "SDOAI_PAGE_TYPES", "value": "news_article"},
+        {"name": "SDOAI_AUTOPARSER", "value": "0"},
+        {"name": "SDOAI_TORCH_THREADS", "value": "4"}
+      ],
+      "secrets": [
+        {"name": "SDOAI_API_TOKEN", "valueFrom": "arn:aws:secretsmanager:us-east-1:111122223333:secret:scrape-ai/api-token"},
+        {"name": "SDOAI_ADMIN_TOKEN", "valueFrom": "arn:aws:secretsmanager:us-east-1:111122223333:secret:scrape-ai/admin-token"}
+      ],
+      "healthCheck": {
+        "command": ["CMD-SHELL", "python -c \"import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=4).status == 200 else 1)\""],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 180
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/scrape-ai",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "news-article",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}

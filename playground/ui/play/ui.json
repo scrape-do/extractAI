@@ -1,0 +1,6 @@
+{
+  "title": "Laya playground",
+  "description": "One request through Laya and the parser it earns, as a 2D map or a 3D scene (the switch beside the theme button), with every element explained on hover.",
+  "order": 1,
+  "default": false
+}

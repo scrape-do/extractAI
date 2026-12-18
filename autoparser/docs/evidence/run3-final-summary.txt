@@ -1,0 +1,37 @@
+evidence run3-final at 2026-10-24 17:20:28
+
+DB rows:
+  keys         4
+  requests     1900
+  outputs      1946
+  parsers      5
+  comparisons  46
+  samples      280
+  jobs         5
+
+requests by route (n, mean ms, median-ish p50 ms):
+  both        46    816    800
+  laya       234   1040   1139
+  parser    1620     62     38
+
+keys:
+  brooklinen.com|ecommerce_product|/products/{slug} | ACTIVE | 100 | 1 | 500 | 32 | 476 | 8 | 1.0 | 1
+  allbirds.com|ecommerce_product|/products/{slug} | DEGRADED | 10 | 1 | 500 | 33 | 481 | 14 | 0.5 | 1
+  ikea.com|ecommerce_product|/us/en/p/{slug} | ACTIVE | 10 | 1 | 500 | 89 | 424 | 13 | 1.0 | 1
+  zillow.com|real_estate_listing|/homedetails/{slug}/{id} | ACTIVE | 50 | 2 | 400 | 126 | 285 | 11 | 1.0 | 2
+
+jobs (id, key, reason, status, agreement, coverage, attempts, version, cost $, secs, tokens in/out, cache r/w):
+  17 | allbirds.com|ecommerce_product|/products/{slug} | create | ok | 0.9 | 0.541 | 1 | 1 | 0.2272 | 17.7 | 19 | 766 | 0 | 42352
+  18 | brooklinen.com|ecommerce_product|/products/{slug} | create | ok | 1.0 | 1.0 | 1 | 1 | 0.1914 | 21.5 | 19 | 1293 | 0 | 33094
+  19 | ikea.com|ecommerce_product|/us/en/p/{slug} | create | ok | 0.917 | 0.8 | 2 | 1 | 0.3776 | 56.4 | 4445 | 5313 | 48759 | 48759
+  20 | zillow.com|real_estate_listing|/homedetails/{slug}/{id} | create | ok | 0.985 | 1.0 | 1 | 1 | 0.3597 | 31.7 | 19 | 2636 | 0 | 61379
+  21 | zillow.com|real_estate_listing|/homedetails/{slug}/{id} | repair | ok | 0.97 | 1.0 | 1 | 2 | 0.3443 | 33.0 | 1032 | 3434 | 1864 | 54218
+
+parsers (key, version, reason, agreement, fields):
+  allbirds.com|ecommerce_product|/products/{slug} | v1 | create | 0.900 | ['brand', 'title']
+  brooklinen.com|ecommerce_product|/products/{slug} | v1 | create | 1.000 | ['brand', 'breadcrumbs', 'in_stock', 'review_count', 'title']
+  ikea.com|ecommerce_product|/us/en/p/{slug} | v1 | create | 0.917 | ['breadcrumbs', 'currency', 'in_stock', 'price', 'rating', 'review_count', 'title']
+  zillow.com|real_estate_listing|/homedetails/{slug}/{id} | v1 | create | 0.985 | ['address', 'area', 'bathrooms', 'bedrooms', 'currency', 'price', 'title']
+  zillow.com|real_estate_listing|/homedetails/{slug}/{id} | v2 | repair | 0.970 | ['address', 'area', 'bathrooms', 'bedrooms', 'currency', 'price', 'title']
+
+key events written: 63 -> docs/evidence/run3-final-events.jsonl

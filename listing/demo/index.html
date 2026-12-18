@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listing model demo</title>
+<style>
+  :root { --green:#1a7f37; --orange:#e8590c; --grey:#6e7781; --red:#cf222e; --line:#d0d7de; --muted:#57606a; --bg:#ffffff; --soft:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; height:100vh; display:flex; flex-direction:column; overflow:hidden; font:13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:#1f2328; background:var(--bg); }
+  header { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:8px 12px; border-bottom:1px solid var(--line); background:var(--soft); }
+  header b { font-size:14px; }
+  select, input[type=text], button { font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:4px; background:#fff; }
+  #page { max-width:520px; }
+  #liveurl { width:360px; }
+  button { cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  main { display:flex; flex:1; min-height:0; }
+  #left { flex:0 0 58%; display:flex; flex-direction:column; border-right:1px solid var(--line); min-width:0; }
+  #legend { padding:4px 10px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line); }
+  .sw { display:inline-block; width:18px; height:10px; vertical-align:middle; margin:0 4px 0 10px; }
+  #pv { position:relative; flex:1; overflow:hidden; background:#fff; }
+  #frame { position:absolute; left:0; top:0; width:1280px; border:0; transform-origin:0 0; background:#fff; }
+  #right { flex:1; overflow:auto; padding:10px 14px 40px; min-width:0; }
+  h2 { font-size:14px; margin:16px 0 6px; padding-bottom:3px; border-bottom:1px solid var(--line); }
+  h2:first-child { margin-top:0; }
+  .kv { display:grid; grid-template-columns:130px 1fr; gap:2px 10px; }
+  .kv div:nth-child(odd) { color:var(--muted); }
+  .url { word-break:break-all; }
+  table { border-collapse:collapse; width:100%; font-size:12px; }
+  th, td { border:1px solid var(--line); padding:3px 5px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); font-weight:600; position:sticky; top:0; }
+  td.t { max-width:260px; }
+  td.u { max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--muted); }
+  tr.click { cursor:pointer; }
+  tr.click:hover td { background:#fff8c5; }
+  .ty-sponsored { color:var(--orange); font-weight:600; }
+  .ty-organic { color:var(--green); }
+  .ty-other { color:var(--grey); }
+  .ok { color:var(--green); font-weight:600; }
+  .bad { color:var(--red); font-weight:600; }
+  .muted { color:var(--muted); }
+  .scores { background:var(--soft); border:1px solid var(--line); padding:6px 8px; border-radius:4px; }
+  details { margin:4px 0; }
+  summary { cursor:pointer; }
+  #status { color:var(--muted); }
+  #status.err { color:var(--red); }
+  .note { font-size:12px; color:var(--muted); margin:4px 0; }
+  .tablebox { max-height:420px; overflow:auto; border:1px solid var(--line); }
+  .tablebox table { border:0; }
+</style>
+</head>
+<body>
+<header>
+  <b>Listing model demo</b>
+  <label>Cached page <select id="page"></select></label>
+  <label>Engine
+    <select id="engine">
+      <option value="P2-D2-R">P2-D2-R (ship candidate)</option>
+      <option value="D+Alearn">D+Alearn (phase-1 winner)</option>
+    </select>
+  </label>
+  <span>or live URL <input id="liveurl" type="text" placeholder="https://..."> <label><input id="render" type="checkbox"> render</label>
+  <button id="fetch">Fetch</button></span>
+  <span id="status"></span>
+</header>
+<main>
+  <section id="left">
+    <div id="legend">
+      <span class="sw" style="outline:3px solid var(--green);outline-offset:-3px"></span>main list
+      <span class="sw" style="outline:3px solid var(--orange);outline-offset:-3px"></span>sponsored
+      <span class="sw" style="outline:3px dashed var(--grey);outline-offset:-3px"></span>other lists
+      <span class="sw" style="outline:3px dotted var(--red);outline-offset:-3px"></span>gold item the model missed
+      <span class="muted">&nbsp;· preview: stored HTML, scripts off, links do nothing</span>
+    </div>
+    <div id="pv"><iframe id="frame" sandbox="allow-same-origin" referrerpolicy="no-referrer" title="page preview"></iframe></div>
+  </section>
+  <section id="right"><p class="muted">Pick a cached page or fetch a live URL.</p></section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COLORS = { main: "#1a7f37", sponsored: "#e8590c", other: "#6e7781", missing: "#cf222e" };
+const VNAMES = { eval2: "Fresh eval", learn: "Learning page", live: "Live" };
+const state = { key: null, res: null, frameKey: null, frameReady: false, marked: [], badges: [] };
+const frame = $("#frame");
+
+function setStatus(t, err) { const s = $("#status"); s.textContent = t || ""; s.className = err ? "err" : ""; }
+
+function host(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
+function shortPath(u) { try { const x = new URL(u); return decodeURIComponent((x.pathname + x.search)).slice(0, 48); } catch (e) { return ""; } }
+
+async function loadPages() {
+  const r = await fetch("/api/pages"); const d = await r.json();
+  const sel = $("#page"); sel.innerHTML = '<option value="">choose a page...</option>';
+  const groups = {};
+  for (const p of d.pages) { const g = `${VNAMES[p.set]} · ${p.vertical}`; (groups[g] = groups[g] || []).push(p); }
+  const order = Object.keys(groups).sort((a, b) => (a.startsWith("Fresh") === b.startsWith("Fresh")) ? a.localeCompare(b) : (a.startsWith("Fresh") ? -1 : 1));
+  for (const g of order) {
+    const og = document.createElement("optgroup");
+    const nAds = groups[g].filter((p) => p.ads > 0).length;
+    og.label = `${g} (${groups[g].length}${nAds ? `, ${nAds} with ads` : ""})`;
+    groups[g].sort((a, b) => host(a.url).localeCompare(host(b.url)));
+    for (const p of groups[g]) {
+      const o = document.createElement("option"); o.value = p.key;
+      o.textContent = `${p.ads ? "[ads " + p.ads + "] " : ""}${host(p.url)}  ${shortPath(p.url)}  (${p.n} items)`;
+      og.appendChild(o);
+    }
+    sel.appendChild(og);
+  }
+  const og = document.createElement("optgroup"); og.label = "Live fetches"; og.id = "livegroup"; sel.appendChild(og);
+}
+
+async function runPage(key) {
+  if (!key) return;
+  state.key = key; state.res = null;
+  const eng = $("#engine").value;
+  setStatus(`running ${eng}...`);
+  if (state.frameKey !== key) { state.frameReady = false; state.frameKey = key; frame.src = "/preview?key=" + encodeURIComponent(key); }
+  let d;
+  try { const r = await fetch(`/api/run?key=${encodeURIComponent(key)}&engine=${encodeURIComponent(eng)}`); d = await r.json(); }
+  catch (e) { setStatus("request failed: " + e, true); return; }
+  if (d.error) { setStatus(d.error, true); return; }
+  if (state.key !== key || $("#engine").value !== eng) return;
+  state.res = d; renderRight(d); setStatus(`${eng}: ${d.ms} ms`); draw();
+}
+
+frame.addEventListener("load", () => { if (frame.src && frame.src !== "about:blank") { state.frameReady = true; fitFrame(); draw(); } });
+function fitFrame() { const w = $("#pv").clientWidth, h = $("#pv").clientHeight, s = w / 1280; frame.style.transform = `scale(${s})`; frame.style.height = (h / s) + "px"; }
+window.addEventListener("resize", () => { fitFrame(); place(); });
+
+function draw() {
+  const d = state.res; if (!d || !state.frameReady) return;
+  const doc = frame.contentDocument; if (!doc || !doc.documentElement) return;
+  for (const el of state.marked) { el.style.removeProperty("outline"); el.style.removeProperty("outline-offset"); el.removeAttribute("data-demo"); el.removeAttribute("data-demo-pos"); }
+  state.marked = []; state.badges = [];
+  const old = doc.getElementById("__demo_layer"); if (old) old.remove();
+  const layer = doc.createElement("div"); layer.id = "__demo_layer";
+  layer.style.cssText = "position:absolute;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none";
+  doc.documentElement.appendChild(layer);
+  let notFound = 0;
+  const mark = (lid, kind, dashed, label, color) => {
+    const el = doc.querySelector(`[data-lid="${lid}"]`); if (!el) { notFound++; return; }
+    el.style.setProperty("outline", `3px ${dashed} ${color}`, "important");
+    el.style.setProperty("outline-offset", "-2px", "important");
+    el.setAttribute("data-demo", kind); el.setAttribute("data-demo-pos", label);
+    state.marked.push(el);
+    const b = doc.createElement("div"); b.textContent = label;
+    b.style.cssText = `position:absolute;font:bold 11px/15px Arial,sans-serif;color:#fff;background:${color};padding:0 4px;border-radius:3px;white-space:nowrap`;
+    layer.appendChild(b); state.badges.push([el, b]);
+  };
+  d.lists.forEach((L, li) => {
+    for (const it of L.items) {
+      const sp = it.type === "sponsored";
+      const kind = sp ? "sponsored" : (L.role === "main" ? "main" : "other");
+      mark(it.lid, kind, L.role === "main" ? "solid" : "dashed", (li ? `L${li + 1}.` : "") + it.pos, COLORS[sp ? "sponsored" : kind]);
+    }
+  });
+  if (d.gold) for (const m of d.gold.diff.missing) mark(m.lid, "missing", "dotted", "miss " + m.pos, COLORS.missing);
+  place();
+  if (state.scrolledFor !== d.key) {  // a new page: bring its main list into view once
+    state.scrolledFor = d.key;
+    const main = d.lists.find((L) => L.role === "main");
+    const first = main && main.items.length ? doc.querySelector(`[data-lid="${main.items[0].lid}"]`) : null;
+    if (first) scrollPreviewTo(first, 60);
+  }
+  if (notFound) setStatus(`${$("#status").textContent} · ${notFound} items not found in the preview`, true);
+}
+function place() {
+  const win = frame.contentWindow; if (!win) return;
+  for (const [el, b] of state.badges) {
+    const r = el.getBoundingClientRect();
+    if (!r.width && !r.height) { b.style.display = "none"; continue; }
+    b.style.display = ""; b.style.left = (r.left + win.scrollX) + "px"; b.style.top = (r.top + win.scrollY) + "px";
+  }
+}
+setInterval(place, 1000);
+
+function scrollPreviewTo(el, offset) {  // scroll the preview only (scrollIntoView would also move this page)
+  const win = frame.contentWindow, r = el.getBoundingClientRect();
+  win.scrollTo(win.scrollX, Math.max(0, r.top + win.scrollY - offset)); place();
+}
+function focusLid(lid) {
+  const doc = frame.contentDocument; if (!doc) return;
+  const el = doc.querySelector(`[data-lid="${lid}"]`); if (!el) { setStatus("that element is not in the preview", true); return; }
+  scrollPreviewTo(el, (frame.contentWindow.innerHeight || 800) / 3);
+  const prev = el.style.getPropertyValue("outline");
+  el.style.setProperty("outline", "5px solid #0969da", "important");
+  setTimeout(() => { if (prev) el.style.setProperty("outline", prev, "important"); else el.style.removeProperty("outline"); place(); }, 900);
+}
+
+function yes(b) { return b ? '<span class="ok">yes</span>' : '<span class="bad">no</span>'; }
+function scoresHtml(s, refName) {
+  if (!s) return "";
+  return `<div class="scores">vs ${esc(refName)}: boundary ${yes(s.boundary)} · items ${s.tp} matched of ${s.n_ref} (${s.n_pred} predicted, P ${s.item_p ?? "-"} R ${s.item_r ?? "-"})
+    · page exact ${yes(s.exact)} · exact with types ${yes(s.exact_typed)} · type acc ${s.type_acc ?? "-"}
+    · ads ${s.sp_tp} of ${s.sp_ref} found (${s.sp_pred} flagged) · core field F1 ${s.core_f1 ?? "-"}</div>`;
+}
+function diffHtml(df, refName) {
+  if (!df) return "";
+  const rows = (arr, cols) => arr.length ? `<div class="tablebox"><table><tr>${cols.map((c) => `<th>${c[0]}</th>`).join("")}</tr>${arr.map((x) => `<tr class="click" data-lid="${x.lid}">${cols.map((c) => `<td class="${c[2] || ""}">${esc(typeof c[1] === "function" ? c[1](x) : x[c[1]])}</td>`).join("")}</tr>`).join("")}</table></div>` : '<div class="note">none</div>';
+  const ad = df.ads;
+  return `<div>Main list: ${df.matched} matched · ${df.n_ref} in ${esc(refName)} · ${df.n_pred} predicted</div>
+    <details ${df.missing.length ? "open" : ""}><summary>Missing (${df.missing.length}): in ${esc(refName)}, not found</summary>${rows(df.missing, [["pos", "pos"], ["type", "type"], ["title", "title", "t"]])}</details>
+    <details ${df.extra.length ? "open" : ""}><summary>Extra (${df.extra.length}): predicted, not in ${esc(refName)}</summary>${rows(df.extra, [["pos", "pos"], ["type", "type"], ["title", "title", "t"]])}</details>
+    <details ${df.wrong_type.length ? "open" : ""}><summary>Wrong type (${df.wrong_type.length})</summary>${rows(df.wrong_type, [["pos", "pos"], ["predicted", "pred"], [esc(refName), "ref"], ["title", "title", "t"]])}</details>
+    <div>Ads over all lists: ${ad.matched} of ${ad.ref} found, ${ad.false.length} flagged wrongly</div>
+    <details><summary>Ads missed (${ad.missed.length})</summary>${rows(ad.missed, [["title", "title", "t"]])}</details>
+    <details><summary>Ads flagged wrongly (${ad.false.length})</summary>${rows(ad.false, [["title", "title", "t"]])}</details>`;
+}
+function listsHtml(lists) {
+  if (!lists.length) return '<div class="note">no lists found</div>';
+  return `<table><tr><th>#</th><th>role</th><th>items</th><th>sponsored</th><th>container</th></tr>${lists.map((L, i) => `<tr class="click" data-lid="${L.lid ?? ""}"><td>L${i + 1}</td><td>${esc(L.role)}${L.block_cue ? ` <span class="muted">(${esc(String(L.block_cue).slice(0, 40))})</span>` : ""}</td><td>${L.items.length}</td><td>${L.items.filter((x) => x.type === "sponsored").length}</td><td class="u">${esc((L.xpath || "").slice(-80))}</td></tr>`).join("")}</table>`;
+}
+function itemsHtml(lists) {
+  const rows = [];
+  lists.forEach((L, i) => L.items.forEach((it) => rows.push(`<tr class="click" data-lid="${it.lid}"><td>L${i + 1}</td><td>${it.pos}</td><td class="ty-${esc(it.type)}">${esc(it.type)}</td><td class="t">${esc(it.fields.title || "")}</td><td>${esc(it.fields.price || "")}</td><td>${esc(it.currency || "")}${it.currency && it.currency_derived ? '<span class="muted" title="derived from the price text">*</span>' : ""}</td><td>${esc(it.fields.rating || "")}</td><td class="u" title="${esc(it.fields.url || "")}">${esc(it.fields.url || "")}</td></tr>`)));
+  if (!rows.length) return '<div class="note">no items</div>';
+  return `<div class="tablebox"><table><tr><th>list</th><th>pos</th><th>type</th><th>title</th><th>price</th><th>cur.</th><th>rating</th><th>url</th></tr>${rows.join("")}</table></div><div class="note">Click a row to scroll the preview to that item. * currency derived from the price text.</div>`;
+}
+
+function renderRight(d) {
+  const p = d.path || {};
+  const pathText = p.path === "embedded data" ? `embedded data (${esc(p.source || "")}): ${p.aligned ?? "?"} of ${p.records ?? "?"} records matched cards`
+    : p.path === "ranker" ? `ranker: top of ${p.groups} candidate groups` : esc(p.path || "-");
+  const setText = d.key.startsWith("eval2/") ? "fresh eval page (gold by blind gold writers)" : d.key.startsWith("learn/") ? "learning page (per-site parser spec written on it)" : "live fetch";
+  let h = `<h2>Page</h2><div class="kv"><div>URL</div><div class="url">${esc(d.url)}</div><div>set</div><div>${setText}</div><div>vertical · lang</div><div>${esc(d.vertical || "-")} · ${esc(d.lang || "-")} · entity hint ${esc(d.entity)}</div></div>
+    <h2>${esc(d.engine)}</h2><div class="kv"><div>list picked by</div><div>${pathText}</div>
+    <div>confidence</div><div>${p.confidence ?? "-"} <span class="muted">${esc(p.conf_note || "")}</span></div>
+    <div>latency</div><div>${d.ms} ms <span class="muted">(CPU, parse + model)</span></div>
+    ${d.stored_same === null ? "" : `<div>scored run</div><div>${d.stored_same ? '<span class="ok">same lists, items and types as the scored eval run</span>' : '<span class="bad">differs from the scored eval run</span>'}</div>`}</div>`;
+  if (d.gold) h += `<h2>Against the gold</h2>${scoresHtml(d.gold.scores, "gold")}${diffHtml(d.gold.diff, "gold")}`;
+  h += `<h2>Lists</h2>${listsHtml(d.lists)}<h2>Items</h2>${itemsHtml(d.lists)}`;
+  if (d.persite) {
+    const ps = d.persite;
+    h += `<h2>Per-site parser (${esc(ps.spec)}, ${ps.ms} ms)</h2><div class="note">An XPath spec an AI model wrote for this site from its learning page: a reference, never training data.</div>`;
+    if (ps.ref === "gold") h += `<div><b>Parser against the gold</b></div>${scoresHtml(ps.scores, "gold")}${diffHtml(ps.diff, "gold")}`;
+    else h += `<div><b>${esc(d.engine)} against the parser</b></div>${scoresHtml(ps.scores, "parser")}${diffHtml(ps.diff, "parser")}`;
+    h += `<div style="margin-top:6px"><b>Parser lists</b></div>${listsHtml(ps.lists)}<div style="margin-top:6px"><b>Parser items</b></div>${itemsHtml(ps.lists)}`;
+  }
+  const right = $("#right"); right.innerHTML = h;
+  right.querySelectorAll("tr.click").forEach((tr) => tr.addEventListener("click", () => { const l = tr.getAttribute("data-lid"); if (l !== "") focusLid(l); }));
+}
+
+$("#page").addEventListener("change", (e) => runPage(e.target.value));
+$("#engine").addEventListener("change", () => runPage(state.key));
+$("#fetch").addEventListener("click", async () => {
+  const url = $("#liveurl").value.trim(); if (!url) return;
+  const btn = $("#fetch"); btn.disabled = true; setStatus(`fetching through Scrape.do${$("#render").checked ? " (render)" : ""}...`);
+  try {
+    const r = await fetch("/api/fetch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url, render: $("#render").checked }) });
+    const d = await r.json();
+    if (d.error) { setStatus(d.error, true); return; }
+    const o = document.createElement("option"); o.value = d.key;
+    o.textContent = `${host(d.url)}  ${shortPath(d.url)}  (${d.render ? "render, " : ""}${d.cost} credits, ${d.secs}s)`;
+    $("#livegroup").appendChild(o); $("#page").value = d.key;
+    await runPage(d.key);
+  } catch (e) { setStatus("fetch failed: " + e, true); }
+  finally { btn.disabled = false; }
+});
+$("#liveurl").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#fetch").click(); });
+
+loadPages().then(() => { const k = new URLSearchParams(location.search).get("key"); if (k) { $("#page").value = k; runPage(k); } });
+</script>
+</body>
+</html>

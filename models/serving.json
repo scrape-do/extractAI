@@ -1,0 +1,365 @@
+{
+ "schema": 1,
+ "updated": "2026-12-18: product pr-v21b1 since 18 Dec; every score from the model's card",
+ "about": "The one serving configuration of the 12 extractAI models: for each model its pack, its folder under the models root, every environment switch of its serving line, and its card. scripts/serve.py turns an entry into the environment of a process (minimal/, the engine imported in Python, batch runs); scripts/addons.py builds the model packs from it. Every number in 'scores' comes from the model's card (in its pack as CARD.md).",
+ "root_env": "SCRAPE_AI_MODELS",
+ "root_note": "Each pack installs its model under the folder named by SCRAPE_AI_MODELS (the environment, or .env, or --models on the command line). There is no built-in default: choose a folder with about 8 GB free for all twelve packs.",
+ "release": "models-2026-12",
+ "release_note": "The GitHub release of this repository that holds the twelve model packs (extractai-model-*.zip). scripts/addons.py install takes the zips from any folder.",
+ "common_env": {
+  "SPANS": "0",
+  "CAND_MODE": "elements",
+  "CAND_K": "10",
+  "LAYA_MAX_LEN": "1024",
+  "BOTH_READERS": "1",
+  "PYTHONUTF8": "1"
+ },
+ "common_env_note": "Set for every Laya field model (the candidate settings the training rows were built with). A model's own env wins over these. The router, reviews and list pages do not read them.",
+ "build_source_env": "SCRAPE_AI_FINAL",
+ "build_source_note": "Only for rebuilding the packs: the folder that holds the final weights as each card names them (SCRAPE_AI_FINAL, or scripts/addons.py build --final). 'source' below is relative to it.",
+ "models": {
+  "product": {
+   "title": "Product",
+   "kind": "fields",
+   "page_type": "ecommerce_product",
+   "arm": "pr-v21b1",
+   "folder": "ecommerce_product/pr-v21b1",
+   "pack": "extractai-model-product",
+   "card": "product.md",
+   "status": "served",
+   "model_sha256": "90ed8f30681d8ded791464163052533cbcbe3a0ff96dc28a1a5bbd62ea3570b5",
+   "source": "product/2026-12-17_1700_pr-v21b1",
+   "source_files": ["encoder/config.json", "model.safetensors", "rl_agent_config.json", "tokenizer/tokenizer.json", "tokenizer/tokenizer_config.json", "train_report.json"],
+   "env": {
+    "FORCE_TYPE": "ecommerce_product",
+    "PRODUCT_EXTRA_LABELS": "1",
+    "REQUIRED_FILL": "1",
+    "PRICE_CUR_EXT": "1",
+    "BRAND_RANK": "1",
+    "BRAND_OPTS": "3",
+    "STOCK_EVIDENCE": "2",
+    "MARKUP_OPTS": "2",
+    "OPT_FMT": "2",
+    "OPTION_FLAGS": "1",
+    "LIVE_OPTS": "review0+codes+oldprice+datacodes+oldmain+brandsrc+ratescope+shopname+shopdata",
+    "BRAND_CHECK": "0",
+    "READ_FIXES": "sku,currency,tidy",
+    "LAYA_FIELD_MIN": "sku=0.05",
+    "LAYA_OPTIONAL_MIN": "0",
+    "LAYA_TAKE_MIN": "rating=0.5,review_count=0.3",
+    "LAYA_DATA_STANDS": "price=0.7,in_stock=0.8,brand=0.6",
+    "BENCH_MARKUP": "1"
+   },
+   "env_note": "The card's line in full: the line gate G was read with (every switch). ratescope, shopname and shopdata (ai/v21_marks.py, ai/brand_v22.py) are on for this model: it was trained on rows built with them. BENCH_MARKUP and PRODUCT_EXTRA_LABELS are read by bench/ and the row builders, not by the engine; they are kept so bench scripts run under this line as they did for the card.",
+   "scores": {
+    "set": "gate G: 60 new shops, 180 pages, read once, two blind AI judges",
+    "ours_as_served": 93.9,
+    "scrapfly": 94.9,
+    "standing": "1.0 behind (90% interval -3.00 to +1.04)",
+    "note": "Rating level (95.5 vs 95.3). Weak fields: brand 80.6 vs 92.2, review count 84.6 vs 92.3, old price 82.0 vs 86.7. No held-out read on gate F: it was a working set when this model was picked."
+   },
+   "previous": {
+    "arm": "pr-v19w-c",
+    "status": "served until 18 Dec 2026",
+    "model_sha256": "f5ea1bda4b8a007b9d4c527786e22c7c04fecbe479a10850e8b718d8f85110ed",
+    "source": "product",
+    "env": {
+     "LIVE_OPTS": "review0+codes+oldprice+datacodes+oldmain+brandsrc"
+    },
+    "env_note": "Its line: the product line above with this LIVE_OPTS (no ratescope, shopname, shopdata).",
+    "scores": {
+     "set": "gate G (the same 180 pages and truth, read after pr-v21b1)",
+     "ours_as_served": 92.9,
+     "scrapfly": 94.9,
+     "standing": "2.0 behind",
+     "note": "Its own held-out read, gate F (60 other new shops): 91.6 vs 92.0. Rating on gate G 74.4 vs 95.3."
+    }
+   }
+  },
+  "real-estate": {
+   "title": "Real-estate listing",
+   "kind": "fields",
+   "page_type": "real_estate_listing",
+   "arm": "l2b-mk3-s1",
+   "folder": "real_estate_listing/l2b-mk3-s1",
+   "pack": "extractai-model-real-estate",
+   "card": "real-estate.md",
+   "status": "served",
+   "model_sha256": "c3df3e3b95f664d2b1260025c47a8608a85357fce467eba909f20d98eba6ab29",
+   "source": "real-estate",
+   "source_files": ["encoder/config.json", "model.safetensors", "rl_agent_config.json", "tokenizer/tokenizer.json", "tokenizer/tokenizer_config.json", "train_report.json"],
+   "env": {
+    "FORCE_TYPE": "real_estate_listing",
+    "CAND_K": "20",
+    "RE_FINDERS": "1",
+    "RE_MARKUP_GUARD": "1",
+    "RE_AGENT_GUARD": "1",
+    "RE_RENT": "1",
+    "RE_LANG": "1",
+    "RE_PRICE_STRICT": "1",
+    "RE_FORMS": "1",
+    "RE_KIND": "1",
+    "RE_FORMS2": "1",
+    "RE_FORMS3": "1",
+    "RE_FORMS4": "1",
+    "RE_NONE_KEEP": "0.95",
+    "BENCH_MARKUP": "1"
+   },
+   "env_note": "CAND_K=20 is written out: the card's line sets no CAND_K, so its rows and gate reads used the engine default of 20 options (the speed benchmark ran it with 10).",
+   "scores": {
+    "set": "gate 9: 10 new portals, 136 pages, read once, two blind AI judges",
+    "ours_as_served": 91.8,
+    "scrapfly": 95.9,
+    "standing": "4.1 behind",
+    "note": "Bathrooms and area are the gap (82.6 and 85.9 vs 93.7 and 94.0). The served line is unchanged since 17 Dec."
+   }
+  },
+  "list-pages": {
+   "title": "List pages",
+   "kind": "list",
+   "page_type": "listing_page",
+   "arm": "listing-r1",
+   "folder": "listing_page/listing-r1",
+   "pack": "extractai-model-list-pages",
+   "card": "list-pages.md",
+   "status": "served",
+   "model_sha256": "16c220422ffd5295f33986d40bf0b519d2291010093b4c7e40520436505008c3",
+   "source": "list-pages/listing-r1",
+   "source_files": ["decode.json", "encoder/config.json", "fnet.safetensors", "gate.json", "model.safetensors", "model_card.json", "ranker.json", "rl_agent_config.json", "scorecard.json", "smoke.html", "smoke.json", "tokenizer/special_tokens_map.json", "tokenizer/tokenizer.json", "tokenizer/tokenizer_config.json"],
+   "source_note": "A listing model folder as minimal/ loads it (minimal/listing/lserve.py; built 12 Nov by minimal/tools/package_listing.py): the Laya-listing r1 checkpoint, the measurements net, the rules' scorecards, decode.json (the decode settings the card's gate was read with) and gate.json. The weights are unchanged since 12 Nov.",
+   "env": {
+    "LISTING_READER_V3": "1",
+    "LISTING_ENTRIES_V2": "1",
+    "LISTING_READER_V4": "1",
+    "LISTING_READER_V5": "1"
+   },
+   "env_note": "Reader switches only; V4 and V5 work only with V3; do not also set LISTING_READER_V2. V5 (17 Dec) reads prices only: page-marked old prices, CSS strikes, instalments and fees, currencies drawn as images or icons. minimal/ serves list pages as page type listing_page (minimal/README.md, Listing pages).",
+   "scores": {
+    "set": "set 6: 36 new list pages, read once, gold by four blind AI writers",
+    "ours_as_served": "27 of 36 pages fully right; title 85.8; price 92.5",
+    "scrapfly": "27 of 36; title 87.9; price 83.5",
+    "standing": "level on whole pages, ahead on prices (+9.0), behind on titles (-2.1)",
+    "note": "Reader v5 moved set-6 prices from 88.9 to 92.5; entries and titles are the same as without it."
+   }
+  },
+  "news_article": {
+   "title": "Article",
+   "kind": "fields",
+   "page_type": "news_article",
+   "arm": "art-drq-s1",
+   "folder": "news_article/art-drq-s1",
+   "pack": "extractai-model-news_article",
+   "card": "news_article.md",
+   "status": "served",
+   "model_sha256": "4c806dd8babcd22456fdc309bd7fcf3f6617f7551ffb906688eddc9876711dfe",
+   "source": "news_article/20261217-1601_art-drq-s1",
+   "source_files": ["encoder/config.json", "model.safetensors", "rl_agent_config.json", "tokenizer/tokenizer.json", "tokenizer/tokenizer_config.json", "train_report.json"],
+   "env": {
+    "FORCE_TYPE": "news_article",
+    "DATE_READER": "1"
+   },
+   "env_note": "DATE_READER=1 adds date options for event, article and job pages; in a process shared with the job model use DATE_READER=news_article (the job model is served without it).",
+   "scores": {
+    "set": "8th reading: 40 new sites, read once, two blind AI judges",
+    "ours_as_served": "117 of 119 (98.3)",
+    "scrapfly": "117 of 119 (98.3)",
+    "standing": "level"
+   }
+  },
+  "job_posting": {
+   "title": "Job posting",
+   "kind": "fields",
+   "page_type": "job_posting",
+   "arm": "job-k20-s2",
+   "folder": "job_posting/job-k20-s2",
+   "pack": "extractai-model-job_posting",
+   "card": "job_posting.md",
+   "status": "served",
+   "model_sha256": "5a1ff5e8bffef3d4c1313d94db782557448bccda481927022b552f4dec483699",
+   "source": "job_posting/20261217-1224_job-k20-s2",
+   "source_files": ["encoder/config.json", "model.safetensors", "rl_agent_config.json", "tokenizer/tokenizer.json", "tokenizer/tokenizer_config.json", "train_report.json"],
+   "env": {
+    "FORCE_TYPE": "job_posting",
+    "READER_PLUS": "1",
+    "CAND_K": "20"
+   },
+   "env_note": "20 options per field (the model was trained on 20-option rows). READER_PLUS adds the location, salary and company options the model was trained with (ai/r2_readers.py).",
+   "scores": {
+    "set": "6th reading: 40 new sites, read once, two blind AI judges",
+    "ours_as_served": 96.2,
+    "scrapfly": 93.5,
+    "standing": "2.7 ahead (5th and 6th readings pooled 93.8 vs 93.2)"
+   }
+  },
+  "vehicle_listing": {
+   "title": "Vehicle ad",
+   "kind": "fields",
+   "page_type": "vehicle_listing",
+   "arm": "veh-p6-s1",
+   "folder": "vehicle_listing/veh-p6-s1",
+   "pack": "extractai-model-vehicle_listing",
+   "card": "vehicle_listing.md",
+   "status": "served",
+   "model_sha256": "0cd150fc89fb24c0b2e528a5b0594b6110e5fe48d2d547b3dd93d1be1b524dcc",
+   "source": "vehicle_listing/veh-p6-s1",
+   "source_files": ["encoder/config.json", "model.safetensors", "rl_agent_config.json", "tokenizer/tokenizer.json", "tokenizer/tokenizer_config.json", "train_report.json"],
+   "env": {
+    "FORCE_TYPE": "vehicle_listing",
+    "READER_PLUS": "1"
+   },
+   "env_note": "READER_PLUS adds the mileage options the model was trained with. It replaces an earlier adapter that added the same options (equal on 1,000 of 1,000 page-fields, 16 Dec).",
+   "scores": {
+    "set": "4th reading: 40 new sites, read once, two blind AI judges",
+    "ours_as_served": 93.3,
+    "scrapfly": 87.7,
+    "standing": "5.6 ahead (2.1 behind if the 12 answers the judges split on are counted wrong)"
+   }
+  },
+  "hotel_or_travel": {
+   "title": "Hotel or stay",
+   "kind": "fields",
+   "page_type": "hotel_or_travel",
+   "arm": "hot-qwna-s2",
+   "folder": "hotel_or_travel/hot-qwna-s2",
+   "pack": "extractai-model-hotel_or_travel",
+   "card": "hotel_or_travel.md",
+   "status": "served",
+   "model_sha256": "30f807a6158b43303d6aec9439398d14adef9043fed3cc71aed7702f6d63bb9b",
+   "source": "hotel_or_travel/hot-qwna-s2",
+   "source_files": ["encoder/config.json", "model.safetensors", "rl_agent_config.json", "tokenizer/tokenizer.json", "tokenizer/tokenizer_config.json", "train_report.json"],
+   "env": {
+    "FORCE_TYPE": "hotel_or_travel",
+    "READER_PLUS": "1"
+   },
+   "env_note": "READER_PLUS adds the street-line address options the model was trained with (it replaces an earlier adapter that added the same options: equal on 1,000 of 1,000 page-fields).",
+   "scores": {
+    "set": "4th reading: 40 new sites, read once, two blind AI judges",
+    "ours_as_served": 95.7,
+    "scrapfly": 89.9,
+    "standing": "5.8 ahead"
+   }
+  },
+  "business": {
+   "title": "Business or place",
+   "kind": "fields",
+   "page_type": "local_business",
+   "arm": "r6-b7vr-f2-s3",
+   "folder": "local_business/r6-b7vr-f2-s3",
+   "pack": "extractai-model-business",
+   "card": "business.md",
+   "status": "served",
+   "model_sha256": "8e84a9ecd99f101b482d041679f926554a96d519ff18883e51b18e401dc7d1da",
+   "source": "business",
+   "source_files": ["encoder/config.json", "model.safetensors", "rl_agent_config.json", "tokenizer/tokenizer.json", "tokenizer/tokenizer_config.json", "train_report.json"],
+   "env": {
+    "FORCE_TYPE": "local_business",
+    "OPT_FMT": "2",
+    "OPTION_FLAGS": "1"
+   },
+   "env_note": "The product model's option format (OPT_FMT=2, OPTION_FLAGS=1).",
+   "scores": {
+    "set": "4th reading: 40 new sites, read once, two blind AI judges",
+    "ours_as_served": 93.7,
+    "scrapfly": 92.9,
+    "standing": "0.8 ahead"
+   }
+  },
+  "reviews": {
+   "title": "Reviews",
+   "kind": "reviews",
+   "page_type": "reviews",
+   "arm": "p7-reviews-v3",
+   "folder": "reviews/p7-reviews-v3",
+   "pack": "extractai-model-reviews",
+   "card": "reviews.md",
+   "status": "served",
+   "source": "reviews",
+   "source_files": ["reviews_v0.json", "card_v1.json"],
+   "env": {
+    "LISTING_REVIEWS": "1",
+    "LISTING_REVIEWS_V3": "1"
+   },
+   "weights_env": "LISTING_REVIEWS_MODELS",
+   "env_note": "No Laya model: a block finder (listing/groups.py, rules), a listwise ranker (reviews_v0.json) and card pickers (card_v1.json), then readers. The repo carries the same two files in listing/reviews_models/ (the default when LISTING_REVIEWS_MODELS is unset).",
+   "scores": {
+    "set": "R5: 60 new pages, 1,836 shown reviews, read once",
+    "ours_as_served": "found 1,836; author 100; rating 100; date 98.5",
+    "scrapfly": "found 962; author 87.5; rating 99.4; date 88.6",
+    "standing": "ahead on every field (markup hidden: found 1,713 vs 497, author 85.0 vs 66.5, rating 94.5 vs 92.3, date 50.0 vs 61.5)"
+   }
+  },
+  "event": {
+   "title": "Event",
+   "kind": "fields",
+   "page_type": "event",
+   "arm": "evt-mq7-s1r",
+   "folder": "event/evt-mq7-s1r",
+   "pack": "extractai-model-event",
+   "card": "event.md",
+   "status": "served",
+   "model_sha256": "dadafbda91dbb6fcdea215c09c288ccf8c9482f8cd21b4e2d21a755008e0b2ef",
+   "source": "event/20261217-1325_evt-mq7-s1r",
+   "source_files": ["encoder/config.json", "model.safetensors", "rl_agent_config.json", "tokenizer/tokenizer.json", "tokenizer/tokenizer_config.json", "train_report.json"],
+   "env": {
+    "FORCE_TYPE": "event",
+    "DATE_READER": "1"
+   },
+   "env_note": "DATE_READER=1 adds start-date options (ai/date_reader.py); in a process shared with the job model use DATE_READER=event.",
+   "scores": {
+    "set": "7th reading: 40 new sites, read once, two blind AI judges",
+    "ours_as_served": "115 of 124 (92.7)",
+    "scrapfly": "122 of 124 (98.4)",
+    "standing": "5.6 behind (markup hidden: 83.6 vs 85.3)"
+   }
+  },
+  "discussion": {
+   "title": "Discussion",
+   "kind": "fields",
+   "page_type": "discussion",
+   "arm": "f-d-s1",
+   "folder": "discussion/f-d-s1",
+   "pack": "extractai-model-discussion",
+   "card": "discussion.md",
+   "status": "served",
+   "model_sha256": "82e88eebbcdad6edd621907d5bd3b912aef155d9d14314ea989fa95d3a84d36c",
+   "source": "discussion",
+   "source_files": ["encoder/config.json", "model.safetensors", "rl_agent_config.json", "tokenizer/tokenizer.json", "tokenizer/tokenizer_config.json", "train_report.json"],
+   "env": {
+    "FORCE_TYPE": "discussion",
+    "OPT_FMT": "2",
+    "OPTION_FLAGS": "1"
+   },
+   "env_note": "The product model's option format (OPT_FMT=2, OPTION_FLAGS=1).",
+   "scores": {
+    "set": "4th reading: 40 new sites, read once, two blind AI judges",
+    "ours_as_served": 96.2,
+    "scrapfly": 82.9,
+    "standing": "13.3 ahead (Scrapfly's discussion model has no title field)"
+   }
+  },
+  "router": {
+   "title": "Page-type router",
+   "kind": "router",
+   "page_type": null,
+   "arm": "q-mixC-2p-s4",
+   "folder": "router/q-mixC-2p-s4",
+   "pack": "extractai-model-router",
+   "card": "router.md",
+   "status": "served",
+   "model_sha256": "7b1509b9c3dde91c9b1f8a243443fb4771e5e986e4c2510dea00b32b06f40cad",
+   "source": "router/2026-12-17_1700_q-mixC-2p-s4/ckpt",
+   "source_files": ["encoder/config.json", "model.safetensors", "rl_agent_config.json", "tokenizer/tokenizer.json", "tokenizer/tokenizer_config.json", "train_report.json"],
+   "env": {
+    "ROUTER_STATE": "cueL"
+   },
+   "weights_env": "ROUTER_MODEL",
+   "env_note": "Never serve this model with ROUTER_MODEL alone: ROUTER_STATE=cueL gives it the state it was trained on (a list-cue line and 2,400 characters of text; without it the engine builds the 900-character state of an older router). Its classes: the 11 page types of models/serving.json (list_page for list pages) or none.",
+   "scores": {
+    "set": "H7: 793 new sites, 787 pages where six blind AI judges agree",
+    "ours_as_served": 93.9,
+    "scrapfly": null,
+    "standing": "Scrapfly gives no page type; the target is 98"
+   }
+  }
+ }
+}

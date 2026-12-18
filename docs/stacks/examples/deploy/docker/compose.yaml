@@ -1,0 +1,68 @@
+# One container per model, built from minimal/'s Dockerfile, the installed packs mounted read-only.
+# Before `docker compose up -d`, on this host (docs/stacks/docker.md):
+#   python scripts/serve.py manifest                                   # writes $SCRAPE_AI_MODELS/manifest.json
+#   python scripts/serve.py env news_article --format dotenv > env/news_article.env
+#   python scripts/serve.py env event --format dotenv > env/event.env
+#   tokens in secrets.env: SDOAI_API_TOKEN=..., SDOAI_ADMIN_TOKEN=...
+# Other containers reach the models at http://article:8080 and http://event:8080
+# (SCRAPE_AI_ENDPOINTS=news_article=http://article:8080,event=http://event:8080).
+name: scrape-ai
+
+x-model: &model
+  image: scrape-ai-minimal:cpu
+  build:
+    context: ../../../../../minimal
+    dockerfile: Dockerfile.cpu
+  restart: unless-stopped
+  mem_limit: 4g            # under 2.3 GB serving; a hot reload loads a second copy (+1.3 GB)
+
+services:
+  article:
+    <<: *model
+    env_file: [env/news_article.env, secrets.env]
+    environment:
+      SDOAI_PAGE_TYPES: news_article
+    volumes:
+      - ${SCRAPE_AI_MODELS:?set SCRAPE_AI_MODELS to the folder the packs were installed into}:/models:ro
+      - article-data:/data
+    ports:
+      - "127.0.0.1:8081:8080"
+
+  event:
+    <<: *model
+    env_file: [env/event.env, secrets.env]
+    environment:
+      SDOAI_PAGE_TYPES: event
+    volumes:
+      - ${SCRAPE_AI_MODELS:?set SCRAPE_AI_MODELS}:/models:ro
+      - event-data:/data
+    ports:
+      - "127.0.0.1:8082:8080"
+
+  product-gpu:             # `docker compose --profile gpu up -d`: needs the NVIDIA Container Toolkit
+    profiles: [gpu]
+    image: scrape-ai-minimal:cuda
+    build:
+      context: ../../../../../minimal
+      dockerfile: Dockerfile.cuda
+    restart: unless-stopped
+    env_file: [env/product.env, secrets.env]
+    environment:
+      SDOAI_PAGE_TYPES: ecommerce_product
+    volumes:
+      - ${SCRAPE_AI_MODELS:?set SCRAPE_AI_MODELS}:/models:ro
+      - product-data:/data
+    ports:
+      - "127.0.0.1:8083:8080"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  article-data:
+  event-data:
+  product-data:

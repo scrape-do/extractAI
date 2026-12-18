@@ -1,0 +1,7 @@
+data/
+/shots/
+# Screenshots of the three real shops behind the "real" fixture stay on the machine that made them; the made-up
+# shops' page cards (fixtures/shots/generic_*.svg, ui/shared/shots/) are part of the repo.
+fixtures/shots/*.png
+*.keys.json
+__pycache__/

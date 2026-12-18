@@ -1,0 +1,19 @@
+# One model baked into minimal/'s image together with its serving line: one image per model, no volume needed
+# (Kubernetes, ECS, Cloud Run, Container Apps). Build from the models root as the context, on a host with the packs:
+#   python scripts/serve.py manifest
+#   python scripts/serve.py env news_article --format dotenv > "$SCRAPE_AI_MODELS/news_article.env"
+#   docker build -f docs/stacks/examples/deploy/docker/Dockerfile.model \
+#     --build-arg PAGE_TYPE=news_article --build-arg MODEL_FOLDER=news_article/art-drq-s1 \
+#     --build-arg ENV_FILE=news_article.env -t scrape-ai-news-article:cpu "$SCRAPE_AI_MODELS"
+# MODEL_FOLDER is the model's "folder" in models/serving.json. BASE: scrape-ai-minimal:cuda for a GPU image.
+ARG BASE=scrape-ai-minimal:cpu
+FROM ${BASE}
+ARG PAGE_TYPE
+ARG MODEL_FOLDER
+ARG ENV_FILE
+COPY --chown=app manifest.json /models/manifest.json
+COPY --chown=app ${MODEL_FOLDER} /models/${MODEL_FOLDER}
+COPY --chown=app ${ENV_FILE} /models/serving.env
+ENV SDOAI_PAGE_TYPES=${PAGE_TYPE}
+# the serving line's switches are read by the engine at import: load them into the environment, then start
+CMD ["sh", "-c", "set -a && . /models/serving.env && set +a && exec python server.py"]

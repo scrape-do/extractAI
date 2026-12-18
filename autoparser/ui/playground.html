@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoparser Playground</title>
+<link rel="stylesheet" href="/ui/style.css">
+<style>
+  .pg { max-width: 1100px; margin: 0 auto; padding: 16px 22px 40px; display: grid; gap: 16px; }
+  .pg form { padding: 16px; display: grid; gap: 12px; }
+  .pg textarea { font: 14px/1.5 var(--mono); width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid var(--line);
+    border-radius: 10px; resize: vertical; color: var(--ink); background: #fff; }
+  .pg .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .pg label.opt { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ink); }
+  .pg select { font: inherit; font-size: 15px; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--line);
+    background: #fff; color: var(--ink); }
+  .pg .hint { font-size: 14px; }
+  .res { padding: 14px 16px; display: grid; gap: 10px; }
+  .res-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .res-url { font: 13.5px var(--mono); word-break: break-all; color: var(--ink); flex: 1 1 320px; }
+  .route { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .route.parser { background: var(--green-soft); color: var(--green); }
+  .route.laya { background: var(--laya-soft); color: var(--laya); }
+  .route.both { background: var(--yellow-soft); color: var(--navy); }
+  .route.error { background: #fde2e3; color: var(--red); }
+  .times { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  .times b { color: var(--ink); }
+  .tbl { overflow-x: auto; }
+  table.fields { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
+  table.fields col.f { width: 17%; } table.fields col.v { width: 53%; } table.fields col.c { width: 11%; } table.fields col.s { width: 19%; }
+  table.fields th, table.fields td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+  table.fields th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); border-top: 0; }
+  table.fields td.v { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+  table.fields td.srccell { font-size: 13px; overflow-wrap: anywhere; }
+  .pg, .pg > * { min-width: 0; }
+  @media (max-width: 600px) { .pg { padding: 12px 16px 30px; } .res { padding: 12px; } }
+  table.fields td.empty { color: var(--muted); font-style: italic; }
+  .conf { font-variant-numeric: tabular-nums; }
+  .conf.low { color: var(--orange); font-weight: 700; }
+  details pre { font: 12.5px/1.45 var(--mono); background: var(--gray-soft); padding: 10px 12px; border-radius: 10px; overflow-x: auto; margin: 6px 0 0; }
+  .pending { color: var(--muted); font-size: 14px; }
+  .top a.btn { text-decoration: none; display: inline-block; }
+  .btn.outline { background: #fff; color: var(--navy); border-color: var(--line); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">ap</div>
+    <div>
+      <h1>Playground</h1>
+      <p class="sub">Parse specific URLs now: Scrape.do fetches the page, the site's parser or Laya answers</p>
+    </div>
+  </div>
+  <div class="controls">
+    <span id="laya-pill" class="pill">Laya: ...</span>
+    <a class="btn ghost" href="/">Dashboard</a>
+  </div>
+</header>
+
+<main class="pg">
+  <form id="pg-form" class="card-plain" autocomplete="off">
+    <h2>URLs</h2>
+    <textarea id="pg-urls" placeholder="One URL per line (up to 20)&#10;https://shop.example.com/products/blue-shirt&#10;https://realty.example.com/listing/123" required></textarea>
+    <div class="row">
+      <label class="opt">Page type
+        <select id="pg-type">
+          <option value="ecommerce_product">Product pages</option>
+          <option value="real_estate_listing">Real-estate listings</option>
+        </select>
+      </label>
+      <label class="opt">Fetch
+        <select id="pg-mode">
+          <option value="live">live (Scrape.do, 1+ credit)</option>
+          <option value="replay">replay (cached page only)</option>
+        </select>
+      </label>
+      <button class="btn primary" type="submit" id="pg-go">Parse now</button>
+      <button class="btn outline" type="button" id="pg-clear">Clear results</button>
+      <span class="muted hint" id="pg-msg"></span>
+    </div>
+    <p class="muted hint" style="margin:0">Each URL is a real request to <code>POST /v1/scrape</code>, the same call a client makes.
+      It counts toward the site's key: a new site is answered by Laya and starts learning; a site with a live parser is
+      answered by the parser (and every K-th request is re-checked by Laya).</p>
+  </form>
+  <div id="pg-results" style="display:grid;gap:12px"></div>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const ROUTE = { parser: "Parser", laya: "Laya", both: "Parser + Laya check" };
+const MAX_URLS = 20, PARALLEL = 2;
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function show(v) {
+  if (v === null || v === undefined || v === "" || (Array.isArray(v) && !v.length)) return null;
+  return typeof v === "object" ? JSON.stringify(v) : String(v);
+}
+// parser sources are long XPath / JSON-LD paths: show the kind, keep the full path on hover
+function shortSrc(s) {
+  s = String(s ?? "");
+  const m = s.match(/^(xpath|css|jsonld|meta|regex|script_json|microdata)[:]/i);
+  if (m && s.length > 28) return m[1].toLowerCase() + ": …" + s.slice(-18);
+  return s.length > 40 ? s.slice(0, 38) + "…" : s;
+}
+function ms(v) { return v === null || v === undefined ? "–" : `${Math.round(v).toLocaleString("en-US")} ms`; }
+
+async function layaPill() {
+  try {
+    const st = await (await fetch("/v1/state")).json();
+    const pill = $("laya-pill");
+    pill.textContent = `Laya: ${st.laya.state}`;
+    pill.className = "pill" + (st.laya.state === "ready" ? " ready" : st.laya.state === "error" ? " err" : "");
+  } catch (e) {
+    $("laya-pill").textContent = "server offline";
+    $("laya-pill").className = "pill err";
+  }
+}
+
+function card(url) {
+  const el = document.createElement("article");
+  el.className = "res card-plain";
+  el.innerHTML = `<div class="res-head"><span class="res-url">${esc(url)}</span><span class="pending">fetching and parsing...</span></div>`;
+  $("pg-results").prepend(el);
+  return el;
+}
+
+function render(el, url, status, body, clientMs) {
+  if (status !== 200) {
+    el.innerHTML = `<div class="res-head"><span class="res-url">${esc(url)}</span><span class="route error">Error ${status}</span></div>
+      <div class="muted">${esc(body.error || body.detail || JSON.stringify(body))}</div>`;
+    return;
+  }
+  const m = body.metadata || {}, d = body.data || {}, conf = m.fieldConfidence || {}, src = m.sources || {};
+  const t = m.ms || {}, f = m.fetch || {};
+  const rows = Object.keys(d).map((k) => {
+    const v = show(d[k]), c = conf[k];
+    const cTxt = c === null || c === undefined ? "–" : Number(c).toFixed(2);
+    return `<tr><td>${esc(k)}</td>${v === null ? '<td class="v empty">empty</td>' : `<td class="v">${esc(v)}</td>`}
+      <td class="conf${c !== null && c !== undefined && c < 0.8 ? " low" : ""}">${cTxt}</td><td class="muted srccell" title="${esc(src[k] ?? "")}">${esc(shortSrc(src[k]))}</td></tr>`;
+  }).join("");
+  const version = m.parser_version ? ` v${m.parser_version}` : "";
+  el.innerHTML = `
+    <div class="res-head"><span class="res-url">${esc(url)}</span>
+      <span class="route ${esc(m.route)}">${esc((ROUTE[m.route] || m.route) + (m.route !== "laya" ? version : ""))}</span>
+      <span class="badge ${esc(m.state)}">${esc(m.state || "")}</span></div>
+    <div class="times"><span>Total <b>${ms(t.total)}</b></span><span>Fetch <b>${ms(f.ms)}</b> (${esc(f.source || "")}, ${esc(f.credits ?? 0)} credit)</span>
+      <span>Laya <b>${ms(t.laya)}</b></span><span>Parser <b>${ms(t.parser)}</b></span><span>Round trip <b>${ms(clientMs)}</b></span>
+      ${m.overlap !== undefined ? `<span>Laya agreement <b>${Math.round(m.overlap * 100)}%</b></span>` : ""}</div>
+    <div class="tbl"><table class="fields"><colgroup><col class="f"><col class="v"><col class="c"><col class="s"></colgroup><thead><tr><th>Field</th><th>Value</th><th>Confidence</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <details><summary class="muted">Response JSON (as the client receives it)</summary><pre>${esc(JSON.stringify(body, null, 2))}</pre></details>
+    <div class="muted hint">Site key: <code>${esc(m.key || "")}</code></div>`;
+}
+
+async function one(url, pageType, mode) {
+  const el = card(url);
+  const t0 = performance.now();
+  try {
+    const r = await fetch("/v1/scrape", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ url, page_type: pageType, mode }) });
+    let body;
+    try { body = await r.json(); } catch (e) { body = { error: "not JSON" }; }
+    render(el, url, r.status, body, performance.now() - t0);
+  } catch (e) {
+    render(el, url, 0, { error: String(e) }, performance.now() - t0);
+  }
+}
+
+$("pg-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const urls = [...new Set($("pg-urls").value.split(/\s+/).map((u) => u.trim()).filter((u) => /^https?:\/\//i.test(u)))];
+  if (!urls.length) { $("pg-msg").textContent = "Add at least one http(s) URL."; return; }
+  const list = urls.slice(0, MAX_URLS);
+  $("pg-msg").textContent = urls.length > MAX_URLS ? `First ${MAX_URLS} of ${urls.length} URLs.` : `${list.length} URL${list.length > 1 ? "s" : ""}...`;
+  $("pg-go").disabled = true;
+  const queue = list.slice();
+  const worker = async () => { while (queue.length) await one(queue.shift(), $("pg-type").value, $("pg-mode").value); };
+  await Promise.all(Array.from({ length: Math.min(PARALLEL, list.length) }, worker));
+  $("pg-go").disabled = false;
+  $("pg-msg").textContent = `Done: ${list.length} URL${list.length > 1 ? "s" : ""}.`;
+});
+$("pg-clear").addEventListener("click", () => { $("pg-results").innerHTML = ""; $("pg-msg").textContent = ""; });
+layaPill();
+setInterval(layaPill, 5000);
+</script>
+</body>
+</html>

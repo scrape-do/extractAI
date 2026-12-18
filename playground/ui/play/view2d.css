@@ -1,0 +1,103 @@
+/* The 2D map: a technical line drawing of the pipeline (grid paper, hairlines, one yellow thing: the travelling
+   request). Every rule is scoped under .schematic, the 2D map's svg, so the 3D scene's rules and these never meet.
+   The 2D and the 3D view share the stage slot: switching changes nothing around the map. */
+.v3 { --grid-major: #E2E2E2; }
+[data-theme="dark"] .v3 { --grid-major: #303030; }
+/* the grid paper is the whole stage's background (no box of its own around the map: view.css, .scene) */
+html[data-view="2d"] .stage {
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid-major) 1px, transparent 1px), linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
+  background-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px; background-position: -1px -1px; }
+
+.schematic .titleblock rect { fill: var(--surface); stroke: var(--stroke); stroke-width: 1.2; }
+.schematic .tb-t { font: 600 13.5px var(--font); fill: var(--ink); }
+.schematic .tb-s { font: 500 11px var(--mono); fill: var(--ink-2); }
+.schematic .lanelbl { font: 500 12px var(--font); fill: var(--ink-2); }
+.schematic .lanerule { stroke: var(--line-ctl); stroke-width: 1; stroke-dasharray: 2 4; }
+.schematic .edge { fill: none; stroke: var(--stroke-2); stroke-width: 1.4; transition: stroke .15s, opacity .25s; }
+.schematic .edge.main { stroke: var(--stroke); stroke-width: 1.6; }
+.schematic .edge.fan { stroke: var(--stroke-2); stroke-width: 1.1; opacity: .55; }
+.schematic .edge.fan.win { stroke: var(--stroke); opacity: 1; stroke-width: 2; }
+.schematic .edge.fast { stroke: var(--stroke); stroke-dasharray: 1.5 5; stroke-linecap: round; stroke-width: 1.8; opacity: .8; }
+.schematic .edge.kloop { stroke: var(--link); stroke-dasharray: 7 5; stroke-width: 1.6; }
+.schematic .edge.loop { stroke: var(--stroke); stroke-width: 1.4; opacity: .9; }
+.schematic .edge.hot { stroke: var(--accent) !important; stroke-width: 3.2 !important; opacity: 1 !important; stroke-dasharray: none !important; filter: drop-shadow(0 0 .6px var(--navy)) drop-shadow(0 0 .6px var(--navy)); }
+[data-theme="dark"] .schematic .edge.hot { filter: none; }
+.schematic .edge.off { opacity: .1 !important; }
+.schematic .edge.gone { opacity: 0 !important; }
+.schematic .bus { stroke: var(--stroke); stroke-width: 2.2; stroke-linecap: square; }
+.schematic .arrow { fill: none; stroke: var(--stroke); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.schematic .dimtick { stroke: var(--stroke-2); stroke-width: 1.4; }
+.schematic .edgelbl { font: 500 11.5px var(--font); fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.schematic .edgelbl.k { fill: var(--link); }
+
+.schematic .node { cursor: pointer; }
+.schematic .node .focusbox { fill: none; stroke: var(--focus); stroke-width: 2; display: none; }
+.schematic .node:focus-visible .focusbox { display: block; }
+.schematic .node.sel .focusbox { display: block; stroke-dasharray: 5 4; }
+.schematic .node .bg { fill: var(--surface); stroke: var(--stroke); stroke-width: 1.6; transition: fill .15s, stroke .15s; }
+.schematic .node .halo { fill: none; stroke: var(--link); stroke-width: 2.5; opacity: 0; }
+.schematic .node .nico { fill: none; stroke: var(--ink); color: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.schematic .node .fold { fill: none; stroke: var(--stroke); stroke-width: 1.4; }
+.schematic .node .pline { stroke: var(--stroke-2); stroke-width: 1.3; }
+.schematic .node .ttl { font: 600 13px var(--font); fill: var(--ink); }
+.schematic .node .sub { font: 500 11.5px var(--mono); fill: var(--ink-2); }
+.schematic .node:hover .bg { fill: var(--surface-2); }
+.schematic .node.flash .halo { animation: v1halo .8s var(--ease); }
+@keyframes v1halo { 0% { opacity: 1; } 100% { opacity: 0; } }
+.schematic .node.warn .bg, .schematic .node.err .bg { stroke: var(--bad-mark); stroke-width: 2.2; }
+.schematic .node.serving .bg { stroke-width: 2.6; }
+.schematic .node.gone { visibility: hidden; }
+.schematic .k-block .bg { stroke-width: 1.4; }
+.schematic .tap .hit { fill: transparent; }
+.schematic .tap .tapdot { fill: var(--surface); stroke: var(--stroke); stroke-width: 1.4; }
+.schematic .tap .tapline { stroke: var(--stroke-2); stroke-width: 1.1; }
+.schematic .tap .tapname { font: 500 12.5px var(--font); fill: var(--ink); }
+.schematic .tap .tapscore { font: 500 11px var(--mono); fill: var(--ink-2); }
+.schematic .tap .tapbar0 { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+.schematic .tap .tapbar1 { stroke: var(--ink-3); stroke-width: 3; stroke-linecap: round; transition: x2 .25s; }
+.schematic .tap:hover .tapname { text-decoration: underline; }
+.schematic .tap.win .tapdot { fill: var(--accent); stroke: var(--accent-edge); stroke-width: 1.4; }
+[data-theme="dark"] .schematic .tap.win .tapdot { stroke: var(--accent); }
+.schematic .tap.win .tapname { font-weight: 700; }
+.schematic .tap.win .tapbar1 { stroke: var(--ink); }
+.schematic .tap.win .tapscore { fill: var(--num); font-weight: 700; }
+.schematic .tap.off { opacity: .4; }
+.schematic .tap.off .tapname { text-decoration: line-through; }
+.schematic .slot { fill: var(--surface); stroke: var(--line-ctl); stroke-width: 1.2; transition: fill .25s; }
+.schematic .slot.full { fill: var(--ink); stroke: var(--ink); }
+.schematic .dimline { stroke: var(--stroke-2); stroke-width: 1; }
+.schematic .dimtxt { font: 500 11px var(--mono); fill: var(--ink-2); }
+.schematic .ckrow .ckmark { fill: var(--surface); stroke: var(--line-ctl); stroke-width: 1.5; }
+.schematic .ckrow .cklbl { font: 500 12.5px var(--font); fill: var(--ink); }
+.schematic .ckrow .ckval { font: 500 11px var(--mono); fill: var(--ink-2); }
+.schematic .kbadge .ktxt2 { font: 500 11.5px var(--font); fill: var(--ink-2); }
+.schematic .ckrow.ok .ckmark { fill: var(--ok-mark); stroke: var(--ok-mark); }
+.schematic .ckrow.ok .ckval { fill: var(--ok); }
+.schematic .ckrow.bad .ckmark { fill: var(--bad-mark); stroke: var(--bad-mark); }
+.schematic .ckrow.bad .ckval { fill: var(--bad); }
+.schematic .ckrow.run .ckmark { stroke: var(--ink); stroke-dasharray: 3 2.5; }
+.schematic .ckrow.na .ckmark { stroke-dasharray: 2 2; }
+.schematic .ckrow.gone { display: none; }
+.schematic .chipnote { font: 500 11px var(--mono); fill: var(--ink-2); }
+.schematic .chipnote.gone, .schematic .manual.gone { display: none; }
+.schematic .manualbox { fill: var(--surface); stroke: var(--stroke); stroke-width: 1.4; stroke-dasharray: 4 3; }
+.schematic .manualtxt { font: 600 12px var(--font); fill: var(--ink); }
+.schematic .k-station .spin { fill: none; stroke: var(--link); stroke-width: 2.5; stroke-dasharray: 6 9; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.schematic .working .spin { opacity: 1; animation: v1spin 1.4s linear infinite; }
+@keyframes v1spin { to { transform: rotate(360deg); } }
+.schematic .pmark { color: var(--site-0); fill: currentColor; } .schematic .pmark.m1 { color: var(--site-1); } .schematic .pmark.m2 { color: var(--site-2); } .schematic .pmark.m3 { color: var(--site-3); } .schematic .pmark.m4 { color: var(--site-4); } .schematic .pmark.m5 { color: var(--site-5); }
+.schematic .kbadge { cursor: pointer; }
+.schematic .kbadge .kb { fill: var(--surface); stroke: var(--link); stroke-width: 1.4; }
+.schematic .kbadge .ktxt { font: 600 12px var(--mono); fill: var(--link); }
+.schematic .kbadge.pulse .kb { animation: v1k .9s var(--ease); }
+@keyframes v1k { 0% { stroke: var(--ink); stroke-width: 3; } 100% { stroke: var(--link); stroke-width: 1.4; } }
+.schematic .kbadge .focusbox { fill: none; stroke: var(--focus); stroke-width: 2; display: none; }
+.schematic .kbadge:focus-visible .focusbox, .schematic .kbadge.sel .focusbox { display: block; }
+.schematic .tokg .head { fill: var(--accent); stroke: var(--accent-edge); stroke-width: 1.3; }
+.schematic .tokg .trail { fill: var(--accent); }
+.schematic .tokg.tk-bundle .head, .schematic .tokg.tk-check .head { fill: var(--surface); stroke: var(--link); stroke-width: 2; }
+.schematic .tokg.tk-bundle .trail, .schematic .tokg.tk-check .trail { fill: var(--link); }
+.schematic .tokg.tk-repair .head { fill: var(--surface); stroke: var(--bad-mark); stroke-width: 2; }
+.schematic .tokg.tk-repair .trail { fill: var(--bad-mark); }
+

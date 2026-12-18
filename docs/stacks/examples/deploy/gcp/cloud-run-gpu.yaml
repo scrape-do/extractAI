@@ -1,0 +1,36 @@
+# Cloud Run service for one model on an NVIDIA L4. A GPU instance needs at least 4 CPU and 16 GiB and
+# instance-based billing (CPU always allocated); the image is built with Dockerfile.model on scrape-ai-minimal:cuda.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: scrape-ai-product
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "1"
+        autoscaling.knative.dev/maxScale: "3"
+        run.googleapis.com/cpu-throttling: "false"
+        run.googleapis.com/gpu-zonal-redundancy-disabled: "true"
+    spec:
+      containerConcurrency: 4
+      timeoutSeconds: 300
+      nodeSelector:
+        run.googleapis.com/accelerator: nvidia-l4
+      containers:
+        - image: europe-west1-docker.pkg.dev/my-project/scrape-ai/scrape-ai-product:cuda
+          ports:
+            - containerPort: 8080
+          env:
+            - {name: SDOAI_PAGE_TYPES, value: ecommerce_product}
+            - {name: SDOAI_DEVICE, value: cuda}
+            - {name: SDOAI_AUTOPARSER, value: "0"}
+            - name: SDOAI_API_TOKEN
+              valueFrom:
+                secretKeyRef: {name: scrape-ai-api-token, key: latest}
+          resources:
+            limits: {cpu: "4", memory: 16Gi, nvidia.com/gpu: "1"}
+          startupProbe:
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 10
+            failureThreshold: 30

@@ -1,0 +1,3 @@
+{"url": "https://shop.example.com/products/trailrunner-2", "html_file": "ecommerce_product.html",
+ "note": "A made-up product page. The smoke parse passes when every field below comes out equal (eval.same).",
+ "expect": {"title": "Trailrunner 2 Running Shoe", "price": 129.0, "currency": "USD"}}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="pg-shared" content="/shared/">
+<meta name="pg-tips" content="/play/tooltips.json">
+<title>Laya playground · Scrape.do</title>
+<script>(function(){var t,v;try{t=localStorage.getItem("sdo-pg.theme");v=localStorage.getItem("sdo-pg.view")}catch(e){}var qt=(location.search.match(/[?&]theme=(light|dark|auto)\b/i)||[])[1];if(qt)t=qt.toLowerCase();if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;var q=(location.search.match(/[?&]view=(2d|3d)\b/i)||[])[1];v=(q||v||"3d").toLowerCase();if(v!=="2d"&&v!=="3d")v="3d";document.documentElement.dataset.view=v;})();</script>
+<link rel="icon" href="/shared/brand/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/sdo.css">
+<link rel="stylesheet" href="/play/view.css">
+<link rel="stylesheet" href="/play/view2d.css">
+<link rel="stylesheet" href="/_shared/inspector.css">
+</head>
+<body class="v3">
+<a class="skip" href="#urls-in">Skip to the URL box</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="top-brand" href="/" title="Laya playground">
+      <img class="logo logo-on-light" src="/shared/brand/logo.svg" alt="Scrape.do" width="128" height="25">
+      <img class="logo logo-on-dark" src="/shared/brand/logo-light.svg" alt="Scrape.do" width="128" height="24">
+    </a>
+    <span class="top-name">Laya playground</span>
+    <span class="pill" id="conn-pill" role="status" aria-live="polite"><span class="dot"></span><span>Connecting…</span></span>
+    <div class="top-actions">
+      <button class="btn ghost" id="btn-settings" type="button" aria-haspopup="dialog" aria-controls="drawer"><i data-icon="settings"></i><span class="btn-t">Settings</span></button>
+      <div class="viewseg" id="view-switch" role="group" aria-label="Map view">
+        <button type="button" data-view="2d" aria-pressed="false" title="The pipeline as a flat line drawing">2D</button>
+        <button type="button" data-view="3d" aria-pressed="true" title="The pipeline as an isometric scene">3D</button>
+      </div>
+      <button class="btn ghost" id="btn-theme" type="button"></button>
+    </div>
+  </div>
+  <div class="replaybar" id="replaybar" hidden></div>
+</header>
+
+<main class="main" id="main">
+  <div class="banner" id="banner" hidden role="alert"></div>
+  <section class="stagewrap" aria-labelledby="stage-h">
+    <div class="stage">
+      <div class="stage-head">
+        <h1 class="stage-h" id="stage-h">One request through Laya, and the parser it earns</h1>
+        <div class="welcome" id="welcome"><span>New here?</span><button class="btn small primary" type="button" id="welcome-demo"><i data-icon="play"></i><span class="btn-t">Play the demo</span></button><button class="linkbtn" type="button" id="welcome-sites">or paste your own URLs</button></div>
+        <div class="legend" id="legend" aria-label="Sites in this run"></div>
+      </div>
+      <div class="dock" role="region" aria-label="Pages and the run">
+        <label class="sr" for="urls-in">URLs to parse or run, one per line</label>
+        <textarea id="urls-in" rows="1" spellcheck="false" placeholder="Paste a URL (or many)"></textarea>
+        <button class="btn" id="btn-parse-now" type="button" title="Laya reads the first URL once, right away; nothing is stacked"><i data-icon="bolt"></i><span class="btn-t">Parse once</span></button>
+        <button class="btn" id="btn-add" type="button" title="Add the URLs to the list (Ctrl+Enter)"><i data-icon="plus"></i><span class="btn-t">Add</span></button>
+        <span class="dock-div" aria-hidden="true"></span>
+        <button class="btn primary" id="btn-run" type="button" title="Run every URL in the list through the autoparser"><i data-icon="play"></i><span class="btn-t">Run</span></button>
+        <button class="btn" id="btn-demo" type="button" aria-pressed="false"><i data-icon="demo"></i><span class="btn-t">Demo</span></button>
+        <button class="btn icon" id="btn-stop" type="button" disabled aria-label="Stop" title="Stop the run or the demo"><i data-icon="stop"></i></button>
+        <button class="btn icon" id="btn-reset" type="button" aria-label="Reset" title="Drop parsers, stacks and counters"><i data-icon="reset"></i></button>
+        <p class="dock-note hint" id="add-note" aria-live="polite"></p>
+      </div>
+
+      <div class="scene-scroll"><div class="scene" id="viz"></div></div>
+      <p class="now" aria-live="polite"><span class="now-dot" id="now-dot"></span><span class="now-text" id="now-text">Paste a URL below and press Parse once, add URLs and press Run, or press Demo.</span><span class="now-step" id="now-step"></span></p>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Counters">
+    <div class="stat"><span class="n" id="c-requests">0</span><span class="l">requests</span></div>
+    <div class="stat"><span class="n" id="c-laya">0</span><span class="l">read by Laya</span></div>
+    <div class="stat"><span class="n" id="c-parser">0</span><span class="l">read by a parser</span></div>
+    <div class="stat hl"><span class="n" id="c-saved">0%</span><span class="l">Laya calls saved</span><span class="meter" aria-hidden="true"><i id="c-saved-bar"></i></span></div>
+    <div class="stat"><span class="n" id="c-jobs">0</span><span class="l">writer jobs</span></div>
+    <div class="stat"><span class="n" id="c-cost">$0.00</span><span class="l">writer cost</span></div>
+  </section>
+
+  <div class="bento">
+    <section class="tile t-result" aria-labelledby="res-h">
+      <div class="tile-h"><h2 id="res-h">Result</h2><div class="seg small" role="tablist" aria-label="Result view" id="res-view"></div></div>
+      <div class="res-meta" id="res-meta"></div>
+      <div class="res-body" id="res-body" role="tabpanel" aria-labelledby="res-h" tabindex="0"></div>
+    </section>
+    <section class="tile t-sites" aria-labelledby="sites-h">
+      <div class="tile-h"><h2 id="sites-h">Sites</h2><span class="hint" id="sites-sum"></span></div>
+      <div class="sitecards" id="sitecards"></div>
+    </section>
+    <section class="tile t-pages" id="pages" aria-labelledby="pages-h">
+      <div class="tile-h"><h2 id="pages-h">Pages in the list</h2><span class="hint"><span id="urls-sum">No URLs yet</span> · <span id="sites-count">0</span> sites</span></div>
+      <div class="row"><button class="btn small ghost" id="btn-examples" type="button">Load the examples</button><button class="btn small ghost" id="btn-clear-urls" type="button">Clear the list</button>
+        <label class="mini">Repeat <input type="number" id="run-repeat" min="1" max="50" value="1" inputmode="numeric"></label>
+        <label class="mini">Page type <select id="run-type"></select></label></div>
+      <div class="sitelist" id="sitelist"></div>
+    </section>
+    <section class="tile t-log" aria-labelledby="log-h">
+      <div class="tile-h"><h2 id="log-h">Event log</h2><div class="log-tools" id="log-tools"></div></div>
+      <ol class="logl" id="logl" tabindex="0" aria-label="Event log"></ol>
+    </section>
+  </div>
+  <footer class="foot">
+    <span>Local playground: pages, keys and results stay on this machine.</span>
+    <span>Hover or <kbd>Tab</kbd> to any part of the map to see what it is; <kbd>Esc</kbd> hides it</span>
+  </footer>
+</main>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden></aside>
+<dialog class="shotbox" id="shotbox" aria-labelledby="shotbox-cap"></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="/shared/icons.js"></script>
+<script src="/play/viz2d.js"></script>
+<script src="/play/viz3d.js"></script>
+<script src="/shared/core.js"></script>
+<!-- the site inspector: sites in the list, the legend and the site cards open it; "All sites" lists every one -->
+<script src="/_shared/inspector.js"></script>
+<script>SiteInspector.mount({ indexButton: { after: "#sites-h", label: "All sites" } });</script>
+</body>
+</html>

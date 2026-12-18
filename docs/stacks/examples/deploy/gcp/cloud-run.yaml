@@ -1,0 +1,32 @@
+# Cloud Run service for one model, CPU only (`gcloud run services replace cloud-run.yaml --region europe-west1`).
+# containerConcurrency is low on purpose: one instance parses one page at a time, so extra requests should start
+# another instance instead of waiting in this one. For an L4 GPU, see cloud-run-gpu.yaml.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: scrape-ai-news-article
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "1"       # 0 allows scale to zero; the first request then waits for the load
+        autoscaling.knative.dev/maxScale: "10"
+    spec:
+      containerConcurrency: 2
+      timeoutSeconds: 300
+      containers:
+        - image: europe-west1-docker.pkg.dev/my-project/scrape-ai/scrape-ai-news-article:cpu
+          ports:
+            - containerPort: 8080
+          env:
+            - {name: SDOAI_PAGE_TYPES, value: news_article}
+            - {name: SDOAI_AUTOPARSER, value: "0"}
+            - name: SDOAI_API_TOKEN
+              valueFrom:
+                secretKeyRef: {name: scrape-ai-api-token, key: latest}
+          resources:
+            limits: {cpu: "4", memory: 4Gi}
+          startupProbe:
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 10
+            failureThreshold: 30

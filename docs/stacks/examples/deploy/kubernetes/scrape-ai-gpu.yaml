@@ -1,0 +1,55 @@
+# One model on a GPU node: the image built with Dockerfile.model on BASE=scrape-ai-minimal:cuda. The cluster needs
+# the NVIDIA device plugin (or GPU Operator) so nodes offer nvidia.com/gpu. A whole GPU per pod unless the cluster
+# shares GPUs (time-slicing); one model uses about 1.3 GB of GPU memory.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scrape-ai-product
+  labels: {app: scrape-ai, model: product}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: scrape-ai, model: product}
+  template:
+    metadata:
+      labels: {app: scrape-ai, model: product}
+    spec:
+      # pick GPU nodes the way your cluster labels them, e.g. GKE: cloud.google.com/gke-accelerator: nvidia-l4
+      nodeSelector:
+        nvidia.com/gpu.present: "true"
+      tolerations:
+        - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+      containers:
+        - name: model
+          image: registry.example.com/scrape-ai-product:cuda
+          ports:
+            - {name: http, containerPort: 8080}
+          env:
+            - {name: SDOAI_PAGE_TYPES, value: ecommerce_product}
+            - {name: SDOAI_DEVICE, value: cuda}
+          envFrom:
+            - secretRef: {name: scrape-ai-tokens}
+          resources:
+            requests: {cpu: "2", memory: 3Gi}
+            limits: {memory: 5Gi, nvidia.com/gpu: 1}   # a GPU process peaks at 3.8-3.9 GB RAM during a reload
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: scrape-ai-product
+spec:
+  selector: {app: scrape-ai, model: product}
+  ports:
+    - {name: http, port: 8080, targetPort: http}

@@ -1,0 +1,52 @@
+Screenshot labels for training pages from an open vision-language model (27 Nov 2026, round product-v10)
+====================================================================================================
+
+What it does: stored product pages are rendered on a rented GPU machine into the same screenshot pack the screenshot
+keyers read (bench/gold_pack.py), and Qwen/Qwen3.5-27B (Apache-2.0) answers each page with the keyers' instructions
+and JSON schema. Measured on the 750 design pages first (work/vlm_labeller/, score_vlm.py): 96% of the values the keys
+show get a label, 97.7% of the labels are right; brand 549 of 610 labelled, 93.1% right.
+
+Files here are copies of what ran from <round>/work/vlm_train/ (the paths inside them point there).
+
+This PC
+  pack_html.py        pages n = lo..hi of pages_all.jsonl -> html/part_<k>/part_<k>.jsonl.gz ({n, url, hidden}), markup
+                      hidden with bench/common.hide; at most 4 processes; stops under 3 GB free on D:
+  upload_parts.sh     <pod> <parts...>: one upload at a time, local part deleted after it is unpacked there
+  pull_answers.sh     <pod> [sample]: answers/, render index, usage, refusals, logs -> this disk (can run any time)
+  finish_pod.sh       <pod> [sample]: waits for LABEL-DONE, retries refused pages, pulls; never deletes a machine
+
+machine/  (pushed as /workspace/vt)
+  run_all.sh          installs, renderer, model server, label client; run once with nohup
+  setup_vlm.sh        vllm 0.33.0 in venv-vlm          setup_render.sh   playwright 1.64.1 + pillow 13.0.0 + Chromium
+  serve.sh            vllm serve, no start-up kernel builds (VLLM_USE_FLASHINFER_SAMPLER=0, --gdn-prefill-backend triton)
+  render_pages.py     20 worker processes, one browser each; pages/NNNNNN_1.png, _2.png, .txt; index.jsonl
+  label_pages.py      one request per rendered page, direct answers, temperature 0; answers/NNNNNN.json
+  retry_refused.sh    after the first pass: pages refused with HTTP 4xx asked again (a sliver second screenshot left out)
+  status.sh           one screen of progress
+  page_shot.py        NOT copied here: it is ai/page_shot.py as it stands
+  vt_text.py          bench/gold_label.visible_text copied out of that file (the file itself imports the secrets reader)
+  schema.json, INSTRUCTIONS.md   the keyers' answer schema and instructions (bench/gold_label.SCHEMA, gold_pack.py)
+
+Order
+  1  node runpod/pod.mjs up vlm-a --gpu h100sxm --hours 2.5 --cloud secure --disk 140
+  2  python pack_html.py --lo 1 --hi 12000
+  3  node runpod/pod.mjs push vlm-a <work>/vlm_train/vt ; then on it: nohup bash /workspace/vt/run_all.sh 20 &
+  4  bash upload_parts.sh vlm-a 000 002 ...        (it writes ALL-UPLOADED on the machine at the end)
+  5  bash finish_pod.sh vlm-a sample               (LABEL-DONE -> retry -> pull)
+  6  check the counts on this disk, then node runpod/pod.mjs down vlm-a
+
+Never uploaded: answer keys, gold files, .env, anything else of ai/, bench/, training/, autoparser/.
+
+What the first run showed (27 Nov 2026, 47,658 training pages on H100s)
+  - Labelling is the slow step: 128 pages a minute per machine with 32 requests at once (113-120 with 24; the answers
+    do not depend on it). Rendering does 415-430 pages a minute per machine with 20 workers. A page is 4,400 input
+    tokens and 164 output tokens.
+  - Start-up of a machine: 1.5 min installs, 5 min model download and load; the renderer starts after the installs.
+  - Upload from this PC: about 1.2 MB/s in all; a part of 500 pages is 20-35 MB.
+  - 99.86% of the pages render (the rest: screenshot timeouts), 99.96% of the rendered pages get a valid answer.
+  - A second screenshot under 32 px high is left out (label_pages.py): the model's image step refuses it.
+  - Pull often and only what is new (pull_answers.sh keeps a marker on the machine): unpacking 16,000 small files on
+    this disk takes two minutes, and a machine deletes itself at its booked end whether or not it was pulled.
+  - The account allows 8 GPUs at once; a refused `up` says GPU_CONCURRENCY_EXCEEDED.
+  - leftover.py <lo> <hi> says which pages still have no answer; pack_html.py --only-n packs exactly those.
+  - Phase 3 (pages_addon.jsonl) was prepared and not run: pack_loop3.sh, then HTML=html3 bash upload_parts.sh <pod> ...

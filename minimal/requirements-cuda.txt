@@ -1,0 +1,14 @@
+# scrape-ai minimal, torch for an NVIDIA GPU, CUDA 13 (driver 580 or newer). Step 1 of 2 (step 2: requirements.txt).
+#   Windows: python -m pip install --no-cache-dir --no-deps --require-hashes --index-url https://download.pytorch.org/whl/cu130 -r requirements-cuda.txt
+#            (the CUDA libraries are inside the torch wheel)
+#   Linux:   do NOT use this file. torch needs its CUDA runtime wheels (cuda-toolkit, nvidia-*, triton, about 3 GB)
+#            from the same index, and the hashes below would switch on hash checking for those too, which are not
+#            listed. Run instead:
+#            python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu130 torch==2.14.1+cu130
+#            (pip still checks every file against the sha256 the index publishes; requirements.txt then re-pins the
+#            shared packages with hashes). A fully hashed Linux CUDA lock has to be built on a Linux host
+#            (pip-compile --generate-hashes); it was not built here.
+# Hashes: the cp313 wheels the PyTorch index publishes (manylinux_2_28_x86_64, win_amd64).
+torch==2.14.1+cu130 \
+    --hash=sha256:3a78ea0a4d6605c1e351b33ab8aabe44ddb815239cec00cc6f85555d26c0a5a5 \
+    --hash=sha256:f064c797bb497daf2b2b5e32b6d794abef087e3f24e758e6c6f8010bd2698319

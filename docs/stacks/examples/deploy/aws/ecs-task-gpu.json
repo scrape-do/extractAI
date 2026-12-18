@@ -1,0 +1,32 @@
+{
+  "family": "scrape-ai-product-gpu",
+  "requiresCompatibilities": ["EC2"],
+  "networkMode": "awsvpc",
+  "executionRoleArn": "arn:aws:iam::111122223333:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "model",
+      "image": "111122223333.dkr.ecr.us-east-1.amazonaws.com/scrape-ai-product:cuda",
+      "essential": true,
+      "memory": 6144,
+      "cpu": 2048,
+      "resourceRequirements": [{"type": "GPU", "value": "1"}],
+      "portMappings": [{"containerPort": 8080, "protocol": "tcp"}],
+      "environment": [
+        {"name": "SDOAI_PAGE_TYPES", "value": "ecommerce_product"},
+        {"name": "SDOAI_DEVICE", "value": "cuda"}
+      ],
+      "secrets": [
+        {"name": "SDOAI_API_TOKEN", "valueFrom": "arn:aws:secretsmanager:us-east-1:111122223333:secret:scrape-ai/api-token"},
+        {"name": "SDOAI_ADMIN_TOKEN", "valueFrom": "arn:aws:secretsmanager:us-east-1:111122223333:secret:scrape-ai/admin-token"}
+      ],
+      "healthCheck": {
+        "command": ["CMD-SHELL", "python -c \"import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=4).status == 200 else 1)\""],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 180
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+ "about": "The public demo's one-click examples (core/public.py load_examples reads \"examples\" only, and in live mode shows an example only when its \"model\" reads pages on that host): public pages of big, well-known sites, one per page type, no page about a private person. Each one in \"examples\" was fetched through Scrape.do and parsed on the demo host (lane E, 18 Dec 2026): cecotec.es (four product pages; the open-model writer built that site's parser, agreement 0.868-0.974), apartments.com (real estate, 9 of 9 fields), apple.com (a store page, 4 of 7). \"pending\" holds candidates whose model packs were not on the demo host yet; each moves into \"examples\" once it is checked there the same way (the ikea.com list page read 24 entries with the listing engine's rules on CPU).",
+ "examples": [
+  {
+   "label": "Product",
+   "model": "ecommerce_product",
+   "type": "auto",
+   "site": "cecotec.es",
+   "urls": [
+    "https://cecotec.es/es/ventiladores-de-techo/energysilence-lampaero-650-black-design-m",
+    "https://cecotec.es/es/freidoras-sin-aceite/cecofry-rain-m",
+    "https://cecotec.es/es/freidoras-sin-aceite/cecofrygrill-smokin-8500",
+    "https://cecotec.es/es/freidoras-sin-aceite/cecofry-duolevel-10000"
+   ]
+  },
+  {
+   "label": "Apartments",
+   "model": "real_estate_listing",
+   "type": "auto",
+   "site": "apartments.com",
+   "urls": [
+    "https://www.apartments.com/the-riverdale-tower-the-bronx-ny/db9r3kj/"
+   ]
+  },
+  {
+   "label": "Store",
+   "model": "local_business",
+   "type": "auto",
+   "site": "apple.com",
+   "urls": [
+    "https://www.apple.com/retail/fifthavenue/"
+   ]
+  }
+ ],
+ "pending": [
+  {
+   "label": "List page",
+   "model": "listing_page",
+   "type": "auto",
+   "site": "ikea.com",
+   "urls": [
+    "https://www.ikea.com/us/en/cat/bookcases-10382/"
+   ]
+  },
+  {
+   "label": "Article",
+   "model": "news_article",
+   "type": "auto",
+   "site": "bbc.com",
+   "urls": [
+    "https://www.bbc.com/news/articles/cqj9mmre7v1mo"
+   ]
+  },
+  {
+   "label": "Hotel",
+   "model": "hotel_or_travel",
+   "type": "auto",
+   "site": "marriott.com",
+   "urls": [
+    "https://www.marriott.com/en-us/hotels/nycmq-new-york-marriott-marquis/overview/"
+   ]
+  },
+  {
+   "label": "Vehicle",
+   "model": "vehicle_listing",
+   "type": "auto",
+   "site": "cars.com",
+   "urls": [
+    "https://www.cars.com/vehicledetail/d4c2faad-504f-4173-a70d-d1cb3101ab19/"
+   ]
+  },
+  {
+   "label": "Event",
+   "model": "event",
+   "type": "auto",
+   "site": "eventbrite.com",
+   "urls": [
+    "https://www.eventbrite.com/e/chelsea-market-high-line-hudson-yards-food-history-tour-tickets-56339550111"
+   ]
+  },
+  {
+   "label": "Job",
+   "model": "job_posting",
+   "type": "auto",
+   "site": "greenhouse.io",
+   "urls": [
+    "https://job-boards.greenhouse.io/pinterest/jobs/8444348"
+   ]
+  },
+  {
+   "label": "Discussion",
+   "model": "discussion",
+   "type": "auto",
+   "site": "stackoverflow.com",
+   "urls": [
+    "https://stackoverflow.com/questions/927358/how-do-i-undo-the-most-recent-local-commits-in-git"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "about": "Decisions the training loop reads.",
+ "ai_written_labels": {
+  "granted": false,
+  "evidence": null,
+  "note": "If you train on labels from AI-written parsers, use a model whose licence allows training on its outputs."
+ },
+ "real_estate_pii": {
+  "mask": true,
+  "note": "Agent names, phones and e-mails are masked in every training copy (AGENTS.md rule)."
+ },
+ "retention_days": 365,
+ "retention_note": "Suggested in specs/failure-capture.md: 12 months for the training store, deletion on request per site or customer."
+}

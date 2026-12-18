@@ -1,0 +1,42 @@
+# secrets: never committed (.env.example lists the names)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.ovpn
+
+# environments and caches
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# models, page data and run state: too big for git, shipped as add-on packs (ADDONS.md)
+models/*
+!models/README.md
+!models/serving.json
+data/
+corpus/
+bench/tasks/
+bench/results/
+bench/results_pod/
+bench/results_v5/
+competitor-test/audit/shots/
+autoparser/tmp/
+runpod/ledger*.json
+runpod/logs/
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.safetensors
+*.pt
+*.bin
+*.onnx
+*.zip
+*.tgz
+*.tar.gz
+

@@ -1,0 +1,34 @@
+{
+ "about": "Promotion gates per page type, read by eval_gate.py and build_dataset.py. role target = the sets a new model must improve; frozen = sets it must not regress on. markup 1 = served as live (both readers), 0 = Laya alone. ${ROUND} = the round folder, ${SCRAPE_AI_RUN} from .env.",
+ "ecommerce_product": {
+  "env": {"SPANS": "0", "CAND_MODE": "elements", "CAND_K": "10", "PRODUCT_EXTRA_LABELS": "1", "REQUIRED_FILL": "1", "PYTHONUTF8": "1"},
+  "sets": [
+   {"name": "sealed", "role": "frozen", "markup": 1, "tasks": "${SCRAPE_AI_RUN}/lockbox/product_lockbox_raw.jsonl", "gold": "${SCRAPE_AI_RUN}/gold/gold_lockbox.jsonl", "why": "25 shops outside every crawl: the release gate; never tuned on"},
+   {"name": "demo", "role": "frozen", "markup": 1, "tasks": "${SCRAPE_AI_RUN}/data/product_demo_v5_raw.jsonl", "gold": "${SCRAPE_AI_RUN}/gold/gold_demo.jsonl", "why": "25 held-out shops, screenshot key"},
+   {"name": "real_traffic", "role": "frozen", "markup": 0, "tasks": "${SCRAPE_AI_RUN}/data/product_test.jsonl", "gold": "${SCRAPE_AI_RUN}/gold/gold_test.jsonl", "why": "real-traffic product pages, Laya alone"},
+   {"name": "fresh", "role": "target", "markup": 1, "tasks": "${SCRAPE_AI_RUN}/data/product_fresh_raw.jsonl", "gold": "${SCRAPE_AI_RUN}/gold/gold_fresh.jsonl", "why": "145 never-seen shops: the cold-start goal"},
+   {"name": "quarter_holdout", "role": "target", "markup": 0, "tasks": "${ROUND}/tasks/test.jsonl", "gold": null, "why": "this quarter's held-out domains, labels from markup/referee, Laya alone"}
+  ],
+  "never_train": ["${SCRAPE_AI_RUN}/data/product_dev.jsonl", "${SCRAPE_AI_RUN}/data/product_wdc.jsonl", "${SCRAPE_AI_RUN}/data/product_demo_v5.jsonl"],
+  "never_train_optional": ["${SCRAPE_AI_RUN}/data/tasks_crux_dev_v4.jsonl", "${SCRAPE_AI_RUN}/data/tasks_crux_test_v4.jsonl", "${SCRAPE_AI_RUN}/data/tasks_1500_v4.jsonl"],
+  "rules": {"target_min_gain_pts": 1.0, "target_ci_low_gt_pts": 0.0, "frozen_max_drop_pts": 1.0, "field_max_drop_pts": 3.0, "field_min_n": 20, "latency_p50_max_ratio": 1.25, "bootstrap": 1000},
+  "predictions": {
+   "prod-v5": {"sealed": "${REPO}/bench/results/laya-laya-lb-v5-both.jsonl", "demo": "${REPO}/bench/results/laya-laya-gs-v5-demo-both.jsonl", "real_traffic": "${REPO}/bench/results/laya-laya-gs-v5-test-hidden.jsonl", "fresh": "${REPO}/bench/results/laya-laya-gs-v5-fresh-both.jsonl"},
+   "prod-v6": {"sealed": "${REPO}/bench/results/laya-laya-lb-v6-both.jsonl", "demo": "${REPO}/bench/results/laya-laya-gs-v6-demo-both.jsonl", "real_traffic": "${REPO}/bench/results/laya-laya-gs-v6-test-hidden.jsonl", "fresh": "${REPO}/bench/results/laya-laya-gs-v6-fresh-both.jsonl"},
+   "prod-v8": {"sealed": "${REPO}/bench/results/laya-laya-lb-v8-both.jsonl", "demo": "${REPO}/bench/results/laya-laya-gs-v8-demo-both.jsonl", "real_traffic": "${REPO}/bench/results/laya-laya-gs-v8-test-hidden.jsonl", "fresh": "${REPO}/bench/results/laya-laya-gs-v8-fresh-both.jsonl"}
+  }
+ },
+ "real_estate_listing": {
+  "env": {"SPANS": "0", "CAND_MODE": "elements", "PYTHONUTF8": "1"},
+  "sets": [
+   {"name": "re_test", "role": "frozen", "markup": 0, "tasks": "${SCRAPE_AI_RUN}/data/re_test.jsonl", "gold": "${SCRAPE_AI_RUN}/gold/gold_re_test.jsonl", "why": "listing test split, screenshot key (85 pages)"},
+   {"name": "quarter_holdout", "role": "target", "markup": 0, "tasks": "${ROUND}/tasks/test.jsonl", "gold": null, "why": "this quarter's held-out portals"}
+  ],
+  "missing": "No real-estate sealed set yet (25 unseen portals on several platforms, TRAINING.md section 5): build it before the first real-estate promotion.",
+  "never_train": ["${SCRAPE_AI_RUN}/data/re_dev.jsonl"],
+  "rules": {"target_min_gain_pts": 1.0, "target_ci_low_gt_pts": 0.0, "frozen_max_drop_pts": 1.5, "field_max_drop_pts": 4.0, "field_min_n": 15, "latency_p50_max_ratio": 1.25, "bootstrap": 1000},
+  "predictions": {
+   "re-elements": {"re_test": "${REPO}/bench/results/pod/laya-laya-re-new-test.jsonl"}
+  }
+ }
+}

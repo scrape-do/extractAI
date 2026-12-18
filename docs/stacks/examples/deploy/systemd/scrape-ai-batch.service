@@ -1,0 +1,12 @@
+# A nightly batch over the pages the crawl stored yesterday (started by scrape-ai-batch.timer).
+# /etc/scrape-ai/batch.env: SCRAPE_AI_URL (or SCRAPE_AI_ENDPOINTS), PAGES_ROOT, PAGE_TYPE.
+# In ExecStart, $$ and %% hand a literal $ and % to the shell (systemd would expand them itself).
+[Unit]
+Description=scrape-ai batch over yesterday's stored pages
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=scrape-ai
+EnvironmentFile=/etc/scrape-ai/batch.env
+ExecStart=/bin/sh -c 'day=$$(date -d yesterday +%%F); exec /opt/scrape-ai/.venv/bin/python /opt/scrape-ai/docs/stacks/examples/batch.py "$${PAGES_ROOT}/$${day}/pages.tsv" "$${PAGE_TYPE}" "$${PAGES_ROOT}/$${day}/$${PAGE_TYPE}.jsonl"'

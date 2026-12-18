@@ -1,0 +1,13 @@
+{
+ "url": "https://shop.example.com/shoes/running",
+ "html_file": "listing_page.html",
+ "entity": "product",
+ "note": "A made-up category page: 12 products, 2 sponsored products inside the results and 1 promo tile that is not an entry. Every loaded engine must return exactly this.",
+ "expect": {
+  "main_entries": 14,
+  "sponsored_in_main": 2,
+  "first_title": "Trailrunner 2 Running Shoe",
+  "last_title": "Alder Night Runner",
+  "not_entries": ["Free shipping this week"]
+ }
+}

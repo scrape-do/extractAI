@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoparser</title>
+<link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">ap</div>
+    <div>
+      <h1>Autoparser</h1>
+      <p class="sub">Laya learns each site, the writer model writes a parser, Laya re-checks every K-th request</p>
+    </div>
+  </div>
+  <div class="controls">
+    <span id="laya-pill" class="pill">Laya: loading</span>
+    <label class="ctl">Mode
+      <select id="mode">
+        <option value="replay">replay</option>
+        <option value="live">live</option>
+        <option value="record">record</option>
+      </select>
+    </label>
+    <label class="ctl toggle"><input type="checkbox" id="store-html"> Store HTML</label>
+    <button id="demo-btn" class="btn primary">Start demo run</button>
+    <button id="pause-btn" class="btn ghost" hidden>Pause</button>
+    <button id="reset-btn" class="btn ghost">Reset</button>
+    <a class="btn ghost" href="/ui/playground.html" style="text-decoration:none">Playground</a>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="left">
+    <div class="strip" id="strip">
+      <div class="stat"><span class="v" id="s-req">0</span><span class="l">requests</span></div>
+      <div class="stat"><span class="v" id="s-laya">0</span><span class="l">Laya calls</span></div>
+      <div class="stat"><span class="v" id="s-parser">0</span><span class="l">parser calls</span></div>
+      <div class="stat hero"><span class="v" id="s-saved">0%</span><span class="l">Laya calls saved</span></div>
+      <div class="stat"><span class="v" id="s-writer">0</span><span class="l" id="s-writer-l">Writer jobs · $0.00</span></div>
+      <div class="stat wide"><span class="v lat" id="s-lat">– / – / –</span><span class="l">median ms: Laya / parser / check</span></div>
+    </div>
+
+    <div class="schematic card-plain">
+      <svg id="flow" viewBox="0 0 1200 270" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Request flow">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="arrowhead"/>
+          </marker>
+        </defs>
+        <!-- edges -->
+        <path id="e-client-sdo" class="edge" d="M150,135 L235,135" marker-end="url(#arrow)"/>
+        <path id="e-sdo-web" class="edge" d="M375,135 L455,135" marker-end="url(#arrow)"/>
+        <path id="e-web-laya" class="edge" d="M595,120 C640,120 640,62 690,62" marker-end="url(#arrow)"/>
+        <path id="e-web-parser" class="edge" d="M595,150 C640,150 640,208 690,208" marker-end="url(#arrow)"/>
+        <path id="e-laya-stack" class="edge" d="M830,62 L905,62" marker-end="url(#arrow)"/>
+        <path id="e-stack-writer" class="edge" d="M1045,62 C1100,62 1100,125 1100,150" marker-end="url(#arrow)"/>
+        <path id="e-writer-parser" class="edge writer-edge" d="M1040,208 L835,208" marker-end="url(#arrow)"/>
+        <path id="e-check" class="edge check-edge" d="M760,92 L760,178" marker-end="url(#arrow)"/>
+        <path id="e-resp-laya" class="edge resp-edge" d="M700,27 L700,12 L60,12 L60,98" marker-end="url(#arrow)"/>
+        <path id="e-resp-parser" class="edge resp-edge" d="M700,243 L700,260 L60,260 L60,172" marker-end="url(#arrow)"/>
+        <text x="380" y="27" class="edge-label resp-label">response JSON to the client</text>
+        <text x="380" y="253" class="edge-label resp-label">response JSON to the client</text>
+        <text x="772" y="140" class="edge-label">checks every K-th</text>
+        <text x="938" y="226" class="edge-label">writes parser</text>
+        <!-- full token paths -->
+        <path id="p-laya" class="tpath" d="M80,135 L520,135 L595,120 C640,120 640,62 690,62 L760,62"/>
+        <path id="p-parser" class="tpath" d="M80,135 L520,135 L595,150 C640,150 640,208 690,208 L760,208"/>
+        <path id="p-sample" class="tpath" d="M760,62 L975,62"/>
+        <path id="p-writer" class="tpath" d="M975,62 L1045,62 C1100,62 1100,125 1100,180"/>
+        <path id="p-write" class="tpath" d="M1100,208 L760,208"/>
+        <path id="p-check" class="tpath" d="M760,62 L760,208"/>
+        <path id="p-resp-laya" class="tpath" d="M760,62 L700,62 L700,12 L60,12 L60,98 L60,135"/>
+        <path id="p-resp-parser" class="tpath" d="M760,208 L700,208 L700,260 L60,260 L60,172 L60,135"/>
+        <!-- nodes -->
+        <g class="node" id="n-client" transform="translate(10,100)"><rect width="140" height="70" rx="14"/><text x="70" y="32">Client</text><text x="70" y="52" class="small">POST /v1/scrape</text></g>
+        <g class="node" id="n-sdo" transform="translate(235,100)"><rect width="140" height="70" rx="14"/><text x="70" y="32">Scrape.do</text><text x="70" y="52" class="small" id="n-sdo-sub">replay cache</text></g>
+        <g class="node" id="n-web" transform="translate(455,100)"><rect width="140" height="70" rx="14"/><text x="70" y="32">Website</text><text x="70" y="52" class="small">HTML</text></g>
+        <g class="node laya" id="n-laya" transform="translate(690,27)"><rect width="140" height="70" rx="14"/><text x="70" y="32">Laya</text><text x="70" y="52" class="small" id="n-laya-sub">0 calls</text></g>
+        <g class="node parser" id="n-parser" transform="translate(690,173)"><rect width="140" height="70" rx="14"/><text x="70" y="32">Parser</text><text x="70" y="52" class="small" id="n-parser-sub">0 calls</text></g>
+        <g class="node" id="n-stack" transform="translate(905,27)"><rect width="140" height="70" rx="14"/><text x="70" y="32">Domain stack</text><text x="70" y="52" class="small" id="n-stack-sub">0 samples</text></g>
+        <g class="node writer" id="n-writer" transform="translate(1040,150)"><rect width="150" height="80" rx="16"/><text x="75" y="34">Writer model</text><text x="75" y="56" class="small" id="n-writer-sub">idle</text></g>
+        <g id="tokens"></g>
+      </svg>
+    </div>
+
+    <div class="resp card-plain" id="resp" aria-live="polite">
+      <div class="resp-head">
+        <h2>Last response to the client</h2>
+        <span class="muted" id="resp-sub">No request yet</span>
+        <button class="btn small resp-open" id="resp-open" hidden>Open this request</button>
+      </div>
+      <div id="resp-body"></div>
+    </div>
+
+    <div class="addsite card-plain" id="addsite">
+      <form id="add-form" class="add-row" autocomplete="off">
+        <h2>Try any site</h2>
+        <input id="add-input" type="text" placeholder="shop.com, or one product / listing URL of the site" aria-label="Site or URL" required>
+        <select id="add-type" aria-label="Page type">
+          <option value="ecommerce_product">Product pages</option>
+          <option value="real_estate_listing">Real-estate listings</option>
+        </select>
+        <button class="btn small primary" type="submit" id="add-btn">Add &amp; test</button>
+        <span class="muted add-msg" id="add-msg"></span>
+      </form>
+      <ul id="custom-list" class="custom-list"></ul>
+    </div>
+
+    <div class="cards-head">
+      <h2>Keys <span class="muted" id="keys-count"></span></h2>
+      <div class="legend">
+        <span class="badge LEARNING">Learning</span><span class="badge BUILDING">Building</span>
+        <span class="badge ACTIVE">Active</span><span class="badge DEGRADED">Degraded</span>
+        <span class="badge REPAIRING">Repairing</span><span class="badge LAYA_ONLY">Laya only</span>
+      </div>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter sites">
+      <input id="f-search" class="f-search" type="search" placeholder="Search site" aria-label="Search site" autocomplete="off">
+      <button class="chip" data-f="starred" aria-pressed="false" title="Sites you added or starred">★ Starred <b></b></button>
+      <button class="chip" data-f="visual" aria-pressed="false" title="Parser built by the new agent and confirmed on page screenshots">Screenshot-checked <b></b></button>
+      <button class="chip" data-f="visual_bad" aria-pressed="false" title="Screenshots found values the parser got wrong">Screenshot mistakes <b></b></button>
+      <button class="chip" data-f="backend" aria-pressed="false" title="The site's backend API (Shopify, WooCommerce, Union Street Media) validated as a referee">Backend API <b></b></button>
+      <button class="chip" data-f="newb" aria-pressed="false" title="Parser built by the new agent: checked on every request the site sent">New builder <b></b></button>
+      <button class="chip" data-f="oldb" aria-pressed="false" title="Parser built before 25 Oct: no screenshot or backend checks">Old builder <b></b></button>
+      <button class="chip" data-f="noparser" aria-pressed="false" title="Laya still serves every request">No parser yet <b></b></button>
+      <button class="chip" data-f="attention" aria-pressed="false" title="Degraded, repairing or back to Laya only">Needs attention <b></b></button>
+      <button class="chip" data-f="failure" aria-pressed="false" title="The verified parser showed Laya wrong here: the site's pages are kept as training data">Laya failures <b></b></button>
+      <span class="f-sep" aria-hidden="true"></span>
+      <button class="chip" data-f="product" data-group="type" aria-pressed="false">Product <b></b></button>
+      <button class="chip" data-f="realestate" data-group="type" aria-pressed="false">Real estate <b></b></button>
+      <button class="chip clear" id="f-clear" hidden>Clear filters</button>
+    </div>
+    <div id="cards" class="cards"><p class="empty">No traffic yet. Press <b>Start demo run</b>.</p></div>
+  </section>
+
+  <aside class="right">
+    <div class="card-plain feed-box">
+      <h2>What just happened</h2>
+      <ol id="feed" class="feed"></ol>
+    </div>
+    <details class="card-plain settings-box" id="settings-box">
+      <summary><h2>Settings</h2></summary>
+      <form id="settings-form"></form>
+      <div class="settings-actions">
+        <button id="settings-save" class="btn primary small" type="button">Save</button>
+        <button id="settings-defaults" class="btn ghost small" type="button">Defaults</button>
+        <span id="settings-msg" class="muted"></span>
+      </div>
+    </details>
+  </aside>
+</main>
+<div id="insp" class="insp" hidden>
+  <div class="insp-box" role="dialog" aria-modal="true" aria-labelledby="insp-title">
+    <div class="insp-head">
+      <div><h2 id="insp-title">Requests</h2><p id="insp-sub" class="muted"></p></div>
+      <div class="insp-actions">
+        <button id="insp-check" class="btn ghost" title="How the current parser was built and checked">Parser check</button>
+        <button id="insp-close" class="btn ghost" title="Close (Esc)">Close</button>
+      </div>
+    </div>
+    <div class="insp-body">
+      <div class="insp-list">
+        <table class="rq">
+          <thead><tr><th>#</th><th>Time</th><th>Route</th><th>ms</th><th>K</th><th>Parser</th><th>Overlap</th></tr></thead>
+          <tbody id="insp-rows"></tbody>
+        </table>
+      </div>
+      <div class="insp-detail" id="insp-detail"><p class="muted">Click a request to see where it went and what came out.</p></div>
+    </div>
+  </div>
+</div>
+<div id="lightbox" class="lightbox" hidden><img id="lightbox-img" alt=""><p id="lightbox-cap"></p></div>
+<script src="/ui/app.js"></script>
+</body>
+</html>

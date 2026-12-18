@@ -1,0 +1,40 @@
+# Azure Container Apps, one model on the Consumption plan (CPU):
+#   az containerapp create -n scrape-ai-news-article -g my-rg --environment my-env --yaml containerapp.yaml
+# Internal ingress: other apps in the environment call https://scrape-ai-news-article.internal.<env domain>.
+# For a GPU, run it on a serverless GPU workload profile (Consumption-GPU-NC8as-T4) with the :cuda image.
+properties:
+  configuration:
+    ingress:
+      external: false
+      targetPort: 8080
+      transport: http
+    secrets:
+      - name: api-token
+        value: "<SDOAI_API_TOKEN, or a Key Vault reference>"
+  template:
+    containers:
+      - name: model
+        image: myregistry.azurecr.io/scrape-ai-news-article:cpu
+        resources:
+          cpu: 4
+          memory: 8Gi
+        env:
+          - {name: SDOAI_PAGE_TYPES, value: news_article}
+          - {name: SDOAI_AUTOPARSER, value: "0"}
+          - {name: SDOAI_API_TOKEN, secretRef: api-token}
+        probes:
+          - type: Startup
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 10
+            failureThreshold: 30
+          - type: Readiness
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 10
+    scale:
+      minReplicas: 1
+      maxReplicas: 10
+      rules:
+        - name: http-load
+          http:
+            metadata:
+              concurrentRequests: "2"

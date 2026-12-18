@@ -1,0 +1,45 @@
+evidence run2-reset-replay at 2026-10-24 17:17:00
+
+DB rows:
+  keys         4
+  requests     1900
+  outputs      1962
+  parsers      9
+  comparisons  62
+  samples      372
+  jobs         9
+
+requests by route (n, mean ms, median-ish p50 ms):
+  both        62   1206   1086
+  laya       310   1752   1668
+  parser    1528    118     55
+
+keys:
+  allbirds.com|ecommerce_product|/products/{slug} | ACTIVE | 25 | 4 | 500 | 106 | 413 | 19 | 1.0 | 4
+  brooklinen.com|ecommerce_product|/products/{slug} | ACTIVE | 25 | 1 | 500 | 34 | 477 | 11 | 1.0 | 1
+  ikea.com|ecommerce_product|/us/en/p/{slug} | ACTIVE | 25 | 3 | 500 | 182 | 342 | 24 | 1.0 | 3
+  zillow.com|real_estate_listing|/homedetails/{slug}/{id} | ACTIVE | 100 | 1 | 400 | 50 | 358 | 8 | 1.0 | 1
+
+jobs (id, key, reason, status, agreement, coverage, attempts, version, cost $, secs, tokens in/out, cache r/w):
+  8 | allbirds.com|ecommerce_product|/products/{slug} | create | ok | 0.9 | 0.541 | 2 | 1 | 0.2385 | 24.3 | 1131 | 1143 | 44251 | 40449
+  9 | brooklinen.com|ecommerce_product|/products/{slug} | create | ok | 1.0 | 1.0 | 1 | 1 | 0.1857 | 23.3 | 19 | 1463 | 1901 | 31191
+  10 | ikea.com|ecommerce_product|/us/en/p/{slug} | create | ok | 0.923 | 0.693 | 2 | 1 | 0.3458 | 49.8 | 3913 | 4284 | 50658 | 46856
+  11 | zillow.com|real_estate_listing|/homedetails/{slug}/{id} | create | ok | 1.0 | 1.0 | 1 | 1 | 0.3766 | 43.3 | 19 | 3481 | 0 | 61377
+  12 | ikea.com|ecommerce_product|/us/en/p/{slug} | repair | ok | 0.941 | 0.718 | 2 | 2 | 0.3879 | 54.4 | 7327 | 5388 | 51896 | 48094
+  13 | allbirds.com|ecommerce_product|/products/{slug} | repair | ok | 0.967 | 0.811 | 1 | 2 | 0.2951 | 30.7 | 457 | 2885 | 1901 | 47037
+  14 | ikea.com|ecommerce_product|/us/en/p/{slug} | repair | ok | 0.923 | 0.693 | 2 | 3 | 0.3276 | 44.0 | 6878 | 4183 | 45273 | 41471
+  15 | allbirds.com|ecommerce_product|/products/{slug} | repair | ok | 0.9 | 0.571 | 2 | 3 | 0.3061 | 28.8 | 3992 | 2505 | 49809 | 46007
+  16 | allbirds.com|ecommerce_product|/products/{slug} | repair | ok | 0.9 | 0.541 | 2 | 4 | 0.2939 | 26.4 | 4171 | 2289 | 48164 | 44362
+
+parsers (key, version, reason, agreement, fields):
+  allbirds.com|ecommerce_product|/products/{slug} | v1 | create | 0.900 | ['brand', 'title']
+  allbirds.com|ecommerce_product|/products/{slug} | v2 | repair | 0.967 | ['brand', 'rating', 'title']
+  allbirds.com|ecommerce_product|/products/{slug} | v3 | repair | 0.900 | ['brand', 'title']
+  allbirds.com|ecommerce_product|/products/{slug} | v4 | repair | 0.900 | ['brand', 'title']
+  brooklinen.com|ecommerce_product|/products/{slug} | v1 | create | 1.000 | ['brand', 'breadcrumbs', 'in_stock', 'review_count', 'title']
+  ikea.com|ecommerce_product|/us/en/p/{slug} | v1 | create | 0.923 | ['breadcrumbs', 'currency', 'price', 'rating', 'review_count', 'title']
+  ikea.com|ecommerce_product|/us/en/p/{slug} | v2 | repair | 0.941 | ['breadcrumbs', 'price', 'rating', 'review_count', 'title']
+  ikea.com|ecommerce_product|/us/en/p/{slug} | v3 | repair | 0.923 | ['breadcrumbs', 'currency', 'price', 'rating', 'review_count', 'title']
+  zillow.com|real_estate_listing|/homedetails/{slug}/{id} | v1 | create | 1.000 | ['address', 'area', 'bathrooms', 'bedrooms', 'currency', 'price', 'title']
+
+key events written: 107 -> docs/evidence/run2-reset-replay-events.jsonl

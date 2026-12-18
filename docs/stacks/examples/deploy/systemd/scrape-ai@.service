@@ -1,0 +1,28 @@
+# One scrape-ai model service per instance: `systemctl enable --now scrape-ai@news_article`.
+# /etc/scrape-ai/<model>.env holds the model's serving line (scripts/serve.py env <model> --format dotenv) plus
+# SDOAI_PAGE_TYPES and SDOAI_PORT; /etc/scrape-ai/common.env holds the tokens (docs/stacks/single-server.md).
+[Unit]
+Description=scrape-ai model service (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=scrape-ai
+Group=scrape-ai
+WorkingDirectory=/opt/scrape-ai/minimal
+EnvironmentFile=/etc/scrape-ai/common.env
+EnvironmentFile=/etc/scrape-ai/%i.env
+Environment=PYTHONHASHSEED=0 AP_DATA_DIR=/var/lib/scrape-ai/%i
+ExecStart=/opt/scrape-ai/.venv/bin/python server.py
+Restart=on-failure
+RestartSec=5
+# a CPU process with one model stays under 2.3 GB; a hot reload loads a second copy next to it (+1.3 GB)
+MemoryMax=4G
+StateDirectory=scrape-ai/%i
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

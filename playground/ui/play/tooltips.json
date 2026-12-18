@@ -1,0 +1,422 @@
+{
+ "version": 1,
+ "updated": "2026-12-18",
+ "about": "The 2D map's and the 3D scene's hover tooltips: what each element is technically. One entry per element id; every number has its source in the same entry. The page adds the element's live state below the text. Sources are repo paths (with lines or a section); \"night folder: speed/BENCHMARK.md\" is the speed benchmark of 17 Dec 2026 (corrected 18 Dec), kept with the run's files, not in the repo.",
+ "entries": {
+  "url": {
+   "title": "URL in",
+   "text": "Each request starts as a page address. Its host and the page type make the site's key; by default the URL pattern part is /*, so one key per site and page type. Words in the path also help tell a site's page types apart.",
+   "sources": [
+    "minimal/core/urlkey.py:1-13",
+    "minimal/core/urlkey.py:22-24",
+    "minimal/core/urlkey.py:57-61",
+    "minimal/core/settings.py:17",
+    "minimal/core/templates.py:8-24",
+    "docs/INTEGRATE.md#Sites with several structures: keys, page types and the router",
+    "docs/USE.md#5. Parse one page"
+   ]
+  },
+  "fetch": {
+   "title": "Fetch",
+   "text": "The page's HTML comes in. minimal's service takes HTML the caller already fetched, or fetches the page with one Scrape.do call. The playground fetches from this machine with plain HTTP, reads stored pages, or takes the HTML you send; never through a Scrape.do account.",
+   "sources": [
+    "docs/INTEGRATE.md#4. Fetching through Scrape.do",
+    "minimal/core/fetcher.py:1-8",
+    "minimal/README.md#Operating notes",
+    "docs/INTEGRATE.md#6. The playground"
+   ]
+  },
+  "router": {
+   "title": "Router",
+   "text": "The twelfth model: a Laya model that names a page's type, one of the 11 types or none. The service asks it for a key's first pages and when the page's structure and URL words cannot decide. In the speed benchmark it took 976 ms a page on an 8-thread CPU and 45 ms on an RTX 3060.",
+   "sources": [
+    "docs/MODELS.md:3-6",
+    "models/serving.json:339-361",
+    "minimal/engine/engine.py:364-386",
+    "minimal/engine/engine.py:402-444",
+    "minimal/core/pagetype.py:1-7",
+    "minimal/core/templates.py:25-37",
+    "minimal/core/settings.py:32-34",
+    "night folder: speed/BENCHMARK.md:84"
+   ]
+  },
+  "pick": {
+   "title": "Options + pick",
+   "text": "For each field the engine lists candidate values from the visible page (10 per field on most models, 20 for real estate and job posting) plus a 'none of these' option. The page type's Laya model, a fine-tuned mmBERT-base, picks one, and its probability becomes the field's confidence. It never writes text.",
+   "sources": [
+    "docs/MODIFY.md#The options the model chooses from",
+    "models/serving.json:9-17",
+    "models/serving.json:90-93",
+    "models/serving.json:180-185",
+    "minimal/engine/engine.py:270-275",
+    "minimal/engine/engine.py:469-502",
+    "minimal/engine/engine.py:1294-1306",
+    "docs/MODELS.md:3-6",
+    "docs/USE.md#5. Parse one page",
+    "docs/MODIFY.md#After the model: the answer rules"
+   ]
+  },
+  "result": {
+   "title": "Result",
+   "text": "For each field: a value, a confidence and its source: the page's own data (confidence 1.0), the model (its probability), or both agreeing. On the per-site path the answer also says who answered (Laya, the parser, or both on a check), the site's key, its state and K.",
+   "sources": [
+    "docs/USE.md#5. Parse one page",
+    "minimal/core/laya.py:109-123",
+    "minimal/README.md#API",
+    "docs/INTEGRATE.md#2. The HTTP service (`minimal/`)",
+    "minimal/core/service.py:336-344",
+    "minimal/core/service.py:668-672",
+    "minimal/core/service.py:714-725"
+   ]
+  },
+  "stack": {
+   "title": "Sample stack",
+   "text": "Each key keeps Laya's answers with the page's HTML, the last 40 by default. Only pages that surely belong to the key go on it; error and captcha pages and pages of another type never do. At N samples (10 by default) the parser writer starts.",
+   "sources": [
+    "minimal/core/service.py:175-186",
+    "minimal/core/service.py:217-226",
+    "minimal/core/service.py:646-654",
+    "minimal/core/service.py:742-765",
+    "minimal/core/settings.py:18",
+    "minimal/core/settings.py:24",
+    "minimal/core/routing.py:61-82",
+    "minimal/README.md#Operating notes"
+   ]
+  },
+  "writer": {
+   "title": "Parser writer",
+   "text": "A language model writes the site's parser from the samples: each page's URL, Laya's answers with their confidences, the page's JSON-LD and reduced HTML. It returns a declarative JSON spec, an ordered list of sources per field; nothing it writes runs as code. minimal's service calls an OpenAI-compatible server (by default an open model on this machine); here you pick the provider in the settings.",
+   "sources": [
+    "minimal/core/writer.py:62-95",
+    "minimal/core/writer.py:219-252",
+    "minimal/core/service.py:217-226",
+    "minimal/core/settings.py:62-67",
+    "minimal/core/parser_runtime.py:1-22",
+    "docs/INTEGRATE.md#7. Agent workflows"
+   ]
+  },
+  "checks": {
+   "title": "Checks",
+   "text": "The new parser runs on every sample the key holds, and each value is judged against the best reference: the screenshot verdicts, the site's backend endpoint when that referee is on, the page's JSON-LD or microdata, then Laya. By default it passes at 85% agreement with the required fields filled. A fail goes back to the writer with the report, up to 4 versions per job.",
+   "sources": [
+    "minimal/core/checks.py:1-13",
+    "minimal/core/checks.py:269-277",
+    "minimal/core/checks.py:348-371",
+    "minimal/core/writer.py:1-19",
+    "minimal/core/writer.py:737-844",
+    "minimal/core/settings.py:19-46",
+    "minimal/core/settings.py:65",
+    "minimal/core/visual.py:1-11",
+    "minimal/core/visual.py:108-131",
+    "minimal/core/backend.py:1-12"
+   ]
+  },
+  "parser": {
+   "title": "Parser",
+   "text": "The site's parser is a declarative JSON spec run by a fixed runtime: per field an ordered list of sources (JSON-LD path, meta tag, itemprop, XPath or CSS). It answers only pages inside its key's template; others go to Laya. In the speed benchmark the per-site parsers took 12.0 ms a page on one CPU thread, about 20 times faster than the model on an RTX 3060.",
+   "sources": [
+    "minimal/core/parser_runtime.py:1-22",
+    "docs/INTEGRATE.md#Sites with several structures: keys, page types and the router",
+    "minimal/core/service.py:566-573",
+    "night folder: speed/BENCHMARK.md:166-193",
+    "night folder: speed/BENCHMARK.md:203-206",
+    "night folder: speed/BENCHMARK.md:179"
+   ]
+  },
+  "kloop": {
+   "title": "Laya re-check",
+   "text": "Once a parser serves a site, every K-th request also goes to Laya and the two answers are compared. By default 3 checks in a row at 0.95 or more move K up the ladder 10, 25, 50, 100, 200, and a check under 0.80 drops K to the bottom rung. One check under 0.50, or two under 0.80 in a row, start a repair.",
+   "sources": [
+    "minimal/core/routing.py:1-5",
+    "minimal/core/routing.py:42-51",
+    "minimal/core/routing.py:85-118",
+    "minimal/core/settings.py:50-60",
+    "minimal/core/overlap.py:28-49",
+    "minimal/core/service.py:660-694",
+    "minimal/core/service.py:768-828",
+    "docs/INTEGRATE.md#5. The autoparser: per-site parsers with re-checks"
+   ]
+  },
+  "model.ecommerce_product": {
+   "title": "Product",
+   "text": "Reads a product page: title, price, original price, currency, in stock, rating, review count, brand, SKU, description, image and breadcrumbs. Its serving line also offers the page's own data value as a marked option.",
+   "sources": [
+    "docs/MODELS.md#What each model reads (fields)",
+    "models/serving.json:21-77",
+    "docs/MODIFY.md#The options the model chooses from",
+    "docs/MODIFY.md#After the model: the answer rules",
+    "minimal/engine/engine.py:918-926"
+   ]
+  },
+  "model.real_estate_listing": {
+   "title": "Real-estate listing",
+   "text": "Reads one home for sale or rent: title, price, currency, bedrooms, bathrooms, area, address, description and image. Its serving line offers 20 options per field and adds readers for room and area forms as portals print them. In the speed benchmark a page took 1,608 ms on an 8-thread CPU and 195 ms on an RTX 3060.",
+   "sources": [
+    "docs/MODELS.md#What each model reads (fields)",
+    "minimal/engine/engine.py:366-378",
+    "models/serving.json:78-115",
+    "docs/MODIFY.md#Real estate (real-estate pages only)",
+    "night folder: speed/BENCHMARK.md:3-12",
+    "night folder: speed/BENCHMARK.md:76"
+   ]
+  },
+  "model.listing_page": {
+   "title": "List pages",
+   "text": "Reads every list on a search, category or results page, entry by entry, with ads marked. Rules find the groups of repeated cards and a Laya model decides per card whether it is an entry and whether it is an ad. minimal's listing engine reads these pages; the playground does not call it yet, so here it runs in mock mode only.",
+   "sources": [
+    "docs/MODELS.md#What each model reads (fields)",
+    "models/serving.json:116-143",
+    "minimal/README.md#Listing pages",
+    "minimal/README.md#Two engines",
+    "minimal/README.md#Request and answer",
+    "minimal/core/listing.py:1-15",
+    "playground/core/live.py:57-63",
+    "night folder: speed/BENCHMARK.md:13-15",
+    "night folder: speed/BENCHMARK.md:85"
+   ]
+  },
+  "model.news_article": {
+   "title": "Article",
+   "text": "Reads one news story or blog post: title, author, published date, section, description and image. In the speed benchmark the page's markup answered 95 of 100 article pages with no model call, and a page took 40 ms on an 8-thread CPU and 14 ms on an RTX 3060.",
+   "sources": [
+    "docs/MODELS.md#What each model reads (fields)",
+    "minimal/engine/engine.py:366-378",
+    "models/serving.json:144-167",
+    "docs/MODIFY.md#The options the model chooses from",
+    "night folder: speed/BENCHMARK.md:83",
+    "night folder: speed/BENCHMARK.md:52",
+    "night folder: speed/BENCHMARK.md:88-91"
+   ]
+  },
+  "model.job_posting": {
+   "title": "Job posting",
+   "text": "Reads one job ad: title, company, location, salary, currency, remote, date posted and description. Its serving line offers 20 options per field. In the speed benchmark a page took 597 ms on an 8-thread CPU and 55 ms on an RTX 3060.",
+   "sources": [
+    "docs/MODELS.md#What each model reads (fields)",
+    "minimal/engine/engine.py:366-378",
+    "models/serving.json:168-192",
+    "docs/MODIFY.md#The options the model chooses from",
+    "night folder: speed/BENCHMARK.md:77"
+   ]
+  },
+  "model.vehicle_listing": {
+   "title": "Vehicle ad",
+   "text": "Reads one car or vehicle for sale: title, price, currency, mileage, year, description and image. In the speed benchmark a page took 334 ms on an 8-thread CPU and 45 ms on an RTX 3060.",
+   "sources": [
+    "docs/MODELS.md#What each model reads (fields)",
+    "minimal/engine/engine.py:366-378",
+    "models/serving.json:193-216",
+    "docs/MODIFY.md#The options the model chooses from",
+    "night folder: speed/BENCHMARK.md:81"
+   ]
+  },
+  "model.hotel_or_travel": {
+   "title": "Hotel or stay",
+   "text": "Reads one hotel or place to stay: title, price, currency, rating, review count, address, description and image. In the speed benchmark a page took 388 ms on an 8-thread CPU and 44 ms on an RTX 3060.",
+   "sources": [
+    "docs/MODELS.md#What each model reads (fields)",
+    "minimal/engine/engine.py:366-378",
+    "models/serving.json:217-240",
+    "docs/MODIFY.md#The options the model chooses from",
+    "night folder: speed/BENCHMARK.md:79"
+   ]
+  },
+  "model.local_business": {
+   "title": "Business or place",
+   "text": "Reads one restaurant, shop or service: name, rating, review count, address, phone, price range and description. In the speed benchmark a page took 362 ms on an 8-thread CPU and 37 ms on an RTX 3060.",
+   "sources": [
+    "docs/MODELS.md#What each model reads (fields)",
+    "minimal/engine/engine.py:366-378",
+    "models/serving.json:241-265",
+    "docs/MODIFY.md#The options the model chooses from",
+    "night folder: speed/BENCHMARK.md:80"
+   ]
+  },
+  "model.reviews": {
+   "title": "Reviews",
+   "text": "Reads a page of customer reviews: one record per review with author, rating, date and text. It has no Laya model: a block finder, a ranker and card pickers find the reviews, then readers take the values. minimal's service does not call it yet, so the playground runs it in mock mode only.",
+   "sources": [
+    "docs/MODELS.md#What each model reads (fields)",
+    "minimal/engine/engine.py:366-378",
+    "models/serving.json:266-289",
+    "docs/USE.md#6. Parse many pages",
+    "playground/core/live.py:57-59",
+    "night folder: speed/BENCHMARK.md:86",
+    "night folder: speed/BENCHMARK.md:96"
+   ]
+  },
+  "model.event": {
+   "title": "Event",
+   "text": "Reads one event: title, start date, venue, price, currency, organizer and description. In the speed benchmark a page took 216 ms on an 8-thread CPU and 33 ms on an RTX 3060.",
+   "sources": [
+    "docs/MODELS.md#What each model reads (fields)",
+    "minimal/engine/engine.py:366-378",
+    "models/serving.json:290-313",
+    "docs/MODIFY.md#The options the model chooses from",
+    "night folder: speed/BENCHMARK.md:82"
+   ]
+  },
+  "model.discussion": {
+   "title": "Discussion",
+   "text": "Reads one forum thread or question with its replies: title, author, published date, reply count and description. In the speed benchmark a page took 472 ms on an 8-thread CPU and 40 ms on an RTX 3060.",
+   "sources": [
+    "docs/MODELS.md#What each model reads (fields)",
+    "minimal/engine/engine.py:366-378",
+    "models/serving.json:314-338",
+    "docs/MODIFY.md#The options the model chooses from",
+    "night folder: speed/BENCHMARK.md:78"
+   ]
+  },
+  "site": {
+   "title": "Site",
+   "text": "A site in this run is one key: host | page type | URL pattern, /* by default. A second or third page structure of the same site and type gets its own key ending in |t2, |t3, with its own stack and parser. A click opens the site inspector: its requests, parser build and screenshots.",
+   "sources": [
+    "minimal/core/urlkey.py:57-79",
+    "minimal/core/settings.py:17",
+    "minimal/core/settings.py:35",
+    "minimal/core/templates.py:1-24",
+    "docs/INTEGRATE.md#Sites with several structures: keys, page types and the router",
+    "minimal/core/routing.py:1-9",
+    "playground/ui/shared/core.js:43",
+    "playground/ui/shared/core.js:1218-1226",
+    "playground/ui/_shared/inspector.js:1-13"
+   ]
+  },
+  "markup": {
+   "title": "+ page markup",
+   "text": "The page's own structured data (JSON-LD, microdata, meta tags), read beside Laya while page markup is on, as by default. Most page types take a value it carries at confidence 1.0 without asking the model; on product pages its value for the main fields becomes one of the model's options instead. In the speed benchmark markup and rules alone answered 345 of 900 pages.",
+   "sources": [
+    "minimal/core/settings.py:75",
+    "minimal/core/laya.py:109-123",
+    "minimal/core/laya.py:167-168",
+    "minimal/engine/engine.py:562-574",
+    "minimal/engine/engine.py:918-926",
+    "minimal/engine/engine.py:1253-1259",
+    "models/serving.json:33-52",
+    "docs/MODELS.md#The table",
+    "night folder: speed/BENCHMARK.md:111",
+    "night folder: speed/BENCHMARK.md:88-95",
+    "night folder: speed/BENCHMARK.md:110-112",
+    "minimal/engine/engine.py:563-567",
+    "minimal/engine/engine.py:918-923",
+    "models/serving.json:14",
+    "models/serving.json:41",
+    "minimal/engine/engine.py:37-41"
+   ]
+  },
+  "edge.fast": {
+   "title": "fast path: this site has a parser",
+   "text": "A page of a site with a live parser goes straight to the parser, with no Laya read. Every K-th such request also goes to Laya as a check, and a page outside the key's template takes the Laya path instead.",
+   "sources": [
+    "minimal/core/routing.py:42-51",
+    "minimal/core/templates.py:25-37",
+    "minimal/core/signature.py:1-20",
+    "minimal/core/service.py:566-573",
+    "docs/INTEGRATE.md#Sites with several structures: keys, page types and the router"
+   ]
+  },
+  "edge.sample": {
+   "title": "sample",
+   "text": "When Laya answers a page that surely belongs to the key, its answer, the confidences and the page's HTML go onto the key's stack. Re-check requests add samples too, which keeps the stack current for a repair.",
+   "sources": [
+    "minimal/core/service.py:175-186",
+    "minimal/core/service.py:646-654",
+    "minimal/core/service.py:749-765"
+   ]
+  },
+  "edge.newparser": {
+   "title": "new parser",
+   "text": "The writer's spec goes to the checks, run on every sample the key holds. On a fail the writer gets the check report and the screenshots back and returns a corrected spec, up to 4 versions per job by default.",
+   "sources": [
+    "minimal/core/writer.py:1-19",
+    "minimal/core/writer.py:37",
+    "minimal/core/writer.py:737-844",
+    "minimal/core/settings.py:65"
+   ]
+  },
+  "edge.golive": {
+   "title": "goes live",
+   "text": "A spec that passes every check becomes the key's next parser version, starting at K 25 by default (10 after a repair). A failed build sends the key back to learning until N fresh samples arrive.",
+   "sources": [
+    "minimal/core/routing.py:61-82",
+    "minimal/core/routing.py:128-140",
+    "minimal/core/service.py:256-291",
+    "minimal/core/service.py:851-875",
+    "minimal/core/settings.py:23",
+    "minimal/core/settings.py:48",
+    "minimal/core/settings.py:50-52"
+   ]
+  },
+  "edge.recheck": {
+   "title": "re-check",
+   "text": "Every K-th request of a parser-served key takes this path: the parser answers, Laya reads the same page, and the two answers are compared field by field.",
+   "sources": [
+    "minimal/core/routing.py:42-51",
+    "minimal/core/service.py:599-641",
+    "minimal/core/service.py:660-694",
+    "minimal/README.md#Operating notes"
+   ]
+  },
+  "titleblock": {
+   "title": "Laya autoparser",
+   "text": "The map follows one request left to right: fetched, typed by the router when the site's keys cannot tell, read by that type's Laya model, answered. Below runs each site's learning loop: answers stack up, at N samples a language model writes a parser, the parser must pass the checks, then it serves while Laya re-checks every K-th request.",
+   "sources": [
+    "minimal/README.md#Architecture",
+    "docs/MODELS.md#How a page is read",
+    "docs/INTEGRATE.md#5. The autoparser: per-site parsers with re-checks",
+    "docs/INTEGRATE.md#6. The playground",
+    "playground/core/live.py:18-20",
+    "playground/ui/play/viz2d.js:117-122"
+   ]
+  },
+  "lane.read": {
+   "title": "Laya reads the page",
+   "text": "Every request of a site without a live parser goes this way: the router (when the keys cannot tell the type) and that type's Laya model read the page and answer.",
+   "sources": [
+    "minimal/README.md#Architecture",
+    "docs/MODELS.md#How a page is read",
+    "docs/INTEGRATE.md#5. The autoparser: per-site parsers with re-checks",
+    "docs/INTEGRATE.md#6. The playground",
+    "playground/core/live.py:18-20",
+    "playground/ui/play/viz2d.js:117-122"
+   ]
+  },
+  "lane.learn": {
+   "title": "The learning loop",
+   "text": "Once per site: Laya's answers stack up, at N samples a language model writes a parser, the parser must pass the checks, then it serves the site while Laya re-checks every K-th request.",
+   "sources": [
+    "minimal/README.md#Architecture",
+    "docs/MODELS.md#How a page is read",
+    "docs/INTEGRATE.md#5. The autoparser: per-site parsers with re-checks",
+    "docs/INTEGRATE.md#6. The playground",
+    "playground/core/live.py:18-20",
+    "playground/ui/play/viz2d.js:117-122"
+   ]
+  },
+  "models": {
+   "title": "Laya models",
+   "text": "The 11 page types: nine field models (fine-tuned mmBERT-base) that pick each field's value among options from the page, a list-page model that decides card by card, and a reviews reader with no Laya model. The router sends each page to one of them; the picked one turns yellow and rises with its router score.",
+   "sources": [
+    "docs/MODELS.md#How a page is read",
+    "docs/MODELS.md#What each model reads (fields)",
+    "models/serving.json",
+    "docs/MODIFY.md#The options the model chooses from",
+    "models/serving.json:9-17",
+    "models/serving.json:283",
+    "minimal/README.md#Listing pages",
+    "docs/MODELS.md:4"
+   ]
+  },
+  "manual": {
+   "title": "Page type: you pick",
+   "text": "The router is off, so the page type you picked reads every request and the router's scores stay empty. Page type Auto, or the router switch in Settings, Pipeline, turns the router back on.",
+   "sources": [
+    "playground/API.md:189-190",
+    "playground/API.md:292",
+    "playground/README.md:73",
+    "playground/README.md:87",
+    "playground/core/live.py:594-600"
+   ]
+  }
+ }
+}

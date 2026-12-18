@@ -1,0 +1,152 @@
+{
+ "built": "2026-12-18 22:38",
+ "release": "models-2026-12",
+ "repository": "scrape-do/extractAI",
+ "about": "The model packs of release models-2026-12: one served model each. Install with `python scripts/addons.py install <folder of the zips>` (ADDONS.md).",
+ "packs": {
+  "extractai-model-product": {
+   "file": "extractai-model-product.zip",
+   "vertical": "model",
+   "about": "Product model pr-v21b1 (page type ecommerce_product): the served version only, its SHA256SUMS, its card and its serving line",
+   "files": 11,
+   "unpacked_mb": 678.2,
+   "zip_mb": 649.3,
+   "sha256": "0fc9000898066d9357d7484ba8d8f5e54fb5da34dfbab1931587dc499e9e8362",
+   "model": "product",
+   "release": "models-2026-12",
+   "url": "https://github.com/scrape-do/extractAI/releases/download/models-2026-12/extractai-model-product.zip"
+  },
+  "extractai-model-real-estate": {
+   "file": "extractai-model-real-estate.zip",
+   "vertical": "model",
+   "about": "Real-estate listing model l2b-mk3-s1 (page type real_estate_listing): the served version only, its SHA256SUMS, its card and its serving line",
+   "files": 11,
+   "unpacked_mb": 678.3,
+   "zip_mb": 649.3,
+   "sha256": "8e576e9c9e92daf855dc5221039b3e829d857b0bd17984e0b1b2f3418bbdb8e4",
+   "model": "real-estate",
+   "release": "models-2026-12",
+   "url": "https://github.com/scrape-do/extractAI/releases/download/models-2026-12/extractai-model-real-estate.zip"
+  },
+  "extractai-model-list-pages": {
+   "file": "extractai-model-list-pages.zip",
+   "vertical": "model",
+   "about": "List pages model listing-r1 (page type listing_page): the served version only, its SHA256SUMS, its card and its serving line",
+   "files": 19,
+   "unpacked_mb": 678.4,
+   "zip_mb": 649.4,
+   "sha256": "6fc309554b42048138d2aca60c3ff8fea8c2c7326b32d74a9eaabc526e2f5ee7",
+   "model": "list-pages",
+   "release": "models-2026-12",
+   "url": "https://github.com/scrape-do/extractAI/releases/download/models-2026-12/extractai-model-list-pages.zip"
+  },
+  "extractai-model-news_article": {
+   "file": "extractai-model-news_article.zip",
+   "vertical": "model",
+   "about": "Article model art-drq-s1 (page type news_article): the served version only, its SHA256SUMS, its card and its serving line",
+   "files": 11,
+   "unpacked_mb": 678.2,
+   "zip_mb": 649.3,
+   "sha256": "dea5ead084685f3af382c82cbd64736fea72cee93f029eaae6f1301b7a9208c2",
+   "model": "news_article",
+   "release": "models-2026-12",
+   "url": "https://github.com/scrape-do/extractAI/releases/download/models-2026-12/extractai-model-news_article.zip"
+  },
+  "extractai-model-job_posting": {
+   "file": "extractai-model-job_posting.zip",
+   "vertical": "model",
+   "about": "Job posting model job-k20-s2 (page type job_posting): the served version only, its SHA256SUMS, its card and its serving line",
+   "files": 11,
+   "unpacked_mb": 678.2,
+   "zip_mb": 649.3,
+   "sha256": "eb9fb139b96228300224f2c3619026a08cf4f1b3b6a7ce10d1da6c73b4d68f67",
+   "model": "job_posting",
+   "release": "models-2026-12",
+   "url": "https://github.com/scrape-do/extractAI/releases/download/models-2026-12/extractai-model-job_posting.zip"
+  },
+  "extractai-model-vehicle_listing": {
+   "file": "extractai-model-vehicle_listing.zip",
+   "vertical": "model",
+   "about": "Vehicle ad model veh-p6-s1 (page type vehicle_listing): the served version only, its SHA256SUMS, its card and its serving line",
+   "files": 11,
+   "unpacked_mb": 678.2,
+   "zip_mb": 649.3,
+   "sha256": "215c91aa041a4e4cbf32cde16b0faab0c9d31b1c1e0ce0243f93b92a4beef0b5",
+   "model": "vehicle_listing",
+   "release": "models-2026-12",
+   "url": "https://github.com/scrape-do/extractAI/releases/download/models-2026-12/extractai-model-vehicle_listing.zip"
+  },
+  "extractai-model-hotel_or_travel": {
+   "file": "extractai-model-hotel_or_travel.zip",
+   "vertical": "model",
+   "about": "Hotel or stay model hot-qwna-s2 (page type hotel_or_travel): the served version only, its SHA256SUMS, its card and its serving line",
+   "files": 11,
+   "unpacked_mb": 678.2,
+   "zip_mb": 649.3,
+   "sha256": "d8125d68d0ba80a665d067ea52ab37aa8496952b2462b114cec75c15044efe75",
+   "model": "hotel_or_travel",
+   "release": "models-2026-12",
+   "url": "https://github.com/scrape-do/extractAI/releases/download/models-2026-12/extractai-model-hotel_or_travel.zip"
+  },
+  "extractai-model-business": {
+   "file": "extractai-model-business.zip",
+   "vertical": "model",
+   "about": "Business or place model r6-b7vr-f2-s3 (page type local_business): the served version only, its SHA256SUMS, its card and its serving line",
+   "files": 11,
+   "unpacked_mb": 678.2,
+   "zip_mb": 649.3,
+   "sha256": "2a192edc212758cda2aa20a587003542f1a04ca80223fc9a08f52f1592dcd35f",
+   "model": "business",
+   "release": "models-2026-12",
+   "url": "https://github.com/scrape-do/extractAI/releases/download/models-2026-12/extractai-model-business.zip"
+  },
+  "extractai-model-reviews": {
+   "file": "extractai-model-reviews.zip",
+   "vertical": "model",
+   "about": "Reviews model p7-reviews-v3 (page type reviews): the served version only, its SHA256SUMS, its card and its serving line",
+   "files": 7,
+   "unpacked_mb": 0.0,
+   "zip_mb": 0.0,
+   "sha256": "9ff57bba9af35cb44b0ef02b584de169745be57baee4a0a24fb485d1ae6eb82e",
+   "model": "reviews",
+   "release": "models-2026-12",
+   "url": "https://github.com/scrape-do/extractAI/releases/download/models-2026-12/extractai-model-reviews.zip"
+  },
+  "extractai-model-event": {
+   "file": "extractai-model-event.zip",
+   "vertical": "model",
+   "about": "Event model evt-mq7-s1r (page type event): the served version only, its SHA256SUMS, its card and its serving line",
+   "files": 11,
+   "unpacked_mb": 678.2,
+   "zip_mb": 649.3,
+   "sha256": "89dc25e363bf2fb8666f40a38fd218f9a040cc310f0fcb4221bfe37ae43af5e7",
+   "model": "event",
+   "release": "models-2026-12",
+   "url": "https://github.com/scrape-do/extractAI/releases/download/models-2026-12/extractai-model-event.zip"
+  },
+  "extractai-model-discussion": {
+   "file": "extractai-model-discussion.zip",
+   "vertical": "model",
+   "about": "Discussion model f-d-s1 (page type discussion): the served version only, its SHA256SUMS, its card and its serving line",
+   "files": 11,
+   "unpacked_mb": 678.2,
+   "zip_mb": 649.3,
+   "sha256": "3e1bb7ea19486df35444f904098d8207d24bc8b1837a83e50234b4eec3134770",
+   "model": "discussion",
+   "release": "models-2026-12",
+   "url": "https://github.com/scrape-do/extractAI/releases/download/models-2026-12/extractai-model-discussion.zip"
+  },
+  "extractai-model-router": {
+   "file": "extractai-model-router.zip",
+   "vertical": "model",
+   "about": "Page-type router model q-mixC-2p-s4 (page type router): the served version only, its SHA256SUMS, its card and its serving line",
+   "files": 11,
+   "unpacked_mb": 678.2,
+   "zip_mb": 649.3,
+   "sha256": "d2ab3ca28c39e825bcbc987d66634c51cdf51a8a77b0770e4fec1a574c5fdb7c",
+   "model": "router",
+   "release": "models-2026-12",
+   "url": "https://github.com/scrape-do/extractAI/releases/download/models-2026-12/extractai-model-router.zip"
+  }
+ }
+}

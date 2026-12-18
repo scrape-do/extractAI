@@ -1,0 +1,71 @@
+# One model on CPU nodes: a Deployment of the image built with deploy/docker/Dockerfile.model, and its Service.
+# Other pods reach it at http://scrape-ai-news-article:8080. Copy this file per model (name, labels, image,
+# SDOAI_PAGE_TYPES). Tokens: kubectl create secret generic scrape-ai-tokens --from-literal=SDOAI_API_TOKEN=...
+#   --from-literal=SDOAI_ADMIN_TOKEN=...
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scrape-ai-news-article
+  labels: {app: scrape-ai, model: news-article}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: scrape-ai, model: news-article}
+  template:
+    metadata:
+      labels: {app: scrape-ai, model: news-article}
+    spec:
+      containers:
+        - name: model
+          image: registry.example.com/scrape-ai-news-article:cpu
+          ports:
+            - {name: http, containerPort: 8080}
+          env:
+            - {name: SDOAI_PAGE_TYPES, value: news_article}
+            - {name: SDOAI_AUTOPARSER, value: "0"}      # replicas: tier 1 only (tier 2 keeps its state per process)
+            - {name: SDOAI_TORCH_THREADS, value: "4"}   # match the CPU request
+          envFrom:
+            - secretRef: {name: scrape-ai-tokens}
+          resources:
+            requests: {cpu: "4", memory: 3Gi}
+            limits: {memory: 4Gi}
+          startupProbe:                                  # the model loads in 10-50 s, longer on a CPU or a slow disk
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: scrape-ai-news-article
+spec:
+  selector: {app: scrape-ai, model: news-article}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: scrape-ai-news-article
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: scrape-ai-news-article}
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}

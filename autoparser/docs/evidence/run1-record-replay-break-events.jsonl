@@ -1,0 +1,67 @@
+{"id": 1, "ts": 1792850555.202, "type": "server.started", "mode": "replay", "keys": 4}
+{"id": 2, "ts": 1792850568.684, "type": "reset"}
+{"id": 3, "ts": 1792850598.28, "type": "settings.changed", "changed": ["MODE"]}
+{"id": 4, "ts": 1792850609.409, "type": "key.new", "key": "allbirds.com|ecommerce_product|/products/{slug}", "host": "allbirds.com", "page_type": "ecommerce_product", "pattern": "/products/{slug}"}
+{"id": 6, "ts": 1792850609.421, "type": "key.new", "key": "ikea.com|ecommerce_product|/us/en/p/{slug}", "host": "ikea.com", "page_type": "ecommerce_product", "pattern": "/us/en/p/{slug}"}
+{"id": 8, "ts": 1792850609.429, "type": "key.new", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "host": "brooklinen.com", "page_type": "ecommerce_product", "pattern": "/products/{slug}"}
+{"id": 10, "ts": 1792850609.431, "type": "key.new", "key": "zillow.com|real_estate_listing|/homedetails/{slug}/{id}", "host": "zillow.com", "page_type": "real_estate_listing", "pattern": "/homedetails/{slug}/{id}"}
+{"id": 230, "ts": 1792850646.972, "type": "writer.started", "key": "allbirds.com|ecommerce_product|/products/{slug}", "reason": "create", "samples": 10, "version": 0}
+{"id": 231, "ts": 1792850646.973, "type": "state.changed", "key": "allbirds.com|ecommerce_product|/products/{slug}", "frm": "LEARNING", "to": "BUILDING", "why": "create"}
+{"id": 237, "ts": 1792850647.454, "type": "writer.started", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "reason": "create", "samples": 10, "version": 0}
+{"id": 238, "ts": 1792850647.457, "type": "state.changed", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "frm": "LEARNING", "to": "BUILDING", "why": "create"}
+{"id": 250, "ts": 1792850648.54, "type": "writer.started", "key": "ikea.com|ecommerce_product|/us/en/p/{slug}", "reason": "create", "samples": 10, "version": 0}
+{"id": 251, "ts": 1792850648.541, "type": "state.changed", "key": "ikea.com|ecommerce_product|/us/en/p/{slug}", "frm": "LEARNING", "to": "BUILDING", "why": "create"}
+{"id": 259, "ts": 1792850649.707, "type": "writer.started", "key": "zillow.com|real_estate_listing|/homedetails/{slug}/{id}", "reason": "create", "samples": 10, "version": 0}
+{"id": 260, "ts": 1792850649.709, "type": "state.changed", "key": "zillow.com|real_estate_listing|/homedetails/{slug}/{id}", "frm": "LEARNING", "to": "BUILDING", "why": "create"}
+{"id": 333, "ts": 1792850660.948, "type": "writer.validated", "key": "allbirds.com|ecommerce_product|/products/{slug}", "attempt": 1, "agreement": 0.9, "coverage": 0.541, "fields": ["brand", "title"], "checked": 20, "mean_overlap": 0.9, "failures": 2, "ok": true, "cost_usd": 0.2156, "tokens_in": 42369, "tokens_out": 645}
+{"id": 370, "ts": 1792850666.578, "type": "writer.validated", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "attempt": 1, "agreement": 1.0, "coverage": 0.795, "fields": ["brand", "breadcrumbs", "in_stock", "title"], "checked": 35, "mean_overlap": 1.0, "failures": 0, "ok": true, "cost_usd": 0.184, "tokens_in": 33111, "tokens_out": 1377}
+{"id": 371, "ts": 1792850666.58, "type": "state.changed", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "frm": "BUILDING", "to": "ACTIVE", "why": "create ok"}
+{"id": 372, "ts": 1792850666.581, "type": "parser.activated", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "version": 1, "reason": "create", "agreement": 1.0, "k": 25, "secs": 19.1, "cost_usd": 0.184, "fields": ["title", "brand", "breadcrumbs", "in_stock"]}
+{"id": 377, "ts": 1792850667.346, "type": "writer.validated", "key": "allbirds.com|ecommerce_product|/products/{slug}", "attempt": 2, "agreement": 0.9, "coverage": 0.541, "fields": ["brand", "title"], "checked": 20, "mean_overlap": 0.9, "failures": 2, "ok": true, "cost_usd": 0.2393, "tokens_in": 43415, "tokens_out": 548}
+{"id": 378, "ts": 1792850667.347, "type": "state.changed", "key": "allbirds.com|ecommerce_product|/products/{slug}", "frm": "BUILDING", "to": "ACTIVE", "why": "create ok"}
+{"id": 379, "ts": 1792850667.347, "type": "parser.activated", "key": "allbirds.com|ecommerce_product|/products/{slug}", "version": 1, "reason": "create", "agreement": 0.9, "k": 25, "secs": 20.4, "cost_usd": 0.2393, "fields": ["title", "brand"]}
+{"id": 473, "ts": 1792850678.515, "type": "writer.validated", "key": "ikea.com|ecommerce_product|/us/en/p/{slug}", "attempt": 1, "agreement": 0.923, "coverage": 0.693, "fields": ["breadcrumbs", "currency", "price", "rating", "review_count", "title"], "checked": 52, "mean_overlap": 0.843, "failures": 4, "ok": true, "cost_usd": 0.2937, "tokens_in": 48776, "tokens_out": 2949}
+{"id": 562, "ts": 1792850690.51, "type": "writer.validated", "key": "ikea.com|ecommerce_product|/us/en/p/{slug}", "attempt": 2, "agreement": 0.923, "coverage": 0.693, "fields": ["breadcrumbs", "price", "rating", "review_count", "title"], "checked": 52, "mean_overlap": 0.843, "failures": 4, "ok": true, "cost_usd": 0.3437, "tokens_in": 52374, "tokens_out": 1290}
+{"id": 564, "ts": 1792850690.511, "type": "state.changed", "key": "ikea.com|ecommerce_product|/us/en/p/{slug}", "frm": "BUILDING", "to": "ACTIVE", "why": "create ok"}
+{"id": 565, "ts": 1792850690.512, "type": "parser.activated", "key": "ikea.com|ecommerce_product|/us/en/p/{slug}", "version": 1, "reason": "create", "agreement": 0.923, "k": 25, "secs": 42.0, "cost_usd": 0.3437, "fields": ["title", "price", "currency", "rating", "review_count", "breadcrumbs"]}
+{"id": 570, "ts": 1792850692.442, "type": "writer.validated", "key": "zillow.com|real_estate_listing|/homedetails/{slug}/{id}", "attempt": 1, "agreement": 1.0, "coverage": 1.0, "fields": ["address", "area", "bathrooms", "bedrooms", "currency", "price", "title"], "checked": 67, "mean_overlap": 1.0, "failures": 0, "ok": true, "cost_usd": 0.377, "tokens_in": 61396, "tokens_out": 3949}
+{"id": 571, "ts": 1792850692.443, "type": "state.changed", "key": "zillow.com|real_estate_listing|/homedetails/{slug}/{id}", "frm": "BUILDING", "to": "ACTIVE", "why": "create ok"}
+{"id": 572, "ts": 1792850692.443, "type": "parser.activated", "key": "zillow.com|real_estate_listing|/homedetails/{slug}/{id}", "version": 1, "reason": "create", "agreement": 1.0, "k": 25, "secs": 42.7, "cost_usd": 0.377, "fields": ["title", "address", "price", "currency", "bedrooms", "bathrooms", "area"]}
+{"id": 585, "ts": 1792850764.451, "type": "settings.changed", "changed": ["MODE"]}
+{"id": 586, "ts": 1792850767.269, "type": "demo.started", "urls": 95, "rounds": 20}
+{"id": 1089, "ts": 1792850774.07, "type": "check", "rid": 283, "key": "ikea.com|ecommerce_product|/us/en/p/{slug}", "overlap": 0.667, "k": 25, "version": 1, "bad": ["currency", "price"], "state": "ACTIVE"}
+{"id": 1090, "ts": 1792850774.071, "type": "k.changed", "key": "ikea.com|ecommerce_product|/us/en/p/{slug}", "frm": 25, "to": 10, "why": "overlap 0.67"}
+{"id": 1091, "ts": 1792850774.072, "type": "state.changed", "key": "ikea.com|ecommerce_product|/us/en/p/{slug}", "frm": "ACTIVE", "to": "DEGRADED", "why": "overlap 0.67"}
+{"id": 1286, "ts": 1792850776.153, "type": "state.changed", "key": "ikea.com|ecommerce_product|/us/en/p/{slug}", "frm": "DEGRADED", "to": "ACTIVE", "why": "overlap 1.00"}
+{"id": 1676, "ts": 1792850781.064, "type": "k.changed", "key": "ikea.com|ecommerce_product|/us/en/p/{slug}", "frm": 10, "to": 25, "why": "overlap 1.00"}
+{"id": 1892, "ts": 1792850783.731, "type": "k.changed", "key": "allbirds.com|ecommerce_product|/products/{slug}", "frm": 25, "to": 50, "why": "overlap 1.00"}
+{"id": 1912, "ts": 1792850784.078, "type": "k.changed", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "frm": 25, "to": 50, "why": "overlap 1.00"}
+{"id": 2382, "ts": 1792850788.977, "type": "k.changed", "key": "zillow.com|real_estate_listing|/homedetails/{slug}/{id}", "frm": 25, "to": 50, "why": "overlap 1.00"}
+{"id": 3132, "ts": 1792850797.352, "type": "k.changed", "key": "ikea.com|ecommerce_product|/us/en/p/{slug}", "frm": 25, "to": 50, "why": "overlap 1.00"}
+{"id": 4776, "ts": 1792850815.116, "type": "k.changed", "key": "allbirds.com|ecommerce_product|/products/{slug}", "frm": 50, "to": 100, "why": "overlap 1.00"}
+{"id": 4791, "ts": 1792850815.434, "type": "k.changed", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "frm": 50, "to": 100, "why": "overlap 1.00"}
+{"id": 6011, "ts": 1792850827.709, "type": "k.changed", "key": "ikea.com|ecommerce_product|/us/en/p/{slug}", "frm": 50, "to": 100, "why": "overlap 1.00"}
+{"id": 6026, "ts": 1792850827.878, "type": "k.changed", "key": "zillow.com|real_estate_listing|/homedetails/{slug}/{id}", "frm": 50, "to": 100, "why": "overlap 1.00"}
+{"id": 10204, "ts": 1792850869.334, "type": "demo.stopped", "sent": 1900, "ok": 1900, "failed": 0, "total": 1900, "started": 1792850767.2665408, "urls": 95, "file": "demo_urls.json", "by_route": {"parser": 1865, "both": 35}}
+{"id": 10205, "ts": 1792850880.559, "type": "settings.changed", "changed": ["DEMO_ROUNDS"]}
+{"id": 10206, "ts": 1792850883.003, "type": "parser.broken", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "version": 1, "fields": ["title", "brand", "breadcrumbs", "in_stock"], "check_next": true}
+{"id": 10207, "ts": 1792850883.551, "type": "demo.started", "urls": 95, "rounds": 3}
+{"id": 10259, "ts": 1792850884.483, "type": "check", "rid": 2093, "key": "brooklinen.com|ecommerce_product|/products/{slug}", "overlap": 0.0, "k": 100, "version": 1, "bad": ["brand", "breadcrumbs", "title"], "state": "ACTIVE"}
+{"id": 10260, "ts": 1792850884.483, "type": "repair.triggered", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "overlap": 0.0, "version": 1}
+{"id": 10261, "ts": 1792850884.527, "type": "writer.started", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "reason": "repair", "samples": 10, "version": 1}
+{"id": 10262, "ts": 1792850884.527, "type": "k.changed", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "frm": 100, "to": 10, "why": "overlap 0.00"}
+{"id": 10263, "ts": 1792850884.528, "type": "state.changed", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "frm": "ACTIVE", "to": "REPAIRING", "why": "overlap 0.00"}
+{"id": 10535, "ts": 1792850889.498, "type": "k.changed", "key": "allbirds.com|ecommerce_product|/products/{slug}", "frm": 100, "to": 200, "why": "overlap 1.00"}
+{"id": 10945, "ts": 1792850896.946, "type": "writer.validated", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "attempt": 1, "agreement": 1.0, "coverage": 0.75, "fields": ["brand", "breadcrumbs", "title"], "checked": 30, "mean_overlap": 1.0, "failures": 0, "ok": true, "cost_usd": 0.1717, "tokens_in": 32229, "tokens_out": 1016}
+{"id": 10946, "ts": 1792850896.949, "type": "state.changed", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "frm": "REPAIRING", "to": "ACTIVE", "why": "repair ok"}
+{"id": 10948, "ts": 1792850896.954, "type": "parser.activated", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "version": 2, "reason": "repair", "agreement": 1.0, "k": 10, "secs": 12.4, "cost_usd": 0.1717, "fields": ["title", "brand", "breadcrumbs"]}
+{"id": 11180, "ts": 1792850899.664, "type": "check", "rid": 2268, "key": "brooklinen.com|ecommerce_product|/products/{slug}", "overlap": 0.667, "k": 10, "version": 2, "bad": ["title"], "state": "ACTIVE"}
+{"id": 11181, "ts": 1792850899.665, "type": "state.changed", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "frm": "ACTIVE", "to": "DEGRADED", "why": "overlap 0.67"}
+{"id": 11364, "ts": 1792850901.726, "type": "check", "rid": 2303, "key": "brooklinen.com|ecommerce_product|/products/{slug}", "overlap": 0.667, "k": 10, "version": 2, "bad": ["title"], "state": "DEGRADED"}
+{"id": 11365, "ts": 1792850901.727, "type": "repair.triggered", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "overlap": 0.667, "version": 2}
+{"id": 11366, "ts": 1792850901.779, "type": "writer.started", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "reason": "repair", "samples": 10, "version": 2}
+{"id": 11367, "ts": 1792850901.78, "type": "state.changed", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "frm": "DEGRADED", "to": "REPAIRING", "why": "overlap 0.67"}
+{"id": 11712, "ts": 1792850908.42, "type": "demo.stopped", "sent": 285, "ok": 285, "failed": 0, "total": 285, "started": 1792850883.5503404, "urls": 95, "file": "demo_urls.json", "by_route": {"parser": 230, "both": 5, "laya": 50}}
+{"id": 11713, "ts": 1792850917.218, "type": "writer.validated", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "attempt": 1, "agreement": 1.0, "coverage": 0.884, "fields": ["brand", "breadcrumbs", "review_count", "title"], "checked": 38, "mean_overlap": 0.975, "failures": 0, "ok": true, "cost_usd": 0.151, "tokens_in": 26257, "tokens_out": 1484}
+{"id": 11714, "ts": 1792850917.219, "type": "state.changed", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "frm": "REPAIRING", "to": "ACTIVE", "why": "repair ok"}
+{"id": 11715, "ts": 1792850917.219, "type": "parser.activated", "key": "brooklinen.com|ecommerce_product|/products/{slug}", "version": 3, "reason": "repair", "agreement": 1.0, "k": 10, "secs": 15.4, "cost_usd": 0.151, "fields": ["title", "brand", "breadcrumbs", "review_count"]}
