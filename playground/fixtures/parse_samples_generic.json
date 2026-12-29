@@ -1,0 +1,2838 @@
+[
+ {
+  "request_id": "p-05c5f6dd",
+  "url": "https://homeware.example/p/1001",
+  "key": "homeware.example|ecommerce_product|/*",
+  "page_type": "ecommerce_product",
+  "router": {
+   "used": true,
+   "pick": "ecommerce_product",
+   "confidence": 0.9831,
+   "scores": {
+    "ecommerce_product": 0.9831,
+    "real_estate_listing": 0.0015,
+    "list_page": 0.0087,
+    "news_article": 0.0017,
+    "job_posting": 0.0004,
+    "vehicle_listing": 0.0003,
+    "hotel_or_travel": 0.0007,
+    "local_business": 0.0011,
+    "reviews": 0.0003,
+    "event": 0.0005,
+    "discussion": 0.0013,
+    "none": 0.0004
+   }
+  },
+  "model": {
+   "id": "ecommerce_product",
+   "name": "Product"
+  },
+  "fields": [
+   {
+    "name": "review_count",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     }
+    ]
+   },
+   {
+    "name": "description",
+    "value": "Spare part",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Spare part",
+      "score": 0.962
+     },
+     {
+      "value": "Spare part",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "image",
+    "value": "https://homeware.example/img/2101.jpg",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "https://homeware.example/img/2101.jpg",
+      "score": 0.962
+     },
+     {
+      "value": "https://homeware.example/img/2102.jpg",
+      "score": 0.0259
+     },
+     {
+      "value": "https://homeware.example/img/2103.jpg",
+      "score": 0.0121
+     }
+    ]
+   },
+   {
+    "name": "breadcrumbs",
+    "value": [
+     "Home",
+     "Coffee grinder",
+     "Garden parts",
+     "Ceiling fan 650, black"
+    ],
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": [
+       "Home",
+       "Coffee grinder",
+       "Garden parts",
+       "Ceiling fan 650, black"
+      ],
+      "score": 0.962
+     },
+     {
+      "value": [
+       "Home",
+       "Coffee grinder",
+       "Garden parts",
+       "Ceiling fan 650, black",
+       "Ceiling fan 650, black",
+       "Pool robot filter"
+      ],
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "title",
+    "value": "Ceiling fan 650, black",
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Ceiling fan 650, black",
+      "score": 0.962
+     },
+     {
+      "value": "Ceiling fan 650, black",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "price",
+    "value": 20.9,
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": 20.9,
+      "score": 0.962
+     },
+     {
+      "value": "20,90 €",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "original_price",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     },
+     {
+      "value": "20,90 €",
+      "score": 0.38
+     }
+    ]
+   },
+   {
+    "name": "rating",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     }
+    ]
+   },
+   {
+    "name": "brand",
+    "value": "Acme Home",
+    "confidence": 0.6,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Acme Home",
+      "score": 0.6
+     }
+    ]
+   },
+   {
+    "name": "sku",
+    "value": "AH-4100",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "AH-4100",
+      "score": 0.962
+     },
+     {
+      "value": "8435667105171",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "in_stock",
+    "value": true,
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": true,
+      "score": 0.985
+     },
+     {
+      "value": false,
+      "score": 0.015
+     }
+    ]
+   },
+   {
+    "name": "currency",
+    "value": "EUR",
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": "EUR",
+      "score": 0.97
+     }
+    ]
+   }
+  ],
+  "route": "laya",
+  "timings_ms": {
+   "fetch": 5381,
+   "router": 31,
+   "laya": 209,
+   "parser": null,
+   "total": 5621
+  }
+ },
+ {
+  "request_id": "p-0ff68e5e",
+  "url": "https://homeware.example/p/1002",
+  "key": "homeware.example|ecommerce_product|/*",
+  "page_type": "ecommerce_product",
+  "router": {
+   "used": true,
+   "pick": "ecommerce_product",
+   "confidence": 0.957,
+   "scores": {
+    "ecommerce_product": 0.957,
+    "real_estate_listing": 0.0071,
+    "list_page": 0.0076,
+    "news_article": 0.007,
+    "job_posting": 0.0013,
+    "vehicle_listing": 0.0007,
+    "hotel_or_travel": 0.0031,
+    "local_business": 0.006,
+    "reviews": 0.0009,
+    "event": 0.0016,
+    "discussion": 0.0068,
+    "none": 0.0009
+   }
+  },
+  "model": {
+   "id": "ecommerce_product",
+   "name": "Product"
+  },
+  "fields": [
+   {
+    "name": "review_count",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     }
+    ]
+   },
+   {
+    "name": "description",
+    "value": "Bed base",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Bed base",
+      "score": 0.962
+     },
+     {
+      "value": "Bed base",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "image",
+    "value": "https://homeware.example/img/2104.jpg",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "https://homeware.example/img/2104.jpg",
+      "score": 0.962
+     },
+     {
+      "value": "https://homeware.example/img/2105.jpg",
+      "score": 0.0228
+     },
+     {
+      "value": "https://homeware.example/img/2106.jpg",
+      "score": 0.0106
+     },
+     {
+      "value": "https://homeware.example/img/2107.jpg",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "breadcrumbs",
+    "value": [
+     "Home",
+     "Robot vacuum 2090",
+     "Ceiling fans",
+     "Rest",
+     "Air fryer 5.5 L"
+    ],
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": [
+       "Home",
+       "Robot vacuum 2090",
+       "Ceiling fans",
+       "Rest",
+       "Air fryer 5.5 L"
+      ],
+      "score": 0.962
+     },
+     {
+      "value": [
+       "Home",
+       "Robot vacuum 2090",
+       "Ceiling fans",
+       "Rest",
+       "Air fryer 5.5 L",
+       "Air fryer 5.5 L"
+      ],
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "title",
+    "value": "Air fryer 5.5 L",
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Air fryer 5.5 L",
+      "score": 0.962
+     },
+     {
+      "value": "Air fryer 5.5 L | Acme Home",
+      "score": 0.0228
+     },
+     {
+      "value": "Free delivery over 50",
+      "score": 0.0106
+     },
+     {
+      "value": "New arrivals",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "price",
+    "value": 119,
+    "confidence": 0.84,
+    "source": "laya",
+    "options": [
+     {
+      "value": 119,
+      "score": 0.84
+     },
+     {
+      "value": "119,00 €",
+      "score": 0.1091
+     },
+     {
+      "value": "92,00 €",
+      "score": 0.0509
+     }
+    ]
+   },
+   {
+    "name": "original_price",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     },
+     {
+      "value": "119,00 €",
+      "score": 0.2591
+     },
+     {
+      "value": "92,00 €",
+      "score": 0.1209
+     }
+    ]
+   },
+   {
+    "name": "rating",
+    "value": 5,
+    "confidence": 0.57,
+    "source": "laya",
+    "options": [
+     {
+      "value": 5,
+      "score": 0.57
+     }
+    ]
+   },
+   {
+    "name": "brand",
+    "value": "Acme Basics",
+    "confidence": 0.6,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Acme Basics",
+      "score": 0.6
+     },
+     {
+      "value": "Acme Home",
+      "score": 0.4
+     }
+    ]
+   },
+   {
+    "name": "sku",
+    "value": "08635-01",
+    "confidence": 0.99,
+    "source": "laya",
+    "options": [
+     {
+      "value": "08635-01",
+      "score": 0.962
+     },
+     {
+      "value": "8447420877218",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "in_stock",
+    "value": false,
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": false,
+      "score": 0.985
+     },
+     {
+      "value": true,
+      "score": 0.015
+     }
+    ]
+   },
+   {
+    "name": "currency",
+    "value": "EUR",
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": "EUR",
+      "score": 0.97
+     }
+    ]
+   }
+  ],
+  "route": "laya",
+  "timings_ms": {
+   "fetch": 5177,
+   "router": 31,
+   "laya": 276,
+   "parser": null,
+   "total": 5484
+  }
+ },
+ {
+  "request_id": "p-56a420fb",
+  "url": "https://homeware.example/p/1003",
+  "key": "homeware.example|ecommerce_product|/*",
+  "page_type": "ecommerce_product",
+  "router": {
+   "used": true,
+   "pick": "ecommerce_product",
+   "confidence": 0.9832,
+   "scores": {
+    "ecommerce_product": 0.9832,
+    "real_estate_listing": 0.0019,
+    "list_page": 0.0054,
+    "news_article": 0.0028,
+    "job_posting": 0.0005,
+    "vehicle_listing": 0.0004,
+    "hotel_or_travel": 0.0006,
+    "local_business": 0.0021,
+    "reviews": 0.0003,
+    "event": 0.0007,
+    "discussion": 0.0016,
+    "none": 0.0005
+   }
+  },
+  "model": {
+   "id": "ecommerce_product",
+   "name": "Product"
+  },
+  "fields": [
+   {
+    "name": "rating",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     }
+    ]
+   },
+   {
+    "name": "review_count",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     }
+    ]
+   },
+   {
+    "name": "description",
+    "value": "Front cover",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Front cover",
+      "score": 0.962
+     },
+     {
+      "value": "Front cover",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "image",
+    "value": "https://homeware.example/img/2108.jpg",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "https://homeware.example/img/2108.jpg",
+      "score": 0.962
+     },
+     {
+      "value": "https://homeware.example/img/2109.jpg",
+      "score": 0.0259
+     },
+     {
+      "value": "https://homeware.example/img/2103.jpg",
+      "score": 0.0121
+     }
+    ]
+   },
+   {
+    "name": "breadcrumbs",
+    "value": [
+     "Home",
+     "Coffee grinder",
+     "Bed bases",
+     "Pool robot filter"
+    ],
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": [
+       "Home",
+       "Coffee grinder",
+       "Bed bases",
+       "Pool robot filter"
+      ],
+      "score": 0.962
+     },
+     {
+      "value": [
+       "Home",
+       "Coffee grinder",
+       "Bed bases",
+       "Pool robot filter",
+       "Kitchen",
+       "Air fryers"
+      ],
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "title",
+    "value": "Pool robot filter",
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Pool robot filter",
+      "score": 0.962
+     },
+     {
+      "value": "Pool robot filter | Acme Home",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "price",
+    "value": 28.9,
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": 28.9,
+      "score": 0.962
+     },
+     {
+      "value": "28,90 €",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "original_price",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     },
+     {
+      "value": "28,90 €",
+      "score": 0.38
+     }
+    ]
+   },
+   {
+    "name": "brand",
+    "value": "Acme Home",
+    "confidence": 0.6,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Acme Home",
+      "score": 0.6
+     }
+    ]
+   },
+   {
+    "name": "sku",
+    "value": "AH-4107",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "AH-4107",
+      "score": 0.962
+     },
+     {
+      "value": "8435782154085",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "in_stock",
+    "value": true,
+    "confidence": 0.98,
+    "source": "laya",
+    "options": [
+     {
+      "value": true,
+      "score": 0.99
+     },
+     {
+      "value": false,
+      "score": 0.01
+     }
+    ]
+   },
+   {
+    "name": "currency",
+    "value": "EUR",
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": "EUR",
+      "score": 0.97
+     }
+    ]
+   }
+  ],
+  "route": "laya",
+  "timings_ms": {
+   "fetch": 3041,
+   "router": 31,
+   "laya": 246,
+   "parser": null,
+   "total": 3318
+  }
+ },
+ {
+  "request_id": "p-530ddafd",
+  "url": "https://homeware.example/p/1004",
+  "key": "homeware.example|ecommerce_product|/*",
+  "page_type": "ecommerce_product",
+  "router": {
+   "used": true,
+   "pick": "ecommerce_product",
+   "confidence": 0.9745,
+   "scores": {
+    "ecommerce_product": 0.9745,
+    "real_estate_listing": 0.003,
+    "list_page": 0.0053,
+    "news_article": 0.0032,
+    "job_posting": 0.0009,
+    "vehicle_listing": 0.0007,
+    "hotel_or_travel": 0.0013,
+    "local_business": 0.0037,
+    "reviews": 0.0006,
+    "event": 0.0016,
+    "discussion": 0.0042,
+    "none": 0.001
+   }
+  },
+  "model": {
+   "id": "ecommerce_product",
+   "name": "Product"
+  },
+  "fields": [
+   {
+    "name": "review_count",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     }
+    ]
+   },
+   {
+    "name": "description",
+    "value": "Battery",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Battery",
+      "score": 0.962
+     },
+     {
+      "value": "Battery",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "image",
+    "value": "https://homeware.example/img/2110.jpg",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "https://homeware.example/img/2110.jpg",
+      "score": 0.962
+     },
+     {
+      "value": "https://homeware.example/img/2111.jpg",
+      "score": 0.0228
+     },
+     {
+      "value": "https://homeware.example/img/2112.jpg",
+      "score": 0.0106
+     },
+     {
+      "value": "https://homeware.example/img/2113.jpg",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "breadcrumbs",
+    "value": [
+     "Home",
+     "Scooter front cover",
+     "Cleaning",
+     "Folding bed base 160x180"
+    ],
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": [
+       "Home",
+       "Scooter front cover",
+       "Cleaning",
+       "Folding bed base 160x180"
+      ],
+      "score": 0.962
+     },
+     {
+      "value": [
+       "Home",
+       "Scooter front cover",
+       "Cleaning",
+       "Folding bed base 160x180",
+       "Folding bed base 160x180",
+       "Pool robot filter"
+      ],
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "title",
+    "value": "Folding bed base 160x180",
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Folding bed base 160x180",
+      "score": 0.962
+     },
+     {
+      "value": "Acme Home",
+      "score": 0.0228
+     },
+     {
+      "value": "Customer reviews",
+      "score": 0.0106
+     },
+     {
+      "value": "Related products",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "price",
+    "value": 59.9,
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": 59.9,
+      "score": 0.962
+     },
+     {
+      "value": "59,90 €",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "original_price",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     },
+     {
+      "value": "59,90 €",
+      "score": 0.38
+     }
+    ]
+   },
+   {
+    "name": "rating",
+    "value": 5.5,
+    "confidence": 0.93,
+    "source": "laya",
+    "options": [
+     {
+      "value": 5.5,
+      "score": 0.93
+     }
+    ]
+   },
+   {
+    "name": "brand",
+    "value": "Acme Basics",
+    "confidence": 0.6,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Acme Basics",
+      "score": 0.6
+     },
+     {
+      "value": "Acme Home",
+      "score": 0.4
+     }
+    ]
+   },
+   {
+    "name": "sku",
+    "value": "04935",
+    "confidence": 0.99,
+    "source": "laya",
+    "options": [
+     {
+      "value": "04935",
+      "score": 0.962
+     },
+     {
+      "value": "8435484049351",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "in_stock",
+    "value": true,
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": true,
+      "score": 0.985
+     },
+     {
+      "value": false,
+      "score": 0.015
+     }
+    ]
+   },
+   {
+    "name": "currency",
+    "value": "EUR",
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": "EUR",
+      "score": 0.97
+     }
+    ]
+   }
+  ],
+  "route": "laya",
+  "timings_ms": {
+   "fetch": 4010,
+   "router": 31,
+   "laya": 245,
+   "parser": null,
+   "total": 4286
+  }
+ },
+ {
+  "request_id": "p-4bf35cf3",
+  "url": "https://jewelry.example/item/1001",
+  "key": "jewelry.example|ecommerce_product|/*",
+  "page_type": "ecommerce_product",
+  "router": {
+   "used": true,
+   "pick": "ecommerce_product",
+   "confidence": 0.9831,
+   "scores": {
+    "ecommerce_product": 0.9831,
+    "real_estate_listing": 0.0015,
+    "list_page": 0.0087,
+    "news_article": 0.0017,
+    "job_posting": 0.0004,
+    "vehicle_listing": 0.0003,
+    "hotel_or_travel": 0.0007,
+    "local_business": 0.0011,
+    "reviews": 0.0003,
+    "event": 0.0005,
+    "discussion": 0.0013,
+    "none": 0.0004
+   }
+  },
+  "model": {
+   "id": "ecommerce_product",
+   "name": "Product"
+  },
+  "fields": [
+   {
+    "name": "review_count",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     }
+    ]
+   },
+   {
+    "name": "description",
+    "value": "Earrings in polished silver, sold as a pair.",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Earrings in polished silver, sold as a pair.",
+      "score": 0.962
+     },
+     {
+      "value": "Earrings in polished silver, sold as a pair.",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "image",
+    "value": "https://jewelry.example/img/2101.jpg",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "https://jewelry.example/img/2101.jpg",
+      "score": 0.962
+     },
+     {
+      "value": "https://jewelry.example/img/2102.jpg",
+      "score": 0.0228
+     },
+     {
+      "value": "https://jewelry.example/img/2103.jpg",
+      "score": 0.0106
+     },
+     {
+      "value": "https://jewelry.example/img/2104.jpg",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "breadcrumbs",
+    "value": [
+     "Home",
+     "Jewelry and watches",
+     "Earrings",
+     "Silver hoop earrings"
+    ],
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": [
+       "Home",
+       "Jewelry and watches",
+       "Earrings",
+       "Silver hoop earrings"
+      ],
+      "score": 0.962
+     },
+     {
+      "value": [
+       "Silver hoop earrings"
+      ],
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "title",
+    "value": "Silver hoop earrings",
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Silver hoop earrings",
+      "score": 0.962
+     },
+     {
+      "value": "Silver hoop earrings | Acme Jewels",
+      "score": 0.0228
+     },
+     {
+      "value": "Free delivery over 50",
+      "score": 0.0106
+     },
+     {
+      "value": "New arrivals",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "price",
+    "value": 14.99,
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": 14.99,
+      "score": 0.962
+     },
+     {
+      "value": "€49",
+      "score": 0.0228
+     },
+     {
+      "value": "€ 0",
+      "score": 0.0106
+     },
+     {
+      "value": "€ 400",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "original_price",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     },
+     {
+      "value": "€49",
+      "score": 0.228
+     },
+     {
+      "value": "€ 0",
+      "score": 0.1064
+     },
+     {
+      "value": "€ 400",
+      "score": 0.0456
+     }
+    ]
+   },
+   {
+    "name": "rating",
+    "value": 9,
+    "confidence": 0.3,
+    "source": "laya",
+    "options": [
+     {
+      "value": 9,
+      "score": 0.3
+     }
+    ]
+   },
+   {
+    "name": "brand",
+    "value": "Acme Jewels",
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Acme Jewels",
+      "score": 0.962
+     },
+     {
+      "value": "https://jewelry.example/item/1016",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "sku",
+    "value": "1067809",
+    "confidence": 0.5,
+    "source": "laya",
+    "options": [
+     {
+      "value": "1067809",
+      "score": 0.5
+     },
+     {
+      "value": "132713",
+      "score": 0.3409
+     },
+     {
+      "value": "048675132947",
+      "score": 0.1591
+     }
+    ]
+   },
+   {
+    "name": "in_stock",
+    "value": false,
+    "confidence": 0.84,
+    "source": "laya",
+    "options": [
+     {
+      "value": false,
+      "score": 0.92
+     },
+     {
+      "value": true,
+      "score": 0.08
+     }
+    ]
+   },
+   {
+    "name": "currency",
+    "value": "EUR",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "EUR",
+      "score": 1.0
+     }
+    ]
+   }
+  ],
+  "route": "laya",
+  "timings_ms": {
+   "fetch": 14967,
+   "router": 31,
+   "laya": 510,
+   "parser": null,
+   "total": 15508
+  }
+ },
+ {
+  "request_id": "p-3104bcd9",
+  "url": "https://jewelry.example/item/1002",
+  "key": "jewelry.example|ecommerce_product|/*",
+  "page_type": "ecommerce_product",
+  "router": {
+   "used": true,
+   "pick": "ecommerce_product",
+   "confidence": 0.957,
+   "scores": {
+    "ecommerce_product": 0.957,
+    "real_estate_listing": 0.0071,
+    "list_page": 0.0076,
+    "news_article": 0.007,
+    "job_posting": 0.0013,
+    "vehicle_listing": 0.0007,
+    "hotel_or_travel": 0.0031,
+    "local_business": 0.006,
+    "reviews": 0.0009,
+    "event": 0.0016,
+    "discussion": 0.0068,
+    "none": 0.0009
+   }
+  },
+  "model": {
+   "id": "ecommerce_product",
+   "name": "Product"
+  },
+  "fields": [
+   {
+    "name": "description",
+    "value": "A light bracelet with a flat link and a clasp.",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "A light bracelet with a flat link and a clasp.",
+      "score": 0.962
+     },
+     {
+      "value": "A light bracelet with a flat link and a clasp.",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "image",
+    "value": "https://jewelry.example/img/2105.jpg",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "https://jewelry.example/img/2105.jpg",
+      "score": 0.962
+     },
+     {
+      "value": "https://jewelry.example/img/2106.jpg",
+      "score": 0.0228
+     },
+     {
+      "value": "https://jewelry.example/img/2107.jpg",
+      "score": 0.0106
+     },
+     {
+      "value": "https://jewelry.example/img/2108.jpg",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "breadcrumbs",
+    "value": [
+     "Home",
+     "Jewelry and watches",
+     "Earrings",
+     "Gold initial earring"
+    ],
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": [
+       "Home",
+       "Jewelry and watches",
+       "Earrings",
+       "Gold initial earring"
+      ],
+      "score": 0.962
+     },
+     {
+      "value": [
+       "Bracelets",
+       "Necklaces",
+       "Rings",
+       "Sets",
+       "Pendants",
+       "Watches"
+      ],
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "title",
+    "value": "Gold initial earring",
+    "confidence": 0.98,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Gold initial earring",
+      "score": 0.962
+     },
+     {
+      "value": "Gold initial earring | Acme Jewels",
+      "score": 0.0228
+     },
+     {
+      "value": "Free delivery over 50",
+      "score": 0.0106
+     },
+     {
+      "value": "Customer reviews",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "price",
+    "value": 119.99,
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": 119.99,
+      "score": 0.962
+     },
+     {
+      "value": "€49",
+      "score": 0.0228
+     },
+     {
+      "value": "€ 0",
+      "score": 0.0106
+     },
+     {
+      "value": "€ 400",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "original_price",
+    "value": 269.99,
+    "confidence": 0.46,
+    "source": "laya",
+    "options": [
+     {
+      "value": 269.99,
+      "score": 0.46
+     },
+     {
+      "value": "€49",
+      "score": 0.324
+     },
+     {
+      "value": "€ 0",
+      "score": 0.1512
+     },
+     {
+      "value": "€ 400",
+      "score": 0.0648
+     }
+    ]
+   },
+   {
+    "name": "rating",
+    "value": 4.75,
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": 4.75,
+      "score": 0.962
+     },
+     {
+      "value": "4.75",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "review_count",
+    "value": 8,
+    "confidence": 0.98,
+    "source": "laya",
+    "options": [
+     {
+      "value": 8,
+      "score": 0.98
+     }
+    ]
+   },
+   {
+    "name": "brand",
+    "value": "Acme Basics",
+    "confidence": 0.6,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Acme Basics",
+      "score": 0.6
+     },
+     {
+      "value": "https://jewelry.example/item/1016",
+      "score": 0.4
+     }
+    ]
+   },
+   {
+    "name": "sku",
+    "value": "1055039",
+    "confidence": 0.5,
+    "source": "laya",
+    "options": [
+     {
+      "value": "1055039",
+      "score": 0.5
+     },
+     {
+      "value": "104486",
+      "score": 0.3409
+     },
+     {
+      "value": "8719802102806",
+      "score": 0.1591
+     }
+    ]
+   },
+   {
+    "name": "in_stock",
+    "value": false,
+    "confidence": 0.84,
+    "source": "laya",
+    "options": [
+     {
+      "value": false,
+      "score": 0.92
+     },
+     {
+      "value": true,
+      "score": 0.08
+     }
+    ]
+   },
+   {
+    "name": "currency",
+    "value": "EUR",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "EUR",
+      "score": 1.0
+     }
+    ]
+   }
+  ],
+  "route": "laya",
+  "timings_ms": {
+   "fetch": 10328,
+   "router": 31,
+   "laya": 603,
+   "parser": null,
+   "total": 10962
+  }
+ },
+ {
+  "request_id": "p-2af3b0c6",
+  "url": "https://jewelry.example/item/1003",
+  "key": "jewelry.example|ecommerce_product|/*",
+  "page_type": "ecommerce_product",
+  "router": {
+   "used": true,
+   "pick": "ecommerce_product",
+   "confidence": 0.9832,
+   "scores": {
+    "ecommerce_product": 0.9832,
+    "real_estate_listing": 0.0019,
+    "list_page": 0.0054,
+    "news_article": 0.0028,
+    "job_posting": 0.0005,
+    "vehicle_listing": 0.0004,
+    "hotel_or_travel": 0.0006,
+    "local_business": 0.0021,
+    "reviews": 0.0003,
+    "event": 0.0007,
+    "discussion": 0.0016,
+    "none": 0.0005
+   }
+  },
+  "model": {
+   "id": "ecommerce_product",
+   "name": "Product"
+  },
+  "fields": [
+   {
+    "name": "review_count",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     }
+    ]
+   },
+   {
+    "name": "description",
+    "value": "Gold earring with one letter, sold per piece.",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Gold earring with one letter, sold per piece.",
+      "score": 0.962
+     },
+     {
+      "value": "Gold earring with one letter, sold per piece.",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "image",
+    "value": "https://jewelry.example/img/2109.jpg",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "https://jewelry.example/img/2109.jpg",
+      "score": 0.962
+     },
+     {
+      "value": "https://jewelry.example/img/2110.jpg",
+      "score": 0.0228
+     },
+     {
+      "value": "https://jewelry.example/img/2111.jpg",
+      "score": 0.0106
+     },
+     {
+      "value": "https://jewelry.example/img/2112.jpg",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "breadcrumbs",
+    "value": [
+     "Home",
+     "Jewelry and watches",
+     "Gifts",
+     "Steel link bracelet"
+    ],
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": [
+       "Home",
+       "Jewelry and watches",
+       "Gifts",
+       "Steel link bracelet"
+      ],
+      "score": 0.962
+     },
+     {
+      "value": [
+       "Steel link bracelet",
+       "Bracelets"
+      ],
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "title",
+    "value": "Steel link bracelet",
+    "confidence": 0.99,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Steel link bracelet",
+      "score": 0.962
+     },
+     {
+      "value": "Steel link bracelet",
+      "score": 0.0228
+     },
+     {
+      "value": "Free delivery over 50",
+      "score": 0.0106
+     },
+     {
+      "value": "Related products",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "price",
+    "value": 12,
+    "confidence": 0.84,
+    "source": "laya",
+    "options": [
+     {
+      "value": 12,
+      "score": 0.84
+     },
+     {
+      "value": "€49",
+      "score": 0.096
+     },
+     {
+      "value": "€ 0",
+      "score": 0.0448
+     },
+     {
+      "value": "€ 400",
+      "score": 0.0192
+     }
+    ]
+   },
+   {
+    "name": "original_price",
+    "value": 39.99,
+    "confidence": 0.42,
+    "source": "laya",
+    "options": [
+     {
+      "value": 39.99,
+      "score": 0.42
+     },
+     {
+      "value": "€49",
+      "score": 0.348
+     },
+     {
+      "value": "€ 0",
+      "score": 0.1624
+     },
+     {
+      "value": "€ 400",
+      "score": 0.0696
+     }
+    ]
+   },
+   {
+    "name": "rating",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     }
+    ]
+   },
+   {
+    "name": "brand",
+    "value": "Acme Basics",
+    "confidence": 0.6,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Acme Basics",
+      "score": 0.6
+     },
+     {
+      "value": "https://jewelry.example/item/1016",
+      "score": 0.4
+     }
+    ]
+   },
+   {
+    "name": "sku",
+    "value": "1058044",
+    "confidence": 0.5,
+    "source": "laya",
+    "options": [
+     {
+      "value": "1058044",
+      "score": 0.5
+     },
+     {
+      "value": "110194",
+      "score": 0.3409
+     },
+     {
+      "value": "8719802168604",
+      "score": 0.1591
+     }
+    ]
+   },
+   {
+    "name": "in_stock",
+    "value": false,
+    "confidence": 0.84,
+    "source": "laya",
+    "options": [
+     {
+      "value": false,
+      "score": 0.92
+     },
+     {
+      "value": true,
+      "score": 0.08
+     }
+    ]
+   },
+   {
+    "name": "currency",
+    "value": "EUR",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "EUR",
+      "score": 1.0
+     }
+    ]
+   }
+  ],
+  "route": "laya",
+  "timings_ms": {
+   "fetch": 15848,
+   "router": 31,
+   "laya": 420,
+   "parser": null,
+   "total": 16299
+  }
+ },
+ {
+  "request_id": "p-8886dcc1",
+  "url": "https://jewelry.example/item/1004",
+  "key": "jewelry.example|ecommerce_product|/*",
+  "page_type": "ecommerce_product",
+  "router": {
+   "used": true,
+   "pick": "ecommerce_product",
+   "confidence": 0.9745,
+   "scores": {
+    "ecommerce_product": 0.9745,
+    "real_estate_listing": 0.003,
+    "list_page": 0.0053,
+    "news_article": 0.0032,
+    "job_posting": 0.0009,
+    "vehicle_listing": 0.0007,
+    "hotel_or_travel": 0.0013,
+    "local_business": 0.0037,
+    "reviews": 0.0006,
+    "event": 0.0016,
+    "discussion": 0.0042,
+    "none": 0.001
+   }
+  },
+  "model": {
+   "id": "ecommerce_product",
+   "name": "Product"
+  },
+  "fields": [
+   {
+    "name": "review_count",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     }
+    ]
+   },
+   {
+    "name": "description",
+    "value": "A chain with small blocks, 45 cm long.",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "A chain with small blocks, 45 cm long.",
+      "score": 0.962
+     },
+     {
+      "value": "A chain with small blocks, 45 cm long.",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "image",
+    "value": "https://jewelry.example/img/2113.jpg",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "https://jewelry.example/img/2113.jpg",
+      "score": 0.962
+     },
+     {
+      "value": "https://jewelry.example/img/2114.jpg",
+      "score": 0.0228
+     },
+     {
+      "value": "https://jewelry.example/img/2115.jpg",
+      "score": 0.0106
+     },
+     {
+      "value": "https://jewelry.example/img/2116.jpg",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "breadcrumbs",
+    "value": [
+     "Home",
+     "Jewelry and watches",
+     "Gifts",
+     "Flower stud earrings"
+    ],
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": [
+       "Home",
+       "Jewelry and watches",
+       "Gifts",
+       "Flower stud earrings"
+      ],
+      "score": 0.962
+     },
+     {
+      "value": [
+       "Bracelets"
+      ],
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "title",
+    "value": "Flower stud earrings",
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Flower stud earrings",
+      "score": 0.962
+     },
+     {
+      "value": "Flower stud earrings | Acme Jewels",
+      "score": 0.0228
+     },
+     {
+      "value": "Free delivery over 50",
+      "score": 0.0106
+     },
+     {
+      "value": "New arrivals",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "price",
+    "value": 19.99,
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": 19.99,
+      "score": 0.962
+     },
+     {
+      "value": "€49",
+      "score": 0.0228
+     },
+     {
+      "value": "€ 0",
+      "score": 0.0106
+     },
+     {
+      "value": "€ 400",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "original_price",
+    "value": 149.99,
+    "confidence": 0.47,
+    "source": "laya",
+    "options": [
+     {
+      "value": 149.99,
+      "score": 0.47
+     },
+     {
+      "value": "€49",
+      "score": 0.318
+     },
+     {
+      "value": "€ 0",
+      "score": 0.1484
+     },
+     {
+      "value": "€ 400",
+      "score": 0.0636
+     }
+    ]
+   },
+   {
+    "name": "rating",
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "options": [
+     {
+      "value": null,
+      "score": 0.62
+     }
+    ]
+   },
+   {
+    "name": "brand",
+    "value": "Acme Basics",
+    "confidence": 0.6,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Acme Basics",
+      "score": 0.6
+     },
+     {
+      "value": "https://jewelry.example/item/1016",
+      "score": 0.4
+     }
+    ]
+   },
+   {
+    "name": "sku",
+    "value": "1072558",
+    "confidence": 0.5,
+    "source": "laya",
+    "options": [
+     {
+      "value": "1072558",
+      "score": 0.5
+     },
+     {
+      "value": "307644",
+      "score": 0.3409
+     },
+     {
+      "value": "8719802466540",
+      "score": 0.1591
+     }
+    ]
+   },
+   {
+    "name": "in_stock",
+    "value": true,
+    "confidence": 0.97,
+    "source": "laya",
+    "options": [
+     {
+      "value": true,
+      "score": 0.985
+     },
+     {
+      "value": false,
+      "score": 0.015
+     }
+    ]
+   },
+   {
+    "name": "currency",
+    "value": "EUR",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "EUR",
+      "score": 1.0
+     }
+    ]
+   }
+  ],
+  "route": "laya",
+  "timings_ms": {
+   "fetch": 10787,
+   "router": 31,
+   "laya": 512,
+   "parser": null,
+   "total": 11330
+  }
+ },
+ {
+  "request_id": "p-f9913fa1",
+  "url": "https://rentals.example/homes/1001",
+  "key": "rentals.example|real_estate_listing|/*",
+  "page_type": "real_estate_listing",
+  "router": {
+   "used": true,
+   "pick": "real_estate_listing",
+   "confidence": 0.991,
+   "scores": {
+    "ecommerce_product": 0.001,
+    "real_estate_listing": 0.991,
+    "list_page": 0.002,
+    "news_article": 0.0008,
+    "job_posting": 0.0007,
+    "vehicle_listing": 0.0004,
+    "hotel_or_travel": 0.0006,
+    "local_business": 0.0016,
+    "reviews": 0.0003,
+    "event": 0.0004,
+    "discussion": 0.0009,
+    "none": 0.0003
+   }
+  },
+  "model": {
+   "id": "real_estate_listing",
+   "name": "Real-estate listing"
+  },
+  "fields": [
+   {
+    "name": "title",
+    "value": "Residence 125, Riverside",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Residence 125, Riverside",
+      "score": 0.962
+     },
+     {
+      "value": "Free delivery over 50",
+      "score": 0.0228
+     },
+     {
+      "value": "Acme Rentals",
+      "score": 0.0106
+     },
+     {
+      "value": "Loading...",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "bedrooms",
+    "value": 4,
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": 4,
+      "score": 0.962
+     },
+     {
+      "value": "1195",
+      "score": 0.0228
+     },
+     {
+      "value": "4",
+      "score": 0.0106
+     },
+     {
+      "value": "03",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "bathrooms",
+    "value": 1,
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": 1,
+      "score": 0.962
+     },
+     {
+      "value": "4",
+      "score": 0.0259
+     },
+     {
+      "value": "1",
+      "score": 0.0121
+     }
+    ]
+   },
+   {
+    "name": "area",
+    "value": 1195,
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": 1195,
+      "score": 0.962
+     },
+     {
+      "value": "See details",
+      "score": 0.0259
+     },
+     {
+      "value": "More options",
+      "score": 0.0121
+     }
+    ]
+   },
+   {
+    "name": "address",
+    "value": "Riverside, Northport",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Riverside, Northport",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "name": "description",
+    "value": "A bright furnished home near the park, shared by four roommates.",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "A bright furnished home near the park, shared by four roommates.",
+      "score": 0.962
+     },
+     {
+      "value": "A bright furnished home near the park, shared by four roommates.",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "image",
+    "value": "https://rentals.example/img/2101.jpg",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "https://rentals.example/img/2101.jpg",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "name": "price",
+    "value": 1195,
+    "confidence": 0.06,
+    "source": "laya",
+    "options": [
+     {
+      "value": 1195,
+      "score": 0.06
+     },
+     {
+      "value": "$20",
+      "score": 0.94
+     }
+    ]
+   },
+   {
+    "name": "currency",
+    "value": "USD",
+    "confidence": 0.06,
+    "source": "laya",
+    "options": [
+     {
+      "value": "USD",
+      "score": 0.06
+     }
+    ]
+   }
+  ],
+  "route": "laya",
+  "timings_ms": {
+   "fetch": 2558,
+   "router": 31,
+   "laya": 80,
+   "parser": null,
+   "total": 2669
+  }
+ },
+ {
+  "request_id": "p-1c5d4195",
+  "url": "https://rentals.example/homes/1002",
+  "key": "rentals.example|real_estate_listing|/*",
+  "page_type": "real_estate_listing",
+  "router": {
+   "used": true,
+   "pick": "real_estate_listing",
+   "confidence": 0.989,
+   "scores": {
+    "ecommerce_product": 0.0004,
+    "real_estate_listing": 0.989,
+    "list_page": 0.0013,
+    "news_article": 0.0006,
+    "job_posting": 0.0005,
+    "vehicle_listing": 0.0003,
+    "hotel_or_travel": 0.0005,
+    "local_business": 0.0056,
+    "reviews": 0.0003,
+    "event": 0.0004,
+    "discussion": 0.0006,
+    "none": 0.0004
+   }
+  },
+  "model": {
+   "id": "real_estate_listing",
+   "name": "Real-estate listing"
+  },
+  "fields": [
+   {
+    "name": "title",
+    "value": "Residence 716, Old Town",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Residence 716, Old Town",
+      "score": 0.962
+     },
+     {
+      "value": "New arrivals",
+      "score": 0.0228
+     },
+     {
+      "value": "Acme Rentals",
+      "score": 0.0106
+     },
+     {
+      "value": "Loading...",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "bedrooms",
+    "value": 3,
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": 3,
+      "score": 0.962
+     },
+     {
+      "value": "605",
+      "score": 0.0228
+     },
+     {
+      "value": "3",
+      "score": 0.0106
+     },
+     {
+      "value": "03",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "bathrooms",
+    "value": 1,
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": 1,
+      "score": 0.962
+     },
+     {
+      "value": "3",
+      "score": 0.0259
+     },
+     {
+      "value": "1",
+      "score": 0.0121
+     }
+    ]
+   },
+   {
+    "name": "area",
+    "value": 605,
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": 605,
+      "score": 0.962
+     },
+     {
+      "value": "Compare",
+      "score": 0.0259
+     },
+     {
+      "value": "More options",
+      "score": 0.0121
+     }
+    ]
+   },
+   {
+    "name": "address",
+    "value": "Old Town, Northport",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Old Town, Northport",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "name": "description",
+    "value": "Furnished rooms with a shared kitchen, close to the station.",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Furnished rooms with a shared kitchen, close to the station.",
+      "score": 0.962
+     },
+     {
+      "value": "Furnished rooms with a shared kitchen, close to the station.",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "image",
+    "value": "https://rentals.example/img/2102.jpg",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "https://rentals.example/img/2102.jpg",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "name": "price",
+    "value": 605,
+    "confidence": 0.05,
+    "source": "laya",
+    "options": [
+     {
+      "value": 605,
+      "score": 0.05
+     },
+     {
+      "value": "$20",
+      "score": 0.95
+     }
+    ]
+   },
+   {
+    "name": "currency",
+    "value": "USD",
+    "confidence": 0.05,
+    "source": "laya",
+    "options": [
+     {
+      "value": "USD",
+      "score": 0.05
+     }
+    ]
+   }
+  ],
+  "route": "laya",
+  "timings_ms": {
+   "fetch": 905,
+   "router": 31,
+   "laya": 84,
+   "parser": null,
+   "total": 1020
+  }
+ },
+ {
+  "request_id": "p-c0485fd9",
+  "url": "https://rentals.example/homes/1003",
+  "key": "rentals.example|real_estate_listing|/*",
+  "page_type": "real_estate_listing",
+  "router": {
+   "used": true,
+   "pick": "real_estate_listing",
+   "confidence": 0.9947,
+   "scores": {
+    "ecommerce_product": 0.0004,
+    "real_estate_listing": 0.9947,
+    "list_page": 0.0012,
+    "news_article": 0.0004,
+    "job_posting": 0.0004,
+    "vehicle_listing": 0.0003,
+    "hotel_or_travel": 0.0004,
+    "local_business": 0.0009,
+    "reviews": 0.0003,
+    "event": 0.0003,
+    "discussion": 0.0004,
+    "none": 0.0003
+   }
+  },
+  "model": {
+   "id": "real_estate_listing",
+   "name": "Real-estate listing"
+  },
+  "fields": [
+   {
+    "name": "title",
+    "value": "Residence 3, Theatre District",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Residence 3, Theatre District",
+      "score": 0.962
+     },
+     {
+      "value": "Customer reviews",
+      "score": 0.0228
+     },
+     {
+      "value": "Acme Rentals",
+      "score": 0.0106
+     },
+     {
+      "value": "Loading...",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "bedrooms",
+    "value": 5,
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": 5,
+      "score": 0.962
+     },
+     {
+      "value": "1300",
+      "score": 0.0228
+     },
+     {
+      "value": "5",
+      "score": 0.0106
+     },
+     {
+      "value": "03",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "bathrooms",
+    "value": 1,
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": 1,
+      "score": 0.962
+     },
+     {
+      "value": "1",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "area",
+    "value": 1300,
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": 1300,
+      "score": 0.962
+     },
+     {
+      "value": "Add to list",
+      "score": 0.0259
+     },
+     {
+      "value": "More options",
+      "score": 0.0121
+     }
+    ]
+   },
+   {
+    "name": "address",
+    "value": "Theatre District, Northport",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Theatre District, Northport",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "name": "description",
+    "value": "A calm apartment with high ceilings and a large living room.",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "A calm apartment with high ceilings and a large living room.",
+      "score": 0.962
+     },
+     {
+      "value": "A calm apartment with high ceilings and a large living room.",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "image",
+    "value": "https://rentals.example/img/2103.jpg",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "https://rentals.example/img/2103.jpg",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "name": "price",
+    "value": 1300,
+    "confidence": 0.33,
+    "source": "laya",
+    "options": [
+     {
+      "value": 1300,
+      "score": 0.33
+     },
+     {
+      "value": "$20",
+      "score": 0.67
+     }
+    ]
+   },
+   {
+    "name": "currency",
+    "value": "USD",
+    "confidence": 0.33,
+    "source": "laya",
+    "options": [
+     {
+      "value": "USD",
+      "score": 0.33
+     }
+    ]
+   }
+  ],
+  "route": "laya",
+  "timings_ms": {
+   "fetch": 1574,
+   "router": 31,
+   "laya": 82,
+   "parser": null,
+   "total": 1687
+  }
+ },
+ {
+  "request_id": "p-e88e751d",
+  "url": "https://rentals.example/homes/1004",
+  "key": "rentals.example|real_estate_listing|/*",
+  "page_type": "real_estate_listing",
+  "router": {
+   "used": true,
+   "pick": "real_estate_listing",
+   "confidence": 0.9942,
+   "scores": {
+    "ecommerce_product": 0.0004,
+    "real_estate_listing": 0.9942,
+    "list_page": 0.0011,
+    "news_article": 0.0005,
+    "job_posting": 0.0005,
+    "vehicle_listing": 0.0003,
+    "hotel_or_travel": 0.0004,
+    "local_business": 0.0013,
+    "reviews": 0.0002,
+    "event": 0.0003,
+    "discussion": 0.0004,
+    "none": 0.0003
+   }
+  },
+  "model": {
+   "id": "real_estate_listing",
+   "name": "Real-estate listing"
+  },
+  "fields": [
+   {
+    "name": "title",
+    "value": "Residence 1306, West Park",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Residence 1306, West Park",
+      "score": 0.962
+     },
+     {
+      "value": "Related products",
+      "score": 0.0228
+     },
+     {
+      "value": "Acme Rentals",
+      "score": 0.0106
+     },
+     {
+      "value": "Loading...",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "bedrooms",
+    "value": 3,
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": 3,
+      "score": 0.962
+     },
+     {
+      "value": "637",
+      "score": 0.0228
+     },
+     {
+      "value": "3",
+      "score": 0.0106
+     },
+     {
+      "value": "03",
+      "score": 0.0046
+     }
+    ]
+   },
+   {
+    "name": "bathrooms",
+    "value": 1,
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": 1,
+      "score": 0.962
+     },
+     {
+      "value": "3",
+      "score": 0.0259
+     },
+     {
+      "value": "1",
+      "score": 0.0121
+     }
+    ]
+   },
+   {
+    "name": "area",
+    "value": 637,
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": 637,
+      "score": 0.962
+     },
+     {
+      "value": "See details",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "address",
+    "value": "West Park, Northport",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "West Park, Northport",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "name": "description",
+    "value": "Rooms for students and young professionals, bills included.",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "Rooms for students and young professionals, bills included.",
+      "score": 0.962
+     },
+     {
+      "value": "Rooms for students and young professionals, bills included.",
+      "score": 0.038
+     }
+    ]
+   },
+   {
+    "name": "image",
+    "value": "https://rentals.example/img/2104.jpg",
+    "confidence": 1.0,
+    "source": "laya",
+    "options": [
+     {
+      "value": "https://rentals.example/img/2104.jpg",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "name": "price",
+    "value": 20,
+    "confidence": 0.23,
+    "source": "laya",
+    "options": [
+     {
+      "value": 20,
+      "score": 0.23
+     },
+     {
+      "value": "$20",
+      "score": 0.77
+     }
+    ]
+   },
+   {
+    "name": "currency",
+    "value": "USD",
+    "confidence": 0.23,
+    "source": "laya",
+    "options": [
+     {
+      "value": "USD",
+      "score": 0.23
+     }
+    ]
+   }
+  ],
+  "route": "laya",
+  "timings_ms": {
+   "fetch": 2473,
+   "router": 31,
+   "laya": 82,
+   "parser": null,
+   "total": 2586
+  }
+ }
+]

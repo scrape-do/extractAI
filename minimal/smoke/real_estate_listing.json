@@ -1,0 +1,4 @@
+{"url": "https://homes.example.com/homedetails/123-example-street-springfield-il-62704/100001_zpid/",
+ "html_file": "real_estate_listing.html",
+ "note": "A made-up listing (no real property, agent or person). The smoke parse passes when every field below comes out equal.",
+ "expect": {"price": 425000, "bedrooms": 3, "bathrooms": 2}}

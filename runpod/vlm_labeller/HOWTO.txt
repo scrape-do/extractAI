@@ -1,0 +1,43 @@
+Screenshot labels for training pages from an open vision-language model
+=======================================================================
+
+What it does: stored product pages are rendered into screenshots on a rented GPU machine, and Qwen/Qwen3.5-27B
+(Apache-2.0) fills in a fixed JSON answer for each page (machine/INSTRUCTIONS.md, machine/schema.json). The answers are
+training labels. In our test 96% of the values in the answer keys got a label, and 97.7% of the labels were right.
+
+On your computer
+  pack_html.py        pages n = lo..hi of your page list -> <out>/part_<k>/part_<k>.jsonl.gz ({n, url, hidden}); the
+                      page's own markup is hidden (bench/common.hide), so a label comes from what the page shows
+
+machine/  (goes to the rented machine as /workspace/vt)
+  run_all.sh          installs, renderer, model server, label client; started once
+  setup_vlm.sh        vLLM in a venv of its own        setup_render.sh   Playwright, Pillow and Chromium in another
+  serve.sh            starts the model server
+  render_pages.py     20 worker processes, one browser each: pages/NNNNNN_1.png, _2.png, .txt; index.jsonl
+  label_pages.py      one request per rendered page, temperature 0: answers/NNNNNN.json
+  status.sh           one screen of progress
+  vt_text.py          the visible text of a page (the function of bench/gold_label.py)
+  schema.json, INSTRUCTIONS.md   the fields of an answer and the instructions
+  page_shot.py        not in this folder: it is ai/page_shot.py (step 3)
+
+Order (from the repository root; in Git Bash on Windows set MSYS_NO_PATHCONV=1)
+  1  pages.jsonl: one {"n": 1, "url": "https://...", "path": "<stored .html or .html.gz>"} per line, n from 1
+  2  python runpod/vlm_labeller/pack_html.py --list pages.jsonl --out work/html --lo 1 --hi 12000
+  3  copy runpod/vlm_labeller/machine to work/vt, and ai/page_shot.py into work/vt
+  4  node runpod/pod.mjs up vlm-a --gpu h100sxm --hours 2.5 --cloud secure --disk 140
+  5  node runpod/pod.mjs push vlm-a work/vt /workspace
+     node runpod/pod.mjs run vlm-a "mkdir -p /workspace/vt/html_in; nohup bash /workspace/vt/run_all.sh 20 32 > /workspace/vt/run_all.out 2>&1 < /dev/null &"
+  6  for every part:      node runpod/pod.mjs push vlm-a work/html/part_000 /workspace/vt/html_in
+     after the last one:  node runpod/pod.mjs run vlm-a "echo <number of parts> > /workspace/vt/ALL-UPLOADED"
+  7  node runpod/pod.mjs run vlm-a "bash /workspace/vt/status.sh"      until it shows LABEL-DONE
+  8  node runpod/pod.mjs run vlm-a "cd /workspace/vt && tar -czf /workspace/out.tgz answers index.jsonl usage.jsonl"
+     node runpod/pod.mjs pull vlm-a /workspace/out.tgz work
+  9  count the answers on your disk, then node runpod/pod.mjs down vlm-a
+
+The machine deletes itself after its booked hours: fetch the answers before that. Never upload answer keys, gold files
+or .env.
+
+Good to know
+  - One H100 labels about 130 pages a minute with 32 requests at once, and renders about 400 with 20 workers.
+  - A second screenshot under 32 px high is left out: the model's image step refuses it.
+  - training/teacher_rows.py build (--vlm-pages, --vlm-answers, --vlm-split) turns the answers into training rows.

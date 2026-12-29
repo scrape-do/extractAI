@@ -1,0 +1,16 @@
+# docker compose up -d      then: http://127.0.0.1:8080/docs
+services:
+  extractai:
+    image: ghcr.io/scrape-do/extractai:1
+    build: .                                  # used when the image is not there yet, or with: docker compose build
+    ports:
+      - "127.0.0.1:8080:8080"                 # this computer only; read docs/docker.md before opening it up
+    environment:
+      EXTRACTAI_TYPES: product,article        # downloaded at the first start, about 650 MB each; or: all
+      SCRAPE_DO_TOKEN: ${SCRAPE_DO_TOKEN:-}   # from your shell or a .env file next to this one
+    volumes:
+      - extractai:/data
+    restart: unless-stopped
+
+volumes:
+  extractai:

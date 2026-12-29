@@ -1,0 +1,101 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "extractai"
+dynamic = ["version"]
+description = "Small AI models that turn web pages into JSON on your own machine: products, articles, jobs, homes and more. No parser per site, no big model per page."
+readme = "docs/dev/pypi.md"         # PyPI cannot show the pictures and relative links of README.md
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.9"
+authors = [{ name = "Scrape.do" }]
+keywords = ["web scraping", "data extraction", "html parser", "structured data", "mcp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+  "Topic :: Text Processing :: Markup :: HTML",
+]
+# The Python client needs nothing. The engine (PyTorch and its friends) is installed by `extractai setup`, in the build
+# that fits the machine.
+dependencies = []
+
+[project.scripts]
+extractai = "extractai.cli:run"
+
+[project.urls]
+Homepage = "https://aiwebscraping.com/extractai/"
+Documentation = "https://github.com/scrape-do/extractAI/tree/main/docs"
+Source = "https://github.com/scrape-do/extractAI"
+
+[tool.hatch.version]
+path = "extractai/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["extractai"]
+
+# The engine keeps its folders, so the same code runs from a clone and from the installed package (extractai/config.py,
+# app_root). Only what reading a page needs goes in: ai/ and listing/ also hold the training and test tools, so their
+# files are named one by one. tests/test_package.py checks that every module they import is on the list.
+[tool.hatch.build.targets.wheel.force-include]
+"ai/brand_read.py" = "extractai/_app/ai/brand_read.py"
+"ai/brand_v22.py" = "extractai/_app/ai/brand_v22.py"
+"ai/cand_modes.py" = "extractai/_app/ai/cand_modes.py"
+"ai/candidates.py" = "extractai/_app/ai/candidates.py"
+"ai/date_reader.py" = "extractai/_app/ai/date_reader.py"
+"ai/dates.py" = "extractai/_app/ai/dates.py"
+"ai/engine.py" = "extractai/_app/ai/engine.py"
+"ai/fields.py" = "extractai/_app/ai/fields.py"
+"ai/fix_codes.py" = "extractai/_app/ai/fix_codes.py"
+"ai/fix_price.py" = "extractai/_app/ai/fix_price.py"
+"ai/fix_stock.py" = "extractai/_app/ai/fix_stock.py"
+"ai/own_fields.py" = "extractai/_app/ai/own_fields.py"
+"ai/product_finders.py" = "extractai/_app/ai/product_finders.py"
+"ai/r2_readers.py" = "extractai/_app/ai/r2_readers.py"
+"ai/re_area3.py" = "extractai/_app/ai/re_area3.py"
+"ai/re_bath2.py" = "extractai/_app/ai/re_bath2.py"
+"ai/re_bed2.py" = "extractai/_app/ai/re_bed2.py"
+"ai/re_finders.py" = "extractai/_app/ai/re_finders.py"
+"ai/re_price2.py" = "extractai/_app/ai/re_price2.py"
+"ai/spans.py" = "extractai/_app/ai/spans.py"
+"ai/speed.py" = "extractai/_app/ai/speed.py"
+"ai/stock_read.py" = "extractai/_app/ai/stock_read.py"
+"ai/stock_words.py" = "extractai/_app/ai/stock_words.py"
+"ai/v21_marks.py" = "extractai/_app/ai/v21_marks.py"
+"listing/approach_c.py" = "extractai/_app/listing/approach_c.py"
+"listing/assemble.py" = "extractai/_app/listing/assemble.py"
+"listing/c_train.py" = "extractai/_app/listing/c_train.py"
+"listing/common.py" = "extractai/_app/listing/common.py"
+"listing/dom.py" = "extractai/_app/listing/dom.py"
+"listing/groups.py" = "extractai/_app/listing/groups.py"
+"listing/guard.py" = "extractai/_app/listing/guard.py"
+"listing/lfields.py" = "extractai/_app/listing/lfields.py"
+"listing/norm.py" = "extractai/_app/listing/norm.py"
+"listing/rank.py" = "extractai/_app/listing/rank.py"
+"listing/reviews.py" = "extractai/_app/listing/reviews.py"
+"listing/reviews_finder.py" = "extractai/_app/listing/reviews_finder.py"
+"listing/reviews_v3.py" = "extractai/_app/listing/reviews_v3.py"
+"listing/reviews_v4.py" = "extractai/_app/listing/reviews_v4.py"
+"listing/reviews_v5.py" = "extractai/_app/listing/reviews_v5.py"
+"listing/values_v2.py" = "extractai/_app/listing/values_v2.py"
+"listing/values_v3.py" = "extractai/_app/listing/values_v3.py"
+"listing/values_v4.py" = "extractai/_app/listing/values_v4.py"
+"listing/values_v5.py" = "extractai/_app/listing/values_v5.py"
+"listing/reviews_models" = "extractai/_app/listing/reviews_models"
+"minimal/listing" = "extractai/_app/minimal/listing"
+"minimal/engine" = "extractai/_app/minimal/engine"
+"minimal/requirements.txt" = "extractai/_app/minimal/requirements.txt"
+"minimal/requirements-cpu.txt" = "extractai/_app/minimal/requirements-cpu.txt"
+"minimal/requirements-cuda.txt" = "extractai/_app/minimal/requirements-cuda.txt"
+"minimal/requirements-mac.txt" = "extractai/_app/minimal/requirements-mac.txt"
+"scripts/serve.py" = "extractai/_app/scripts/serve.py"
+"models/serving.json" = "extractai/_app/models/serving.json"
+"addons/manifest.json" = "extractai/_app/addons/manifest.json"
+
+[tool.hatch.build.targets.sdist]
+include = ["extractai", "docs/dev/pypi.md", "LICENSE", "NOTICE", "ai", "listing", "minimal/listing", "minimal/engine",
+           "minimal/requirements*.txt", "scripts/serve.py", "models/serving.json", "addons/manifest.json"]

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" font-family="Geist, Inter, Segoe UI, Arial, sans-serif">
+<rect width="1200" height="780" fill="#ffffff"/>
+<rect width="1200" height="72" fill="#f2f2f2"/>
+<rect x="64" y="24" width="150" height="24" rx="4" fill="#cfcfcf"/>
+<text x="72" y="41" font-size="15" font-weight="600" fill="#2e2e2e">homeware.example</text>
+<rect x="760" y="30" width="72" height="12" rx="3" fill="#d9d9d9"/>
+<rect x="860" y="30" width="72" height="12" rx="3" fill="#d9d9d9"/>
+<rect x="960" y="30" width="72" height="12" rx="3" fill="#d9d9d9"/>
+<rect x="1060" y="30" width="72" height="12" rx="3" fill="#d9d9d9"/>
+<rect x="70" y="114" width="360" height="14" rx="3" fill="#e6e6e6"/>
+<rect x="64" y="178" width="480" height="480" rx="8" fill="#ececec"/>
+<path d="M124 614 L244 434 L324 534 L384 474 L484 614 Z" fill="#dcdcdc"/>
+<circle cx="430" cy="284" r="34" fill="#dcdcdc"/>
+<rect x="606" y="184" width="120" height="14" rx="3" fill="#e0e0e0"/>
+<rect x="606" y="248" width="470" height="22" rx="4" fill="#d4d4d4"/>
+<rect x="606" y="278" width="350" height="22" rx="4" fill="#d4d4d4"/>
+<circle cx="614" cy="355" r="9" fill="#cccccc"/>
+<circle cx="640" cy="355" r="9" fill="#cccccc"/>
+<circle cx="666" cy="355" r="9" fill="#cccccc"/>
+<circle cx="692" cy="355" r="9" fill="#cccccc"/>
+<circle cx="718" cy="355" r="9" fill="#cccccc"/>
+<rect x="796" y="348" width="110" height="14" rx="3" fill="#e0e0e0"/>
+<rect x="604" y="408" width="162" height="36" rx="4" fill="#cfcfcf"/>
+<rect x="806" y="416" width="120" height="20" rx="3" fill="#e6e6e6"/>
+<line x1="806" y1="426" x2="926" y2="426" stroke="#bdbdbd" stroke-width="2"/>
+<rect x="966" y="416" width="60" height="20" rx="3" fill="#e6e6e6"/>
+<rect x="606" y="490" width="180" height="14" rx="3" fill="#e6e6e6"/>
+<rect x="600" y="546" width="260" height="50" rx="8" fill="#2e2e2e"/>
+<text x="636" y="577" font-size="17" font-weight="600" fill="#ffffff">Add to cart</text>
+<rect x="606" y="642" width="488" height="11" rx="3" fill="#ececec"/>
+<rect x="606" y="662" width="458" height="11" rx="3" fill="#ececec"/>
+<rect x="606" y="682" width="418" height="11" rx="3" fill="#ececec"/>
+<rect x="606" y="702" width="288" height="11" rx="3" fill="#ececec"/>
+<rect x="596" y="236" width="528" height="74" rx="6" fill="none" stroke="#362490" stroke-width="3"/>
+<rect x="596" y="211" width="57" height="22" rx="4" fill="#362490"/>
+<text x="603" y="227" font-size="14" font-weight="600" fill="#ffffff">Title</text>
+<rect x="596" y="400" width="178" height="52" rx="6" fill="none" stroke="#362490" stroke-width="3"/>
+<rect x="596" y="375" width="57" height="22" rx="4" fill="#362490"/>
+<text x="603" y="391" font-size="14" font-weight="600" fill="#ffffff">Price</text>
+<rect x="796" y="404" width="148" height="44" rx="6" fill="none" stroke="#362490" stroke-width="3"/>
+<rect x="796" y="379" width="134" height="22" rx="4" fill="#362490"/>
+<text x="803" y="395" font-size="14" font-weight="600" fill="#ffffff">Original price</text>
+<rect x="956" y="404" width="98" height="44" rx="6" fill="none" stroke="#362490" stroke-width="3"/>
+<rect x="956" y="379" width="83" height="22" rx="4" fill="#362490"/>
+<text x="963" y="395" font-size="14" font-weight="600" fill="#ffffff">Currency</text>
+<rect x="596" y="542" width="268" height="58" rx="6" fill="none" stroke="#362490" stroke-width="3"/>
+<rect x="596" y="517" width="83" height="22" rx="4" fill="#362490"/>
+<text x="603" y="533" font-size="14" font-weight="600" fill="#ffffff">In stock</text>
+<rect x="596" y="174" width="188" height="34" rx="6" fill="none" stroke="#362490" stroke-width="3"/>
+<rect x="596" y="149" width="57" height="22" rx="4" fill="#362490"/>
+<text x="603" y="165" font-size="14" font-weight="600" fill="#ffffff">Brand</text>
+<rect x="596" y="480" width="228" height="34" rx="6" fill="none" stroke="#362490" stroke-width="3"/>
+<rect x="596" y="455" width="40" height="22" rx="4" fill="#362490"/>
+<text x="603" y="471" font-size="14" font-weight="600" fill="#ffffff">SKU</text>
+<rect x="596" y="628" width="528" height="100" rx="6" fill="none" stroke="#362490" stroke-width="3"/>
+<rect x="596" y="603" width="109" height="22" rx="4" fill="#362490"/>
+<text x="603" y="619" font-size="14" font-weight="600" fill="#ffffff">Description</text>
+<rect x="60" y="174" width="488" height="488" rx="6" fill="none" stroke="#362490" stroke-width="3"/>
+<rect x="60" y="149" width="57" height="22" rx="4" fill="#362490"/>
+<text x="67" y="165" font-size="14" font-weight="600" fill="#ffffff">Image</text>
+<rect x="60" y="104" width="528" height="34" rx="6" fill="none" stroke="#362490" stroke-width="3"/>
+<rect x="60" y="79" width="109" height="22" rx="4" fill="#362490"/>
+<text x="67" y="95" font-size="14" font-weight="600" fill="#ffffff">Breadcrumbs</text>
+<text x="1136" y="758" font-size="15" fill="#707070" text-anchor="end">Drawn page card B: made-up shop, outlined fields as checked</text>
+</svg>

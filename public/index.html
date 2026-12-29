@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrape AI</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a64; --line: #e3e1da;
+    --accent: #2f5bea; --accent-ink: #fff; --ok: #1f8a4c; --warn: #b26a00; --err: #c0392b; --code: #f1efe8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121314; --panel: #1b1c1e; --ink: #ecebe6; --muted: #9a998f; --line: #2c2d30;
+      --accent: #6d8dff; --accent-ink: #0d0e10; --ok: #4cc283; --warn: #e2a33b; --err: #ff7a6b; --code: #222326; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 18px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; }
+  header .sub { color: var(--muted); }
+  #llm-status { margin-left: auto; font-size: 13px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--muted); }
+  .dot.up { background: var(--ok); } .dot.down { background: var(--err); }
+  main { display: grid; grid-template-columns: 380px 1fr; gap: 20px; padding: 20px 24px; max-width: 1500px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 16px; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  label.f { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 12px 0 4px; text-transform: uppercase; letter-spacing: .04em; }
+  input[type=text], input[type=password], input[type=url], textarea, select {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--ink); font: inherit; }
+  textarea { resize: vertical; min-height: 70px; font-family: inherit; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .toggles { display: grid; gap: 8px; margin-top: 14px; }
+  .tg { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .tg small { display: block; color: var(--muted); font-size: 12px; }
+  .tg input { width: 18px; height: 18px; accent-color: var(--accent); }
+  #ai-box { border-left: 3px solid var(--accent); padding-left: 12px; margin-top: 10px; }
+  #ai-box.off { opacity: .45; pointer-events: none; }
+  button { font: inherit; cursor: pointer; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 7px 12px; }
+  button.primary { background: var(--accent); color: var(--accent-ink); border: 0; font-weight: 600; width: 100%; padding: 11px; margin-top: 16px; font-size: 15px; }
+  button:disabled { opacity: .5; cursor: progress; }
+  button.small { padding: 3px 9px; font-size: 12px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-top: 12px; }
+  #status { margin-top: 10px; font-size: 13px; color: var(--muted); min-height: 20px; }
+  #status.err { color: var(--err); }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin: -4px 0 12px; }
+  .tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 8px 12px; color: var(--muted); }
+  .tabs button.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  pre { margin: 0; background: var(--code); padding: 12px; border-radius: 8px; overflow: auto; max-height: 560px; font: 12.5px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+  .answer { font-size: 15px; padding: 14px; background: var(--code); border-radius: 8px; white-space: pre-wrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip { font-size: 12px; padding: 3px 9px; border-radius: 99px; background: var(--code); color: var(--muted); }
+  .chip.new { color: var(--warn); } .chip.cached { color: var(--ok); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; word-break: break-all; }
+  .empty { color: var(--muted); padding: 30px; text-align: center; }
+  h2 { font-size: 14px; margin: 0 0 10px; }
+  .stack { display: grid; gap: 20px; min-width: 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Scrape AI</h1>
+  <span class="sub">Scrape.do HTML → Laya (local, open-source) → JSON</span>
+  <span id="llm-status"><span class="dot"></span>checking Laya…</span>
+</header>
+
+<main>
+  <form class="card" id="form" autocomplete="off">
+    <label class="f" for="token">Scrape.do token</label>
+    <div class="row">
+      <input id="token" type="password" placeholder="your API token">
+      <button type="button" class="small" id="show-token">show</button>
+    </div>
+
+    <label class="f" for="url">URL</label>
+    <input id="url" type="url" required placeholder="https://example.com/product/123">
+
+    <div class="toggles">
+      <label class="tg"><span>Super proxy<small>residential + mobile IPs (super=true)</small></span><input type="checkbox" id="super"></label>
+      <label class="tg"><span>Render JavaScript<small>headless browser (render=true)</small></span><input type="checkbox" id="render"></label>
+      <label class="tg"><span>AI layer<small>parse the HTML into JSON</small></span><input type="checkbox" id="ai" checked></label>
+      <label class="tg"><span>+ Context check<small>AI confirms every value against the page text</small></span><input type="checkbox" id="context"></label>
+    </div>
+
+    <div id="ai-box">
+      <label class="f" for="question">Question for the AI (optional)</label>
+      <textarea id="question" placeholder="e.g. Is this product on sale?"></textarea>
+      <div class="row" style="margin-top:8px">
+        <select id="qtype" style="width:auto">
+          <option value="noul">Yes / no</option>
+          <option value="choice">Pick one of my options</option>
+          <option value="score">Score on my scale</option>
+        </select>
+        <input id="qopts" type="text" placeholder="options, comma separated" hidden>
+      </div>
+      <label class="tg" style="margin-top:10px"><span>Re-learn site<small>ignore what was learned for this URL pattern</small></span><input type="checkbox" id="relearn"></label>
+    </div>
+
+    <details>
+      <summary>Paste HTML instead of scraping</summary>
+      <textarea id="html" placeholder="Raw HTML. The URL above is still used to pick the schema." style="min-height:110px;margin-top:8px"></textarea>
+    </details>
+
+    <button class="primary" id="go" type="submit">Run</button>
+    <div id="status"></div>
+  </form>
+
+  <div class="stack">
+    <section class="card">
+      <div class="tabs" id="tabs"></div>
+      <div id="out"><div class="empty">Run a URL to see the result.</div></div>
+    </section>
+
+    <section class="card">
+      <h2>Learned sites</h2>
+      <div id="schemas"></div>
+    </section>
+
+    <section class="card">
+      <h2>Saved extractions</h2>
+      <div id="extractions"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+// remembered per browser: token and toggles
+for (const id of ['token', 'url']) { const v = store.get('sai.' + id); if (v) $(id).value = v; }
+for (const id of ['super', 'render', 'ai', 'context']) { const v = store.get('sai.' + id); if (v !== null) $(id).checked = v === '1'; }
+const syncAi = () => $('ai-box').classList.toggle('off', !$('ai').checked);
+$('qtype').onchange = () => { $('qopts').hidden = $('qtype').value === 'noul'; $('qopts').placeholder = $('qtype').value === 'score' ? 'scale, low to high: cheap, fair, expensive' : 'options: electronics, fashion, home'; };
+$('ai').addEventListener('change', syncAi); syncAi();
+$('show-token').onclick = () => { const t = $('token'); t.type = t.type === 'password' ? 'text' : 'password'; $('show-token').textContent = t.type === 'password' ? 'show' : 'hide'; };
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  const j = await r.json();
+  if (!r.ok || j.error && !j.trace) throw new Error(j.error || r.status);
+  return j;
+}
+
+async function loadHealth() {
+  const h = await api('/api/health').catch(() => ({ up: false }));
+  $('llm-status').innerHTML = h.up
+    ? `<span class="dot up"></span>Laya ready · ${esc(h.gpu || h.device)}`
+    : '<span class="dot down"></span>Laya is starting (or not installed)';
+  if (!h.up) setTimeout(loadHealth, 3000);
+}
+
+let last = null, tab = 'json';
+function renderResult() {
+  const r = last; if (!r) return;
+  const tabs = [];
+  if (r.data) tabs.push(['json', 'JSON']);
+  if (r.source) tabs.push(['fields', 'Where each value came from']);
+  if (r.answer) tabs.push(['answer', 'Answer']);
+  if (r.schema) tabs.push(['schema', 'Schema']);
+  tabs.push(['trace', 'Trace']);
+  if (r.html) tabs.push(['html', 'Raw HTML']);
+  if (!tabs.find((t) => t[0] === tab)) tab = tabs[0][0];
+  $('tabs').innerHTML = tabs.map(([k, l]) => `<button class="${k === tab ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('');
+
+  const t = r.trace || {};
+  const chips = [];
+  if (t.scrape) chips.push(t.scrape.source === 'pasted' ? 'pasted HTML' : `Scrape.do ${t.scrape.status} · ${(t.scrape.ms / 1000).toFixed(1)}s · ${t.scrape.headers?.['scrape.do-request-cost'] ?? '?'} credit(s)`);
+  if (t.parser) chips.push(`<span class="chip ${t.parser.mode === 'ai' ? 'new' : 'cached'}">${{ ai: 'AI read the page and built a parser', parser: 'custom parser', check: 'parser health check by AI' }[t.parser.mode]}: ${esc(t.parser.pattern)} · ${esc(t.parser.siteType)}${t.parser.mode !== 'ai' ? ` · ${t.parser.fieldsFromParser}/${t.parser.fieldsKnown} fields from parser · AI check in ${t.parser.nextCheckIn}` : ''}${t.parser.healed?.length ? ` · healed: ${t.parser.healed.join(', ')}` : ''}${t.parser.check ? ` · check found ${t.parser.check.broken.length} broken` : ''}</span>`);
+  if (t.laya) chips.push(`AI ${(t.aiMs / 1000).toFixed(2)}s · Laya ${t.laya.calls} call(s)${t.context ? ` · context check ${t.laya.verify?.ms ?? '?'} ms, rejected: ${(t.laya.verify?.rejected || []).join(', ') || 'none'}` : ''}`);
+  const chipHtml = `<div class="chips">${chips.map((c) => c.startsWith('<span') ? c : `<span class="chip">${c}</span>`).join('')}</div>`;
+
+  let body = '';
+  if (r.error) body += `<div class="answer" style="color:var(--err);margin-bottom:10px">${esc(r.error)}</div>`;
+  if (tab === 'json') body += `<pre>${esc(JSON.stringify(r.data, null, 2))}</pre>`;
+  if (tab === 'answer') body += `<div class="answer">${esc(fmtAnswer(r.answer))}</div>`;
+  if (tab === 'fields') body += `<table><tr><th>Field</th><th>Value</th><th>Source</th></tr>${Object.entries(r.data).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="mono">${esc(typeof v === 'object' && v !== null ? JSON.stringify(v).slice(0, 300) : v)}</td><td>${esc(r.source[k] || '')}${r.confidence && r.confidence[k] != null ? ` · context ${r.confidence[k]}` : ''}</td></tr>`).join('')}</table><p style="color:var(--muted);font-size:12px">memory = read from the spot learned on an earlier page of this site · structured = the site's own JSON-LD/meta data · laya:0.83 = Laya picked it, with its confidence · only-candidate = the page had one possible value</p>`;
+  if (tab === 'schema') body += `<pre>${esc(JSON.stringify({ pattern: r.schema.pattern, site_type: r.schema.site_type, remembered_locations: r.schema.fields }, null, 2))}</pre>`;
+  if (tab === 'trace') body += `<pre>${esc(JSON.stringify(t, null, 2))}</pre>`;
+  if (tab === 'html') body += `<pre>${esc(r.html.slice(0, 200000))}${r.html.length > 200000 ? '\n…' : ''}</pre>`;
+  $('out').innerHTML = chipHtml + body;
+}
+$('tabs').onclick = (e) => { const k = e.target.dataset.tab; if (k) { tab = k; renderResult(); } };
+
+$('form').onsubmit = async (e) => {
+  e.preventDefault();
+  for (const id of ['token', 'url']) store.set('sai.' + id, $(id).value);
+  for (const id of ['super', 'render', 'ai', 'context']) store.set('sai.' + id, $(id).checked ? '1' : '0');
+  const html = $('html').value.trim();
+  if (!html && !$('token').value.trim()) { status('Add your Scrape.do token (or paste HTML).', true); return; }
+  $('go').disabled = true;
+  const t0 = Date.now();
+  const tick = setInterval(() => status(`Working… ${((Date.now() - t0) / 1000).toFixed(0)}s`), 500);
+  try {
+    last = await api('/api/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+      token: $('token').value.trim(), url: $('url').value.trim(), html: html || undefined,
+      superProxy: $('super').checked, render: $('render').checked, ai: $('ai').checked || $('context').checked, context: $('context').checked,
+      question: { text: $('question').value, type: $('qtype').value, options: $('qopts').value.split(',').map((x) => x.trim()).filter(Boolean) }, relearn: $('relearn').checked,
+    }) });
+    tab = last.data ? 'json' : 'html';
+    renderResult();
+    status(last.error ? last.error : `Done in ${((Date.now() - t0) / 1000).toFixed(1)}s`, Boolean(last.error));
+    $('relearn').checked = false;
+    loadSchemas(); loadExtractions();
+  } catch (err) { status(err.message, true); }
+  finally { clearInterval(tick); $('go').disabled = false; }
+};
+function fmtAnswer(a) {
+  if (!a) return '';
+  if (a.error) return a.error;
+  if (a.type === 'noul') return `${a.answer}  (probability of yes: ${(a.probability ?? 0).toFixed(2)})`;
+  if (a.type === 'choice') return `${a.answer}  (confidence ${(a.confidence ?? 0).toFixed(2)})`;
+  return `score ${(+a.answer).toFixed(2)} on: ${a.scale.join(' → ')}`;
+}
+function status(msg, err) { $('status').textContent = msg; $('status').className = err ? 'err' : ''; }
+
+async function loadSchemas() {
+  const list = await api('/api/schemas');
+  if (!list.length) { $('schemas').innerHTML = '<div class="empty">None yet. The first AI run on a site learns one.</div>'; return; }
+  $('schemas').innerHTML = `<table><tr><th>URL pattern</th><th>Site type</th><th>Remembered fields</th><th>Uses</th><th></th></tr>${list.map((s) => `
+    <tr><td class="mono">${esc(s.pattern)}</td><td>${esc(s.site_type)}</td>
+    <td>${Object.keys(s.fields).map(esc).join(', ')}</td><td>${s.uses}</td>
+    <td class="row"><button class="small" data-edit="${s.id}">edit</button><button class="small" data-del="${s.id}">delete</button></td></tr>
+    <tr id="edit-${s.id}" hidden><td colspan="5"><textarea style="min-height:220px;font-family:ui-monospace,Consolas,monospace;font-size:12px">${esc(JSON.stringify(s.fields, null, 2))}</textarea>
+    <div class="row" style="margin-top:6px"><button class="small" data-save="${s.id}">save fields</button><small style="color:var(--muted)">field → location (ld:Type:path, meta:key, itemprop:name, or an XPath)</small></div></td></tr>`).join('')}</table>`;
+}
+$('schemas').onclick = async (e) => {
+  const d = e.target.dataset;
+  if (d.edit) $('edit-' + d.edit).hidden = !$('edit-' + d.edit).hidden;
+  if (d.del && confirm('Delete this schema? The next run on this pattern will learn a new one.')) { await api('/api/schemas/' + d.del, { method: 'DELETE' }); loadSchemas(); }
+  if (d.save) {
+    try {
+      const fields = JSON.parse($('edit-' + d.save).querySelector('textarea').value);
+      await api('/api/schemas/' + d.save, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ fields }) });
+      loadSchemas();
+    } catch (err) { alert('Not saved: ' + err.message); }
+  }
+};
+
+async function loadExtractions() {
+  const list = await api('/api/extractions');
+  if (!list.length) { $('extractions').innerHTML = '<div class="empty">Nothing saved yet.</div>'; return; }
+  $('extractions').innerHTML = `<table><tr><th>When</th><th>URL</th><th>Laya calls</th><th>Time</th><th></th></tr>${list.map((x) => `
+    <tr><td>${esc(x.created_at)}</td><td class="mono">${esc(x.url)}</td><td>${x.prompt_tokens}</td><td>${(x.llm_ms / 1000).toFixed(2)}s</td>
+    <td><button class="small" data-view="${x.id}">view</button></td></tr>`).join('')}</table>`;
+}
+$('extractions').onclick = async (e) => {
+  const id = e.target.dataset.view; if (!id) return;
+  const x = await api('/api/extractions/' + id);
+  const { _source, _answer, ...data } = x.data;
+  last = { data, source: _source, answer: _answer, trace: { url: x.url, savedAs: x.id } };
+  tab = 'json'; renderResult(); window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+loadHealth(); loadSchemas(); loadExtractions();
+</script>
+</body>
+</html>

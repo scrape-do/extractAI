@@ -1,0 +1,17 @@
+# Only what the image needs (pyproject.toml lists it): not the documents, the training code or anything local.
+*
+!extractai/
+!ai/
+!listing/
+!minimal/listing/
+!minimal/engine/
+!minimal/requirements*.txt
+!scripts/serve.py
+!models/serving.json
+!addons/manifest.json
+!pyproject.toml
+!docs/dev/pypi.md
+!LICENSE
+!NOTICE
+**/__pycache__
+**/*.pyc

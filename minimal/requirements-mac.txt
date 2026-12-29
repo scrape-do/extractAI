@@ -1,0 +1,5 @@
+# extractAI, torch for a Mac with Apple silicon (macOS 14 or newer). Step 1 of 2 (step 2: requirements.txt):
+#   python -m pip install --no-deps --require-hashes -r requirements-mac.txt
+# Hash: the cp313 macosx_14_0_arm64 wheel on PyPI.
+torch==2.14.1 \
+    --hash=sha256:dbe359d705f4d67236743794c296c6dee93a922fd8117eff8c3e880d7d0fb2b9

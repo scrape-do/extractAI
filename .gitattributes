@@ -1,0 +1,7 @@
+# LF in every checkout, Windows too: scripts/sync_minimal.py checks the listing copies by hashes of LF files
+* text=auto eol=lf
+# pipelines run on Linux GPU pods
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.gz binary

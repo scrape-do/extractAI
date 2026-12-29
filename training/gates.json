@@ -1,0 +1,28 @@
+{
+ "about": "Promotion gates per page type, read by eval_gate.py and build_dataset.py. role target = the sets a new model must improve; frozen = sets it must not regress on. markup 1 = as served (with the page's own data), 0 = the model alone. ${ROUND} = the round folder, ${SCRAPE_AI_RUN} from .env. The files are your own: put your sets at these paths, or change the paths.",
+ "ecommerce_product": {
+  "env": {"SPANS": "0", "CAND_MODE": "elements", "CAND_K": "10", "PRODUCT_EXTRA_LABELS": "1", "REQUIRED_FILL": "1", "PYTHONUTF8": "1"},
+  "sets": [
+   {"name": "sealed", "role": "frozen", "markup": 1, "tasks": "${SCRAPE_AI_RUN}/lockbox/product_lockbox_raw.jsonl", "gold": "${SCRAPE_AI_RUN}/gold/gold_lockbox.jsonl", "why": "shops outside every crawl: the release gate, never tuned on"},
+   {"name": "demo", "role": "frozen", "markup": 1, "tasks": "${SCRAPE_AI_RUN}/data/product_demo_raw.jsonl", "gold": "${SCRAPE_AI_RUN}/gold/gold_demo.jsonl", "why": "held-out shops with a screenshot key"},
+   {"name": "model_alone", "role": "frozen", "markup": 0, "tasks": "${SCRAPE_AI_RUN}/data/product_test.jsonl", "gold": "${SCRAPE_AI_RUN}/gold/gold_test.jsonl", "why": "product pages read without their own data"},
+   {"name": "fresh", "role": "target", "markup": 1, "tasks": "${SCRAPE_AI_RUN}/data/product_fresh_raw.jsonl", "gold": "${SCRAPE_AI_RUN}/gold/gold_fresh.jsonl", "why": "shops the model has never seen"},
+   {"name": "round_holdout", "role": "target", "markup": 0, "tasks": "${ROUND}/tasks/test.jsonl", "gold": null, "why": "this round's held-out websites, the model alone"}
+  ],
+  "never_train": ["${SCRAPE_AI_RUN}/data/product_dev.jsonl", "${SCRAPE_AI_RUN}/data/product_wdc.jsonl", "${SCRAPE_AI_RUN}/data/product_demo.jsonl"],
+  "never_train_optional": [],
+  "rules": {"target_min_gain_pts": 1.0, "target_ci_low_gt_pts": 0.0, "frozen_max_drop_pts": 1.0, "field_max_drop_pts": 3.0, "field_min_n": 20, "latency_p50_max_ratio": 1.25, "bootstrap": 1000},
+  "predictions": {}
+ },
+ "real_estate_listing": {
+  "env": {"SPANS": "0", "CAND_MODE": "elements", "PYTHONUTF8": "1"},
+  "sets": [
+   {"name": "re_test", "role": "frozen", "markup": 0, "tasks": "${SCRAPE_AI_RUN}/data/re_test.jsonl", "gold": "${SCRAPE_AI_RUN}/gold/gold_re_test.jsonl", "why": "listing pages with a screenshot key"},
+   {"name": "round_holdout", "role": "target", "markup": 0, "tasks": "${ROUND}/tasks/test.jsonl", "gold": null, "why": "this round's held-out portals"}
+  ],
+  "missing": "There is no sealed real-estate set here. Build one (25 portals that are in no crawl) before you promote a real-estate model.",
+  "never_train": ["${SCRAPE_AI_RUN}/data/re_dev.jsonl"],
+  "rules": {"target_min_gain_pts": 1.0, "target_ci_low_gt_pts": 0.0, "frozen_max_drop_pts": 1.5, "field_max_drop_pts": 4.0, "field_min_n": 15, "latency_p50_max_ratio": 1.25, "bootstrap": 1000},
+  "predictions": {}
+ }
+}

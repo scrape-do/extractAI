@@ -1,0 +1,12 @@
+{
+  "name": "scrape-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "extractAI: small models that read web pages into clean JSON, and the service around them",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.mjs",
+    "test": "node --disable-warning=ExperimentalWarning test/e2e.mjs"
+  },
+  "engines": { "node": ">=22.13" }
+}

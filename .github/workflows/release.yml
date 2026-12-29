@@ -1,0 +1,125 @@
+# Tries the installers and the Docker image on every pull request that touches them, and publishes when a release is made.
+#
+# Before the first release: on pypi.org, add this repository and this file as a trusted publisher of the project extractai.
+name: Release
+
+on:
+  pull_request:
+    paths: ["install.*", "Dockerfile", "extractai/**", "models/serving.json", "addons/manifest.json", "minimal/requirements*.txt", ".github/workflows/release.yml"]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MODELS: product
+
+jobs:
+  install:
+    name: Install on ${{ matrix.os }}
+    if: github.event_name != 'release' || startsWith(github.ref_name, 'v')
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, windows-2025]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Build the package, when this is only a trial
+        if: github.event_name != 'release'
+        shell: bash
+        run: |
+          pip wheel . --no-deps -w dist
+          echo "EXTRACTAI_WHEEL=$(python -c "import glob, os; print(os.path.abspath(glob.glob('dist/*.whl')[0]))")" >> "$GITHUB_ENV"
+      - name: Install (Linux, macOS)
+        if: runner.os != 'Windows'
+        run: |
+          cat install.sh | bash -s -- --yes --types "$MODELS"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          & ([scriptblock]::Create([IO.File]::ReadAllText("$PWD\install.ps1"))) --yes --types $env:MODELS
+          Add-Content -Path $env:GITHUB_PATH -Value "$HOME\.local\bin" -Encoding utf8
+      - run: extractai doctor
+      - name: Read a page
+        shell: bash
+        run: |
+          extractai parse extractai/samples/product.html --url https://aiwebscraping.com/samples/product/ | tee page.json
+          python -c "import json; d = json.load(open('page.json', encoding='utf-8'))['data']; assert (d['title'], d['price']) == ('Halden Desk Lamp', 89.95), d"
+      - name: Remove
+        if: runner.os != 'Windows'
+        run: extractai uninstall --yes && test ! -e ~/.extractai
+
+  image:
+    name: Docker image
+    if: github.event_name != 'release' || startsWith(github.ref_name, 'v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build -t extractai:trial .
+      - name: Read a page
+        run: |
+          docker run -d --name extractai --restart unless-stopped -p 127.0.0.1:8080:8080 -v extractai:/data -e EXTRACTAI_TYPES="$MODELS" extractai:trial
+          for _ in $(seq 180); do curl -fs http://127.0.0.1:8080/healthz | grep -q '"ready"' && break; sleep 5; done
+          docker logs extractai
+          jq -Rs '{html: ., url: "https://aiwebscraping.com/samples/product/"}' extractai/samples/product.html \
+            | curl -fsS http://127.0.0.1:8080/v1/parse -H "Content-Type: application/json" -d @- | tee page.json
+          jq -e '.data.title == "Halden Desk Lamp" and .data.price == 89.95' page.json
+          docker exec extractai extractai doctor
+
+  docker:
+    if: github.event_name == 'release' && startsWith(github.ref_name, 'v')
+    needs: [install, image]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: names
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ghcr.io/scrape-do/extractai
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.names.outputs.tags }}
+          labels: ${{ steps.names.outputs.labels }}
+
+  pypi:
+    if: github.event_name == 'release' && startsWith(github.ref_name, 'v')
+    needs: [install, image]
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Take the package from the release, the same file the installers check
+        run: |
+          curl -fsSL --retry 3 --create-dirs --output-dir dist -O \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/extractai-${GITHUB_REF_NAME#v}-py3-none-any.whl"
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/install.sh" \
+            | grep -q "$(sha256sum dist/*.whl | cut -d' ' -f1)"
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

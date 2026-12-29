@@ -1,0 +1,27 @@
+# scrape-ai minimal service, NVIDIA GPU. UNTESTED: Docker is not installed on the PC this was built on (README.md).
+# The host needs an NVIDIA driver for CUDA 13 (580 or newer) and the NVIDIA Container Toolkit.
+#   docker build -f Dockerfile.cuda -t scrape-ai-minimal:cuda .
+#   docker run --gpus all -p 8080:8080 -v /srv/scrape-ai/models:/models:ro -v /srv/scrape-ai/data:/data \
+#              --env-file .env scrape-ai-minimal:cuda
+# .env must set SDOAI_ADMIN_TOKEN (internal routes are refused without it) and SDOAI_API_TOKEN, unless the port is
+# reachable only through the company gateway (README.md, Security).
+FROM python:3.13-slim
+ENV PYTHONUNBUFFERED=1 PYTHONUTF8=1 PYTHONHASHSEED=0 PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    SDOAI_HOST=0.0.0.0 SDOAI_PORT=8080 SDOAI_DEVICE=cuda SDOAI_MODELS_DIR=/models AP_DATA_DIR=/data
+WORKDIR /app
+COPY requirements.txt .
+# torch's CUDA runtime comes as pip wheels (cuda-toolkit, nvidia-*, triton, about 3 GB) from the PyTorch index, so no
+# CUDA base image is needed. That step is not hash-pinned (requirements-cuda.txt says why); everything else is.
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu130 torch==2.14.1+cu130 \
+ && pip install --no-cache-dir --require-hashes -r requirements.txt
+COPY server.py ./
+COPY core ./core
+COPY engine ./engine
+COPY listing ./listing
+COPY smoke ./smoke
+RUN useradd --system --uid 10001 app && mkdir -p /data && chown app /data
+USER app
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3 \
+  CMD python -c "import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=4).status == 200 else 1)"
+CMD ["python", "server.py"]

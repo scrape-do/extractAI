@@ -1,0 +1,7 @@
+data/
+models/
+tests/
+tools/
+**/__pycache__/
+*.pyc
+.env
